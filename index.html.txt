@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link id="favIcon" rel="icon" href="logo.jpg" />
+  <link id="appleIcon" rel="apple-touch-icon" href="logo.jpg" />
+  <title>Saloon A Kuafor | Online Randevu</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Saloon A Kuafor | Online Randevu" />
+  <meta property="og:description" content="Gelin tasarimi, sac renklendirme ve bakim randevunuzu hemen olusturun." />
+  <meta property="og:image" content="https://saloonakuafor.tiiny.site/logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://saloonakuafor.tiiny.site/logo.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f0cf6b;
+      --gold-dark: #9e7b1d;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    .gold-font {
+      color: var(--gold);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3d576 0%, #d4af37 50%, #b58d26 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #e5be49 0%, #c89d28 100%);
+      color: #09090b;
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.22);
+    }
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #f2cf63 0%, #d4af37 100%);
+    }
+    .appy-card {
+      background: linear-gradient(180deg, rgba(24, 24, 27, 0.96) 0%, rgba(15, 15, 18, 0.98) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .appy-input {
+      background-color: #121215;
+      color: #f4f4f5;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .appy-input::placeholder {
+      color: #71717a;
+    }
+    .appy-input:focus {
+      outline: none;
+      background-color: #18181c;
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #e5be49 0%, #c89d28 100%);
+      color: #09090b;
+    }
+    .slot-booked {
+      background-color: rgba(127, 29, 29, 0.35);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+    .slot-selected {
+      background: linear-gradient(135deg, #e5be49 0%, #c89d28 100%) !important;
+      color: #09090b !important;
+      border-color: #f0cf6b !important;
+    }
+    .bottom-nav-active {
+      color: #e5be49;
+    }
+    .bottom-nav-active .nav-icon-box {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.2);
+    }
+  </style>
+</head>
+<body class="text-zinc-100 pb-24">
+
+  <!-- Ust Bar (Yol Tarifi, Instagram, Giris Yap) -->
+  <header id="publicHeader" class="bg-zinc-950/95 backdrop-blur px-3.5 py-2.5 sticky top-0 z-30 border-b border-amber-500/20">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <a href="#topHero" class="flex items-center gap-2.5 min-w-0">
+        <img id="siteLogo" src="logo.jpg" alt="Saloon A Kuafor Logo" onerror="this.classList.add('hidden')" class="w-10 h-10 rounded-full object-cover bg-zinc-900 shrink-0 border border-amber-400/60" />
+        <div class="min-w-0 leading-tight">
+          <div class="text-[11px] font-extrabold tracking-wider gold-font truncate">SALOON A</div>
+          <div class="text-[9px] uppercase tracking-widest text-zinc-400 truncate">KUAFOR &amp; BEAUTY</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a id="topDirectionsLink" href="https://www.google.com/maps/search/?api=1&query=SALOON+A+KUAFOR+ESKISEHIR" target="_blank" rel="noopener noreferrer"
+          class="bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-amber-500/35 text-[11px] font-semibold px-2.5 py-2 rounded-xl transition flex items-center gap-1">
+          <span class="text-amber-400">&#9906;</span>
+          <span>YOL TARIFI</span>
+        </a>
+
+        <a href="#instagram-alani"
+          class="bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/35 text-[11px] font-semibold px-2.5 py-2 rounded-xl transition">
+          Instagram
+        </a>
+
+        <button id="headerLoginBtn" type="button" onclick="openUnifiedLoginModal()"
+          class="gold-btn text-[11px] font-extrabold px-3 py-2 rounded-xl transition">
+          GIRIS YAP
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ortak Giris Penceresi (Ekip: Ad Soyad + Sifre | Uye/Musteri: Telefon Numarasi) -->
+  <div id="unifiedLoginModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeUnifiedLoginOnBackdrop(event)">
+    <div class="appy-card w-full max-w-md rounded-2xl p-5 space-y-3.5 relative">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest gold-font">Saloon A Giris</span>
+          <h2 class="text-base font-bold text-white mt-0.5">Giris Yap</h2>
+        </div>
+        <button type="button" onclick="closeUnifiedLoginModal()" class="text-zinc-400 hover:text-white text-lg leading-none px-2 py-1">&times;</button>
+      </div>
+
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        Ekip uyeleri <strong class="text-zinc-200">Ad Soyad</strong> ve <strong class="text-zinc-200">sifre</strong> ile yonetim paneline; musteriler <strong class="text-zinc-200">telefon numarasi</strong> ile profil ve randevu ekranina giris yapar.
+      </p>
+
+      <form id="unifiedLoginForm" onsubmit="submitUnifiedLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Ad Soyad veya Telefon Numarasi</label>
+          <input id="unifiedLoginIdentity" type="text" required autocomplete="username"
+            oninput="handleUnifiedIdentityInput()"
+            placeholder="Orn: Ayse Akbas veya 05XX..."
+            class="appy-input w-full rounded-xl px-3 py-2.5 text-sm" />
+        </div>
+
+        <div id="unifiedPasswordRow" class="hidden">
+          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Personel / Yonetim Sifresi</label>
+          <input id="unifiedLoginPassword" type="password" autocomplete="current-password"
+            placeholder="Sifrenizi girin"
+            class="appy-input w-full rounded-xl px-3 py-2.5 text-sm" />
+        </div>
+
+        <p id="unifiedLoginHint" class="text-[11px] text-amber-300/90"></p>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeUnifiedLoginModal()"
+            class="w-1/3 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 font-bold py-2.5 rounded-xl text-xs transition">
+            Vazgec
+          </button>
+          <button type="submit"
+            class="w-2/3 gold-btn font-extrabold py-2.5 rounded-xl text-xs transition">
+            Devam Et
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Acilis Vitrin Alani -->
+  <section id="publicHero" class="max-w-lg mx-auto px-4 mt-4">
+    <div id="topHero" class="appy-card rounded-3xl p-6 text-center relative overflow-hidden">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full border border-amber-400/50 bg-zinc-900/90 flex items-center justify-center gold-font font-black text-lg tracking-wider shadow-inner">
+        SA
+      </div>
+      <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-400/90">
+        PREMIUM GUZELLIK DENEYIMI
+      </div>
+      <h1 class="text-2xl font-bold mt-2 leading-tight text-white">
+        Zamansiz Tasarim <br />
+        <span class="gold-gradient-text italic font-serif text-3xl">Kusursuz Bir Ayricaliktir</span>
+      </h1>
+      <p class="text-xs text-zinc-400 mt-2.5 max-w-xs mx-auto leading-relaxed">
+        Gelin tasarimlari, sac sagligini koruyan renklendirme ve ozenli bakim uygulamalarimla randevunuzu simdi planlayin.
+      </p>
+      <div class="mt-5 flex justify-center">
+        <a href="#randevu-alani" class="gold-btn font-extrabold text-xs tracking-wider uppercase px-6 py-3.5 rounded-xl transition inline-flex items-center gap-1.5">
+          <span>RANDEVU OLUSTUR</span>
+          <span>&rsaquo;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Hesaplari -->
+  <section id="instagram-alani" class="max-w-lg mx-auto px-4 mt-4 scroll-mt-20">
+    <div class="appy-card p-4 rounded-2xl">
+      <div class="flex items-center justify-between mb-2.5">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest gold-font">Sosyal Vitrin</span>
+          <h2 class="text-sm font-bold text-white">Instagram Hesaplarimiz</h2>
+        </div>
+        <span class="text-[10px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full">2 Hesap</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a href="https://www.instagram.com/saloonakuafor/" target="_blank" rel="noopener noreferrer"
+          class="p-3 rounded-xl border border-amber-500/25 bg-zinc-900/80 hover:bg-zinc-900 hover:border-amber-400/60 transition flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold text-white">@saloonakuafor</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">Sac Tasarim, Renk &amp; Gelin</div>
+          </div>
+          <span class="text-xs font-bold gold-font shrink-0">Git &rarr;</span>
+        </a>
+        <a href="https://www.instagram.com/saloonabeauty/" target="_blank" rel="noopener noreferrer"
+          class="p-3 rounded-xl border border-amber-500/25 bg-zinc-900/80 hover:bg-zinc-900 hover:border-amber-400/60 transition flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-extrabold text-white">@saloonabeauty</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">Guzellik &amp; Bakim Uygulamalari</div>
+          </div>
+          <span class="text-xs font-bold gold-font shrink-0">Git &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Gorsellik Otomatik Galeri Slayti -->
+  <section id="galeri-alani" class="max-w-lg mx-auto px-4 mt-4 scroll-mt-20">
+    <div id="gallerySliderBox" onmouseenter="pauseGallerySlider(true)" onmouseleave="pauseGallerySlider(false)" ontouchstart="pauseGallerySlider(true)" ontouchend="pauseGallerySlider(false)" class="appy-card p-4 rounded-2xl">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest gold-font">Dukkan &amp; Islemler</span>
+          <h2 class="text-sm font-bold text-white">Otomatik Galeri Slayti</h2>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="prevGallerySlide()" class="w-8 h-8 rounded-lg border border-amber-500/30 bg-zinc-900 hover:bg-zinc-800 text-xs font-bold text-zinc-200">&larr;</button>
+          <span id="galleryCounterBadge" class="text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-1 rounded-lg">1 / 10</span>
+          <button type="button" onclick="nextGallerySlide()" class="w-8 h-8 rounded-lg border border-amber-500/30 bg-zinc-900 hover:bg-zinc-800 text-xs font-bold text-zinc-200">&rarr;</button>
+        </div>
+      </div>
+      <div id="gallerySlideStage"></div>
+      <div id="galleryDots" class="flex items-center justify-center gap-1.5 mt-3"></div>
+    </div>
+  </section>
+
+  <!-- Yonetim Modu Sekme Cubugu -->
+  <div id="randevu-alani" class="max-w-lg mx-auto px-4 mt-4 scroll-mt-20">
+    <div id="adminTabBar" class="hidden grid-cols-2 bg-zinc-900 border border-amber-500/25 p-1 rounded-xl text-xs font-bold shadow-sm">
+      <button id="btnTabCustomer" onclick="switchTab('customer')" class="py-2.5 rounded-lg transition tab-active">
+        Randevu Al
+      </button>
+      <button id="btnTabAdmin" onclick="switchTab('admin')" class="py-2.5 rounded-lg transition text-zinc-300 hover:text-white">
+        Salon Yonetimi
+      </button>
+    </div>
+  </div>
+
+  <!-- Musteri Randevu Akisi -->
+  <main id="viewCustomer" class="max-w-lg mx-auto px-4 mt-3 space-y-3.5">
+    <section class="appy-card p-4 rounded-2xl">
+      <div class="flex items-center justify-between mb-2.5">
+        <label class="block text-xs font-bold uppercase tracking-wider gold-font">1. Uzman / Personel Secin</label>
+        <span class="text-[10px] font-medium text-zinc-400">Isleme gore otomatik secilir</span>
+      </div>
+      <div id="staffList" class="grid grid-cols-3 gap-2"></div>
+    </section>
+
+    <section class="appy-card p-4 rounded-2xl">
+      <div class="flex items-center justify-between mb-2.5">
+        <label class="block text-xs font-bold uppercase tracking-wider gold-font">2. Islem / Hizmet Secin</label>
+        <span id="filterModeBadge" class="text-[10px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full"></span>
+      </div>
+      <div id="serviceList" class="space-y-2"></div>
+    </section>
+
+    <section class="appy-card p-4 rounded-2xl">
+      <div class="flex items-center justify-between mb-2.5">
+        <label class="block text-xs font-bold uppercase tracking-wider gold-font">3. Tarih ve Saat Secin</label>
+        <span id="selectedDurationBadge" class="text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full"></span>
+      </div>
+      <input type="date" id="bookingDate" class="appy-input w-full rounded-xl px-3 py-2.5 text-sm font-medium mb-3" />
+      <div id="staffDayOffBanner" class="hidden mb-2.5 p-2.5 rounded-xl bg-red-950/60 border border-red-500/40 text-xs font-semibold text-red-200"></div>
+      <div id="timeSlots" class="grid grid-cols-4 gap-2 text-center text-sm font-semibold"></div>
+      <p id="slotStatusHint" class="text-xs text-zinc-400 mt-2">Kirmizi saatler dolu, izinli veya personel tarafindan kapatilmis saatlerdir.</p>
+    </section>
+
+    <section class="appy-card p-4 rounded-2xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <label class="block text-xs font-bold uppercase tracking-wider gold-font">4. Iletisim Bilgileriniz</label>
+        <span id="savedMemberBadge" class="hidden text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-2 py-0.5 rounded-full">Uye Profili Hazir</span>
+      </div>
+      <input type="text" id="custName" placeholder="Adiniz Soyadiniz" class="appy-input w-full rounded-xl px-3 py-2.5 text-sm" />
+      <input type="tel" id="custPhone" placeholder="Telefon Numaraniz (05XX...)" class="appy-input w-full rounded-xl px-3 py-2.5 text-sm" />
+      <input type="text" id="custNote" placeholder="Notunuz (Istege bagli)" class="appy-input w-full rounded-xl px-3 py-2.5 text-sm" />
+
+      <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-900/90 border border-amber-500/20 text-xs cursor-pointer select-none">
+        <span class="flex items-center gap-2 text-zinc-300 font-medium">
+          <input type="checkbox" id="saveMemberProfileCheck" checked class="accent-amber-400" />
+          <span>Uye ol / Bilgilerimi sonraki randevular icin kaydet (istege bagli)</span>
+        </span>
+        <button type="button" onclick="clearMemberProfile(event)" class="text-[11px] font-bold gold-font hover:underline shrink-0">Temizle</button>
+      </label>
+
+      <button id="btnSubmitBooking" onclick="createBooking()" class="w-full gold-btn font-extrabold py-3.5 rounded-xl transition">
+        Randevuyu Onayla
+      </button>
+    </section>
+
+    <div id="bookingSuccessCard" class="hidden bg-emerald-950/70 border border-emerald-400/40 p-4 rounded-2xl text-zinc-100 space-y-3">
+      <div class="font-bold text-base text-emerald-300">Randevunuz Kaydedildi!</div>
+      <p id="bookingSuccessSummary" class="text-sm text-emerald-100"></p>
+      <a id="btnSendWhatsapp" href="#" target="_blank" class="block text-center gold-btn font-extrabold py-2.5 rounded-xl text-sm">
+        WhatsApp ile Salona Bildir
+      </a>
+    </div>
+
+    <!-- Profilim / Uye Bilgileri ve Randevu Sorgulama -->
+    <section id="profilim-alani" class="appy-card p-4 rounded-2xl space-y-3 scroll-mt-20">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest gold-font">Uye &amp; Randevu Takibi</span>
+          <h2 class="text-sm font-bold text-white">Profilim</h2>
+        </div>
+        <span class="text-[10px] text-zinc-400">Istege Bagli</span>
+      </div>
+
+      <div id="profileSummaryBox" class="p-3 rounded-xl bg-zinc-900/90 border border-amber-500/20 text-xs text-zinc-300 space-y-1">
+        <div class="font-bold text-white" id="profileDisplayName">Misafir Profil</div>
+        <div class="text-zinc-400" id="profileDisplayPhone">Kayitli telefon yok. Randevu alirken kaydedebilir veya asagidan sorgulayabilirsiniz.</div>
+      </div>
+
+      <div class="flex gap-2">
+        <input type="tel" id="lookupPhone" placeholder="Telefon numaraniz (05XX...)" class="appy-input flex-1 rounded-xl px-3 py-2 text-xs" />
+        <button type="button" onclick="lookupCustomerBookings()" class="gold-btn font-extrabold px-3.5 py-2 rounded-xl text-xs shrink-0">
+          Sorgula
+        </button>
+      </div>
+      <div id="lookupResults" class="space-y-1.5 text-xs"></div>
+    </section>
+
+    <!-- Adres ve Haritada Gor -->
+    <section id="adres-alani" class="appy-card p-4 rounded-2xl space-y-2.5 scroll-mt-20">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest gold-font">Konum</span>
+          <h2 class="text-sm font-bold text-white">Adres ve Haritada Gor</h2>
+        </div>
+        <a id="mapLinkBtn" href="https://www.google.com/maps/search/?api=1&query=SALOON+A+KUAFOR+ESKISEHIR" target="_blank" rel="noopener noreferrer"
+          class="gold-btn text-xs font-extrabold px-3.5 py-2 rounded-xl transition shrink-0">
+          Haritada Gor
+        </a>
+      </div>
+      <p id="salonAddressText" class="text-xs text-zinc-400 leading-relaxed">
+        Saloon A Kuafor &middot; Esentepe Mahallesi Egitimciler Caddesi No:44-A (Tepebasi / Eskisehir).
+      </p>
+    </section>
+  </main>
+
+  <!-- Salon Yonetim Paneli -->
+  <main id="viewAdmin" class="hidden max-w-lg mx-auto px-4 mt-3 space-y-3.5">
+    <section id="adminLoginBox" class="appy-card p-5 rounded-2xl space-y-3">
+      <h2 class="font-bold text-base text-white">Yonetim Girisi</h2>
+      <p class="text-xs text-zinc-400">Ad Soyad ve sifrenizle giris yapabilirsiniz.</p>
+      <input type="text" id="adminNameInput" placeholder="Ad Soyad (Orn: Ayse Akbas)" class="appy-input w-full rounded-xl px-3 py-2.5 text-sm" />
+      <input type="password" id="adminPassInput" placeholder="Sifre" class="appy-input w-full rounded-xl px-3 py-2.5 text-sm" />
+      <button onclick="loginAdmin()" class="w-full gold-btn font-extrabold py-2.5 rounded-xl text-sm">Giris Yap</button>
+    </section>
+
+    <div id="adminPanelContent" class="hidden space-y-3.5">
+      <div class="flex items-center justify-between appy-card px-3.5 py-2.5 rounded-xl">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider gold-font">Salon Yonetimi</span>
+          <span id="adminActiveRoleLabel" class="ml-2 text-[11px] font-semibold text-zinc-300"></span>
+        </div>
+        <button type="button" onclick="logoutAdmin()" class="text-xs font-semibold text-zinc-200 bg-zinc-800 hover:bg-red-600 hover:text-white px-3 py-1.5 rounded-lg transition">
+          Cikis Yap
+        </button>
+      </div>
+
+      <section class="appy-card p-4 rounded-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-sm uppercase tracking-wider gold-font">Randevular</h3>
+          <input type="date" id="adminFilterDate" onchange="renderAdminBookings()" class="appy-input rounded-lg px-2 py-1 text-xs" />
+        </div>
+
+        <div id="adminStatsGrid" class="grid grid-cols-3 gap-2 mb-3 text-center">
+          <div class="bg-zinc-900/90 border border-amber-500/20 rounded-xl p-2.5">
+            <div class="text-[11px] text-zinc-400">Toplam</div>
+            <div id="statTotalCount" class="text-base font-extrabold text-white mt-0.5">0</div>
+          </div>
+          <div class="bg-zinc-900/90 border border-amber-500/20 rounded-xl p-2.5">
+            <div class="text-[11px] text-zinc-400">Onayli</div>
+            <div id="statApprovedCount" class="text-base font-extrabold text-emerald-400 mt-0.5">0</div>
+          </div>
+          <div id="ownerRevenueCard" class="bg-zinc-900/90 border border-amber-500/20 rounded-xl p-2.5">
+            <div class="text-[11px] text-zinc-400">Tahmini Ciro</div>
+            <div id="statRevenueTotal" class="text-sm font-extrabold gold-font mt-1">0 TL</div>
+          </div>
+        </div>
+
+        <div id="adminBookingsList" class="space-y-2 text-sm">
+          <p class="text-zinc-400 text-xs">Yukleniyor...</p>
+        </div>
+      </section>
+
+      <!-- Sadece Ayse Akbas icin Personel Yonetimi -->
+      <section id="ownerStaffManageSection" class="appy-card p-4 rounded-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm uppercase tracking-wider gold-font">Personel Ekle &amp; Yonet</h3>
+          <span id="staffSaveStatus" class="text-[11px] font-semibold text-emerald-400"></span>
+        </div>
+        <p class="text-[11px] text-zinc-400">Yeni personel ekleyebilir veya mevcut personeli kaldirabilirsiniz.</p>
+        <div class="flex gap-1.5">
+          <input type="text" id="newStaffName" placeholder="Yeni personel Ad Soyad" class="appy-input flex-1 rounded-lg px-2.5 py-1.5 text-xs" />
+          <input type="text" id="newStaffPass" placeholder="Sifre (varsayilan 1234)" class="appy-input w-28 rounded-lg px-2.5 py-1.5 text-xs" />
+          <button type="button" onclick="addStaffMember()" class="gold-btn px-3 py-1.5 rounded-lg text-xs font-extrabold shrink-0">Ekle</button>
+        </div>
+        <div id="adminStaffListEditor" class="space-y-1.5"></div>
+      </section>
+
+      <section class="appy-card p-4 rounded-2xl space-y-3">
+        <h3 class="font-bold text-sm uppercase tracking-wider gold-font">Hizli Manuel Randevu Ekle</h3>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <select id="manStaff" class="appy-input rounded-lg p-2"></select>
+          <select id="manService" class="appy-input rounded-lg p-2"></select>
+          <input type="date" id="manDate" class="appy-input rounded-lg p-2" />
+          <input type="time" id="manTime" value="10:00" class="appy-input rounded-lg p-2" />
+          <input type="text" id="manName" placeholder="Musteri Ad Soyad" class="appy-input rounded-lg p-2" />
+          <input type="tel" id="manPhone" placeholder="Telefon (05XX...)" class="appy-input rounded-lg p-2" />
+        </div>
+        <button onclick="createManualBooking()" class="w-full gold-btn font-extrabold py-2.5 rounded-xl text-xs">
+          Manuel Randevu Kaydet
+        </button>
+      </section>
+
+      <section class="appy-card p-4 rounded-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm uppercase tracking-wider gold-font">Personel Saat Araligi Kapatma</h3>
+          <span id="slotBlockSaveStatus" class="text-[11px] font-semibold text-emerald-400"></span>
+        </div>
+        <p class="text-[11px] text-zinc-400">Ornek: 10:00 ile 14:00 arasi secip kapatabilir veya kapatilmis saatleri acabilirsiniz.</p>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <select id="blockStaffSelect" onchange="renderBlockedSlotsList()" class="appy-input rounded-lg p-2"></select>
+          <input type="date" id="blockDateInput" onchange="renderBlockedSlotsList()" class="appy-input rounded-lg p-2" />
+          <div>
+            <label class="text-[10px] font-semibold text-zinc-400">Baslangic Saati</label>
+            <input type="time" id="blockStartTime" value="10:00" class="appy-input w-full rounded-lg p-2 mt-0.5" />
+          </div>
+          <div>
+            <label class="text-[10px] font-semibold text-zinc-400">Bitis Saati</label>
+            <input type="time" id="blockEndTime" value="14:00" class="appy-input w-full rounded-lg p-2 mt-0.5" />
+          </div>
+        </div>
+        <button type="button" onclick="addManualBlockedRange()" class="w-full gold-btn font-extrabold py-2.5 rounded-xl text-xs">
+          Araligi Kapat
+        </button>
+        <div id="adminBlockedSlotsList" class="space-y-1.5"></div>
+      </section>
+
+      <section class="appy-card p-4 rounded-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm uppercase tracking-wider gold-font">Personel Izin Gunleri ve Kapali Tarihler</h3>
+          <span id="leaveSaveStatus" class="text-[11px] font-semibold text-emerald-400"></span>
+        </div>
+        <p class="text-[11px] text-zinc-400">Haftalik izin gununu secin veya ozel kapali tarih ekleyin.</p>
+        <div id="adminStaffLeaveEditor" class="space-y-2.5"></div>
+      </section>
+
+      <section class="appy-card p-4 rounded-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm uppercase tracking-wider gold-font">Personel - Hizmet Yetkileri</h3>
+          <span id="permSaveStatus" class="text-[11px] font-semibold text-emerald-400"></span>
+        </div>
+        <p class="text-[11px] text-zinc-400">Her uzmanin hangi islemleri yapabilecegini isaretleyin (secim yapildiginda otomatik kaydedilir).</p>
+        <div id="adminStaffPermissionsEditor" class="space-y-2.5"></div>
+        <button onclick="saveSettingsToCloud(true)" class="w-full gold-btn font-extrabold py-2.5 rounded-xl text-xs">
+          Yetkileri, Saatleri ve Hizmetleri Kaydet
+        </button>
+      </section>
+
+      <section class="appy-card p-4 rounded-2xl space-y-3">
+        <h3 class="font-bold text-sm uppercase tracking-wider gold-font">Saatleri Duzenle</h3>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div>
+            <label class="text-zinc-400 font-medium">Acilis</label>
+            <input type="time" id="cfgStartHour" class="appy-input w-full rounded-lg p-1.5 mt-1" />
+          </div>
+          <div>
+            <label class="text-zinc-400 font-medium">Kapanis</label>
+            <input type="time" id="cfgEndHour" class="appy-input w-full rounded-lg p-1.5 mt-1" />
+          </div>
+          <div>
+            <label class="text-zinc-400 font-medium">Aralik</label>
+            <select id="cfgInterval" class="appy-input w-full rounded-lg p-1.5 mt-1">
+              <option value="30">30 dk</option>
+              <option value="45">45 dk</option>
+              <option value="60">60 dk</option>
+            </select>
+          </div>
+        </div>
+        <button onclick="saveSettingsToCloud(true)" class="w-full gold-btn font-extrabold py-2.5 rounded-xl text-xs">
+          Saatleri ve Hizmetleri Kaydet
+        </button>
+      </section>
+
+      <section class="appy-card p-4 rounded-2xl space-y-3">
+        <h3 class="font-bold text-sm uppercase tracking-wider gold-font">Hizmetler (Ad / Fiyat / Sure dk)</h3>
+        <div id="adminServicesEditor" class="space-y-2"></div>
+        <div class="flex gap-1.5 pt-1">
+          <input type="text" id="newServiceName" placeholder="Hizmet adi" class="appy-input flex-1 rounded-lg px-2 py-1.5 text-xs" />
+          <input type="text" id="newServicePrice" placeholder="Fiyat" class="appy-input w-20 rounded-lg px-2 py-1.5 text-xs" />
+          <input type="number" id="newServiceDuration" placeholder="Dk" value="60" min="15" step="15" class="appy-input w-16 rounded-lg px-2 py-1.5 text-xs" />
+          <button onclick="addService()" class="gold-btn px-3 py-1.5 rounded-lg text-xs font-extrabold">Ekle</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="max-w-lg mx-auto px-4 mt-8 pt-4 border-t border-amber-500/15 text-center">
+    <p class="text-[11px] text-zinc-500 tracking-wide">
+      Tum Haklari <span class="gold-font font-semibold">Saloon A Kuafor</span> Adina Murat AKBAS&apos;a aittir
+    </p>
+  </footer>
+
+  <!-- Alt Sabit Uygulama Cubugu (Randevu & Profilim) -->
+  <nav id="bottomAppNav" class="fixed bottom-0 inset-x-0 z-30 bg-zinc-950/95 backdrop-blur border-t border-amber-500/20">
+    <div class="max-w-lg mx-auto grid grid-cols-2 py-1.5 px-4 text-center">
+      <button id="navBtnRandevu" type="button" onclick="handleBottomNav('randevu')" class="bottom-nav-active flex flex-col items-center justify-center gap-1 py-1 transition">
+        <span class="nav-icon-box w-9 h-9 rounded-xl border border-amber-500/25 bg-zinc-900 flex items-center justify-center text-sm">&#128197;</span>
+        <span class="text-[10px] font-bold tracking-wider uppercase">RANDEVU</span>
+      </button>
+
+      <button id="navBtnProfilim" type="button" onclick="handleBottomNav('profilim')" class="text-zinc-400 hover:text-amber-200 flex flex-col items-center justify-center gap-1 py-1 transition">
+        <span class="nav-icon-box w-9 h-9 rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center text-sm">&#128100;</span>
+        <span class="text-[10px] font-bold tracking-wider uppercase">PROFILIM</span>
+      </button>
+    </div>
+  </nav>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const LOGO_DATA_URL = "";
+    if (LOGO_DATA_URL) {
+      const logoImg = document.getElementById("siteLogo");
+      logoImg.src = LOGO_DATA_URL;
+      logoImg.classList.remove("hidden");
+      document.getElementById("favIcon").href = LOGO_DATA_URL;
+      document.getElementById("appleIcon").href = LOGO_DATA_URL;
+    }
+
+    const SALON_ADDRESS = "Saloon A Kuafor &middot; Esentepe Mahallesi Egitimciler Caddesi No:44-A (Odunpazari / Eskisehir).";
+    const SALON_MAP_URL = "https://www.google.com/maps/search/?api=1&query=SALOON+A+KUAFOR+ESKISEHIR";
+    document.getElementById("salonAddressText").innerHTML = SALON_ADDRESS;
+    document.getElementById("mapLinkBtn").href = SALON_MAP_URL;
+    document.getElementById("topDirectionsLink").href = SALON_MAP_URL;
+
+    // 10 adet slayt karti: gorsellerinizi img/1.jpg ... img/10.jpg olarak yerlestirebilirsiniz.
+    const gallerySlides = [
+      { category: "Salon Ortami", title: "Salon Giris &amp; Hazirlik Alani", desc: "Ferah, sade ve konforlu salon atmosferi.", src: "" },
+      { category: "Gelin Tasarimi", title: "Modern Gelin Topuzu", desc: "Ozel gunlere ozel zarif ve kalici form.", src: "" },
+      { category: "Renklendirme", title: "Dogal Kumral Rofle", desc: "Sac yapisini koruyan yumusak gecisli tonlar.", src: "" },
+      { category: "Bakim &amp; Stil", title: "Keratin &amp; Parlaklik Bakimi", desc: "Isil islem sonrasi canlandirici yogun bakim.", src: "" },
+      { category: "Renklendirme", title: "Sicak Karamel Balayage", desc: "Yuz hatlarini aydinlatan isiltili yansimalar.", src: "" },
+      { category: "Gelin Tasarimi", title: "Duvak &amp; Aksesuar Uyumu", desc: "Gelinlik ve sac formuna gore dengeli tasarim.", src: "" },
+      { category: "Bakim &amp; Stil", title: "Fon &amp; Dalga Sekillendirme", desc: "Gunluk siklik icin hacimli ve dogal bitis.", src: "" },
+      { category: "Salon Ortami", title: "Renk &amp; Bakim Koltuklari", desc: "Kisisel alan ve ozenli uygulama duzeni.", src: "" },
+      { category: "Renklendirme", title: "Kullu Ton &amp; Cila Uygulamasi", desc: "Istenmeyen yansimalari dengeleyen parlak ton.", src: "" },
+      { category: "Bakim &amp; Stil", title: "Sac Ucu &amp; Form Tazeleme", desc: "Saglikli gorunum icin duzenli bakim kesimi.", src: "" }
+    ];
+
+    let currentGalleryIdx = 0;
+    let galleryPaused = false;
+
+    function renderGallerySlide() {
+      const stage = document.getElementById("gallerySlideStage");
+      const dotsEl = document.getElementById("galleryDots");
+      const counterEl = document.getElementById("galleryCounterBadge");
+      if (!stage || gallerySlides.length === 0) return;
+
+      currentGalleryIdx = ((currentGalleryIdx % gallerySlides.length) + gallerySlides.length) % gallerySlides.length;
+      const item = gallerySlides[currentGalleryIdx];
+      if (counterEl) counterEl.textContent = `${currentGalleryIdx + 1} / ${gallerySlides.length}`;
+
+      const visualHtml = item.src
+        ? `<img src="${item.src}" alt="${item.title}" class="w-full h-44 object-cover rounded-xl border border-amber-500/25" />`
+        : `<div class="w-full h-44 rounded-xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950/30 border border-amber-500/20 flex flex-col items-center justify-center p-4 text-center">
+             <span class="text-[10px] font-bold uppercase tracking-widest text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full mb-2">${item.category}</span>
+             <div class="text-sm font-extrabold text-white">${item.title}</div>
+             <p class="text-xs text-zinc-400 mt-1">Gorsel alani hazir (Slayt #${currentGalleryIdx + 1})</p>
+           </div>`;
+
+      stage.innerHTML = `
+        <div class="space-y-2.5">
+          ${visualHtml}
+          <div class="flex items-start justify-between gap-2 pt-0.5">
+            <div>
+              <div class="text-sm font-bold text-white">${item.title}</div>
+              <p class="text-xs text-zinc-400">${item.desc}</p>
+            </div>
+            <span class="text-[10px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full shrink-0">${item.category}</span>
+          </div>
+        </div>
+      `;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = gallerySlides.map((_, idx) => `
+          <button type="button" onclick="goToGallerySlide(${idx})"
+            class="h-2 rounded-full transition-all ${idx === currentGalleryIdx ? 'w-5 bg-amber-400' : 'w-2 bg-zinc-700 hover:bg-zinc-500'}"></button>
+        `).join("");
+      }
+    }
+
+    window.nextGallerySlide = () => {
+      currentGalleryIdx += 1;
+      renderGallerySlide();
+    };
+
+    window.prevGallerySlide = () => {
+      currentGalleryIdx -= 1;
+      renderGallerySlide();
+    };
+
+    window.goToGallerySlide = (idx) => {
+      currentGalleryIdx = idx;
+      renderGallerySlide();
+    };
+
+    window.pauseGallerySlider = (paused) => {
+      galleryPaused = paused;
+    };
+
+    setInterval(() => {
+      if (!galleryPaused && !document.getElementById("galeri-alani")?.classList.contains("hidden")) {
+        currentGalleryIdx = (currentGalleryIdx + 1) % gallerySlides.length;
+        renderGallerySlide();
+      }
+    }, 3500);
+
+    renderGallerySlide();
+
+    const MEMBER_STORAGE_KEY = "saloonA_member_profile_v1";
+
+    function syncProfileCard(name = "", phone = "") {
+      const nameEl = document.getElementById("profileDisplayName");
+      const phoneEl = document.getElementById("profileDisplayPhone");
+      if (!nameEl || !phoneEl) return;
+      if (name || phone) {
+        nameEl.textContent = name || "Kayitli Uye";
+        phoneEl.textContent = phone ? `Telefon: ${phone}` : "Telefon kayitli degil";
+      } else {
+        nameEl.textContent = "Misafir Profil";
+        phoneEl.textContent = "Kayitli telefon yok. Randevu alirken kaydedebilir veya asagidan sorgulayabilirsiniz.";
+      }
+    }
+
+    function loadSavedMemberProfile() {
+      try {
+        const raw = localStorage.getItem(MEMBER_STORAGE_KEY);
+        if (!raw) return;
+        const prof = JSON.parse(raw);
+        if (prof.name && !document.getElementById("custName").value) {
+          document.getElementById("custName").value = prof.name;
+        }
+        if (prof.phone && !document.getElementById("custPhone").value) {
+          document.getElementById("custPhone").value = prof.phone;
+        }
+        if (prof.phone && !document.getElementById("lookupPhone").value) {
+          document.getElementById("lookupPhone").value = prof.phone;
+        }
+        if (prof.name || prof.phone) {
+          document.getElementById("savedMemberBadge")?.classList.remove("hidden");
+          syncProfileCard(prof.name, prof.phone);
+        }
+      } catch (e) {
+        console.warn("Uye profili okunamadi:", e);
+      }
+    }
+
+    window.clearMemberProfile = (ev) => {
+      if (ev) ev.preventDefault();
+      localStorage.removeItem(MEMBER_STORAGE_KEY);
+      document.getElementById("savedMemberBadge")?.classList.add("hidden");
+      syncProfileCard("", "");
+    };
+
+    loadSavedMemberProfile();
+
+    function setBottomNavActive(key) {
+      const rBtn = document.getElementById("navBtnRandevu");
+      const pBtn = document.getElementById("navBtnProfilim");
+      if (!rBtn || !pBtn) return;
+      rBtn.className = key === "randevu"
+        ? "bottom-nav-active flex flex-col items-center justify-center gap-1 py-1 transition"
+        : "text-zinc-400 hover:text-amber-200 flex flex-col items-center justify-center gap-1 py-1 transition";
+      pBtn.className = key === "profilim"
+        ? "bottom-nav-active flex flex-col items-center justify-center gap-1 py-1 transition"
+        : "text-zinc-400 hover:text-amber-200 flex flex-col items-center justify-center gap-1 py-1 transition";
+    }
+
+    window.handleBottomNav = (target) => {
+      switchTab("customer");
+      if (target === "profilim") {
+        setBottomNavActive("profilim");
+        document.getElementById("profilim-alani")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        setBottomNavActive("randevu");
+        document.getElementById("randevu-alani")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAh7GcINWIXPSe50oUs4NWW2nKH8isghNE",
+      authDomain: "saloon-a-kuafor-randvu-sistemi.firebaseapp.com",
+      projectId: "saloon-a-kuafor-randvu-sistemi",
+      storageBucket: "saloon-a-kuafor-randvu-sistemi.firebasestorage.app",
+      messagingSenderId: "889591896297",
+      appId: "1:889591896297:web:bb09d6df8b0e5d00f6f878",
+      measurementId: "G-SS7WNZN8VR"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const WEEKDAY_NAMES = {
+      0: "Pazar",
+      1: "Pazartesi",
+      2: "Sali",
+      3: "Carsamba",
+      4: "Persembe",
+      5: "Cuma",
+      6: "Cumartesi"
+    };
+
+    const OWNER_NAME_KEY = "ayse akbas";
+    const DEFAULT_STAFF_PASSWORDS = {
+      "ayse akbas": "2973",
+      "aysenur karabas": "1234",
+      "asli ege": "1234"
+    };
+
+    const teamProfiles = {
+      "Ayse Akbas": { badge: "AA", photo: "" },
+      "Aysenur Karabas": { badge: "AK", photo: "" },
+      "Asli Ege": { badge: "AE", photo: "" }
+    };
+
+    let salonConfig = {
+      whatsapp: "905412723688",
+      staff: ["Ayse Akbas", "Aysenur Karabas", "Asli Ege"],
+      staffPasswords: { ...DEFAULT_STAFF_PASSWORDS },
+      services: [
+        { name: "Gelin Tasarimi", price: "Fiyat Sorunuz", duration: 120 },
+        { name: "Renklendirme & Rofle", price: "Fiyat Sorunuz", duration: 90 },
+        { name: "Guzellik & Bakim", price: "Fiyat Sorunuz", duration: 60 }
+      ],
+      staffServices: {
+        "Ayse Akbas": ["Gelin Tasarimi"],
+        "Aysenur Karabas": ["Renklendirme & Rofle"],
+        "Asli Ege": ["Guzellik & Bakim"]
+      },
+      staffLeaves: {
+        "Ayse Akbas": { weeklyOffDay: 0, closedDates: [] },
+        "Aysenur Karabas": { weeklyOffDay: 0, closedDates: [] },
+        "Asli Ege": { weeklyOffDay: 0, closedDates: [] }
+      },
+      blockedSlots: {},
+      blockedRanges: {},
+      startHour: "09:00",
+      endHour: "20:00",
+      interval: 60
+    };
+
+    let selectedStaff = salonConfig.staff[0];
+    let selectedService = salonConfig.services[0].name;
+    let selectedTime = "";
+    let lastSelectionSource = "staff";
+    let allBookings = [];
+    let isAdminLoggedIn = false;
+    let activeAdminRole = "owner";
+    let activeAdminName = "Ayse Akbas";
+
+    function normalizeTrKey(str) {
+      return String(str || "")
+        .trim()
+        .toLocaleLowerCase("tr")
+        .replace(/g/g, "g")
+        .replace(/u/g, "u")
+        .replace(/s/g, "s")
+        .replace(/i/g, "i")
+        .replace(/o/g, "o")
+        .replace(/c/g, "c")
+        .replace(/\s+/g, " ");
+    }
+
+    function findMatchedStaffName(rawInput) {
+      const key = normalizeTrKey(rawInput);
+      if (!key) return "";
+      const fromConfig = salonConfig.staff.find(st => normalizeTrKey(st) === key);
+      if (fromConfig) return fromConfig;
+      if (key === OWNER_NAME_KEY) return "Ayse Akbas";
+      if (key === "aysenur karabas") return "Aysenur Karabas";
+      if (key === "asli ege") return "Asli Ege";
+      return "";
+    }
+
+    function getExpectedStaffPassword(staffName) {
+      const key = normalizeTrKey(staffName);
+      if (salonConfig.staffPasswords && salonConfig.staffPasswords[key]) {
+        return String(salonConfig.staffPasswords[key]);
+      }
+      if (DEFAULT_STAFF_PASSWORDS[key]) {
+        return DEFAULT_STAFF_PASSWORDS[key];
+      }
+      return "1234";
+    }
+
+    window.openUnifiedLoginModal = () => {
+      const modal = document.getElementById("unifiedLoginModal");
+      if (!modal) return;
+      modal.classList.remove("hidden");
+      const inp = document.getElementById("unifiedLoginIdentity");
+      const passInp = document.getElementById("unifiedLoginPassword");
+      if (passInp) passInp.value = "";
+      handleUnifiedIdentityInput();
+      setTimeout(() => inp?.focus(), 40);
+    };
+
+    window.closeUnifiedLoginModal = () => {
+      document.getElementById("unifiedLoginModal")?.classList.add("hidden");
+    };
+
+    window.closeUnifiedLoginOnBackdrop = (ev) => {
+      if (ev.target && ev.target.id === "unifiedLoginModal") {
+        closeUnifiedLoginModal();
+      }
+    };
+
+    window.handleUnifiedIdentityInput = () => {
+      const raw = document.getElementById("unifiedLoginIdentity")?.value || "";
+      const passRow = document.getElementById("unifiedPasswordRow");
+      const passInp = document.getElementById("unifiedLoginPassword");
+      const hintEl = document.getElementById("unifiedLoginHint");
+      const matchedStaff = findMatchedStaffName(raw);
+
+      if (matchedStaff) {
+        passRow?.classList.remove("hidden");
+        if (passInp) passInp.required = true;
+        if (hintEl) hintEl.textContent = `${matchedStaff} icin personel sifresi gerekiyor.`;
+      } else {
+        passRow?.classList.add("hidden");
+        if (passInp) {
+          passInp.required = false;
+          passInp.value = "";
+        }
+        if (hintEl) {
+          const digits = normalizePhoneDigits(raw);
+          hintEl.textContent = digits.length >= 7
+            ? "Musteri/uye numarasi algilandi: Profilim ekranina yonlendirilecek."
+            : "Uye/musteri girisi icin telefon numaranizi (05XX...) veya ekip icin Ad Soyad yazin.";
+        }
+      }
+    };
+
+    function activateAdminSession(staffDisplayName) {
+      const isOwner = normalizeTrKey(staffDisplayName) === OWNER_NAME_KEY;
+      activeAdminName = staffDisplayName;
+      activeAdminRole = isOwner ? "owner" : "staff";
+      isAdminLoggedIn = true;
+
+      document.getElementById("adminTabBar").classList.remove("hidden");
+      document.getElementById("adminTabBar").classList.add("grid");
+      document.getElementById("adminLoginBox").classList.add("hidden");
+      document.getElementById("adminPanelContent").classList.remove("hidden");
+
+      switchTab("admin");
+      applyAdminFocusMode(true);
+      applyRoleVisibility();
+      renderAdminBookings();
+      syncAdminInputs();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.submitUnifiedLogin = (ev) => {
+      if (ev) ev.preventDefault();
+      const raw = (document.getElementById("unifiedLoginIdentity")?.value || "").trim();
+      const pass = document.getElementById("unifiedLoginPassword")?.value || "";
+      const matchedStaff = findMatchedStaffName(raw);
+
+      if (matchedStaff) {
+        const expectedPass = getExpectedStaffPassword(matchedStaff);
+        if (pass !== expectedPass) {
+          alert("Hatali sifre!");
+          return;
+        }
+        closeUnifiedLoginModal();
+        activateAdminSession(matchedStaff);
+        return;
+      }
+
+      const digits = normalizePhoneDigits(raw);
+      if (digits.length < 7) {
+        alert("Gecerli bir personel Ad Soyad bilgisi veya telefon numarasi giriniz.");
+        return;
+      }
+
+      closeUnifiedLoginModal();
+      switchTab("customer");
+      setBottomNavActive("profilim");
+
+      const currentName = document.getElementById("custName")?.value.trim() || "";
+      try {
+        localStorage.setItem(MEMBER_STORAGE_KEY, JSON.stringify({ name: currentName, phone: raw }));
+      } catch (e) {
+        console.warn("Uye profili kaydedilemedi:", e);
+      }
+
+      document.getElementById("custPhone").value = raw;
+      document.getElementById("lookupPhone").value = raw;
+      document.getElementById("savedMemberBadge")?.classList.remove("hidden");
+      syncProfileCard(currentName, raw);
+      lookupCustomerBookings();
+      document.getElementById("profilim-alani")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    function applyAdminFocusMode(active) {
+      document.getElementById("publicHeader").classList.toggle("hidden", active);
+      document.getElementById("publicHero").classList.toggle("hidden", active);
+      document.getElementById("instagram-alani").classList.toggle("hidden", active);
+      document.getElementById("galeri-alani").classList.toggle("hidden", active);
+      document.getElementById("bottomAppNav").classList.toggle("hidden", active);
+    }
+
+    function applyRoleVisibility() {
+      const isOwner = activeAdminRole === "owner";
+      const revenueCard = document.getElementById("ownerRevenueCard");
+      const statsGrid = document.getElementById("adminStatsGrid");
+      const roleLabel = document.getElementById("adminActiveRoleLabel");
+      const ownerStaffSec = document.getElementById("ownerStaffManageSection");
+
+      if (revenueCard) revenueCard.classList.toggle("hidden", !isOwner);
+      if (ownerStaffSec) ownerStaffSec.classList.toggle("hidden", !isOwner);
+      if (statsGrid) {
+        statsGrid.classList.toggle("grid-cols-3", isOwner);
+        statsGrid.classList.toggle("grid-cols-2", !isOwner);
+      }
+      if (roleLabel) {
+        roleLabel.textContent = activeAdminName;
+      }
+    }
+
+    function renderStaffAvatar(name, sizeClass = "w-10 h-10 text-xs") {
+      const info = teamProfiles[name] || {
+        badge: name.split(" ").map(part => part[0] || "").join("").slice(0, 2).toUpperCase() || "SA",
+        photo: ""
+      };
+      const fallbackHtml = `
+        <div class="${sizeClass} rounded-full bg-amber-500/20 text-amber-300 font-extrabold flex items-center justify-center shrink-0 border border-amber-400/50">
+          ${info.badge}
+        </div>
+      `;
+      if (!info.photo) return fallbackHtml;
+      return `
+        <img src="${info.photo}" alt="${name}"
+          onerror="this.outerHTML = \`${fallbackHtml.replace(/"/g, '&quot;').replace(/\n/g, '')}\`"
+          class="${sizeClass} rounded-full object-cover shrink-0 border border-amber-400/60 bg-zinc-900" />
+      `;
+    }
+
+    const todayStr = new Date().toISOString().split("T")[0];
+    document.getElementById("bookingDate").value = todayStr;
+    document.getElementById("bookingDate").min = todayStr;
+    document.getElementById("adminFilterDate").value = todayStr;
+    document.getElementById("manDate").value = todayStr;
+    document.getElementById("blockDateInput").value = todayStr;
+
+    function getBlockedTimesFor(staffName, dateVal) {
+      if (!staffName || !dateVal) return [];
+      const arr = salonConfig.blockedSlots?.[staffName]?.[dateVal];
+      return Array.isArray(arr) ? arr : [];
+    }
+
+    function getBlockedRangesFor(staffName, dateVal) {
+      if (!staffName || !dateVal) return [];
+      const arr = salonConfig.blockedRanges?.[staffName]?.[dateVal];
+      return Array.isArray(arr) ? arr : [];
+    }
+
+    function isManuallyBlockedSlot(slotTime, dateVal, staffName, reqDuration) {
+      const slotStart = timeToMinutes(slotTime);
+      const slotEnd = slotStart + (Number(reqDuration) || Number(salonConfig.interval) || 60);
+
+      const blocked = getBlockedTimesFor(staffName, dateVal);
+      const hitSingle = blocked.some(bTime => {
+        const bStart = timeToMinutes(bTime);
+        const bEnd = bStart + (Number(salonConfig.interval) || 60);
+        return slotStart < bEnd && slotEnd > bStart;
+      });
+      if (hitSingle) return true;
+
+      const ranges = getBlockedRangesFor(staffName, dateVal);
+      return ranges.some(r => {
+        const rStart = timeToMinutes(r.start);
+        const rEnd = timeToMinutes(r.end);
+        return slotStart < rEnd && slotEnd > rStart;
+      });
+    }
+
+    function getStaffLeaveObj(staffName) {
+      const raw = salonConfig.staffLeaves?.[staffName] || {};
+      const dayNum = raw.weeklyOffDay === "" || raw.weeklyOffDay === null || raw.weeklyOffDay === undefined
+        ? -1
+        : Number(raw.weeklyOffDay);
+      const closedDates = Array.isArray(raw.closedDates) ? raw.closedDates : [];
+      return { weeklyOffDay: dayNum, closedDates };
+    }
+
+    function getDayOffReason(staffName, dateVal) {
+      if (!staffName || !dateVal) return "";
+      const leave = getStaffLeaveObj(staffName);
+      if (leave.closedDates.includes(dateVal)) {
+        return `${staffName} secili tarihte (${dateVal}) kapalidir.`;
+      }
+      const parts = dateVal.split("-").map(Number);
+      if (parts.length === 3) {
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        if (leave.weeklyOffDay >= 0 && dt.getDay() === leave.weeklyOffDay) {
+          return `${staffName} her ${WEEKDAY_NAMES[leave.weeklyOffDay]} gunu izinlidir.`;
+        }
+      }
+      return "";
+    }
+
+    function getAllowedServicesForStaff(staffName) {
+      const configured = salonConfig.staffServices?.[staffName];
+      if (Array.isArray(configured)) {
+        return configured.filter(sName => salonConfig.services.some(srv => srv.name === sName));
+      }
+      return salonConfig.services.map(s => s.name);
+    }
+
+    function getAllowedStaffForService(serviceName) {
+      const matched = salonConfig.staff.filter(stName => {
+        const list = salonConfig.staffServices?.[stName];
+        return Array.isArray(list) && list.includes(serviceName);
+      });
+      return matched.length > 0 ? matched : [...salonConfig.staff];
+    }
+
+    function ensurePairConsistency() {
+      if (!salonConfig.staff.includes(selectedStaff)) {
+        selectedStaff = salonConfig.staff[0] || "";
+      }
+      if (lastSelectionSource === "staff") {
+        const allowedServices = getAllowedServicesForStaff(selectedStaff);
+        if (!allowedServices.includes(selectedService)) {
+          selectedService = allowedServices[0] || salonConfig.services[0]?.name || "";
+        }
+      } else {
+        const allowedStaff = getAllowedStaffForService(selectedService);
+        if (!allowedStaff.includes(selectedStaff)) {
+          selectedStaff = allowedStaff[0] || salonConfig.staff[0] || "";
+        }
+      }
+    }
+
+    function getServiceObj(name) {
+      return salonConfig.services.find(s => s.name === name) || {
+        name,
+        price: "Fiyat Sorunuz",
+        duration: Number(salonConfig.interval) || 60
+      };
+    }
+
+    function timeToMinutes(hhmm) {
+      const [h, m] = (hhmm || "09:00").split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function parsePriceNumber(priceStr) {
+      const digits = String(priceStr || "").replace(/[^\d]/g, "");
+      return digits ? Number(digits) : 0;
+    }
+
+    function normalizePhoneDigits(phone) {
+      return String(phone || "").replace(/\D/g, "").replace(/^0/, "");
+    }
+
+    function formatWaPhone(phone) {
+      let clean = String(phone || "").replace(/\D/g, "");
+      if (clean.startsWith("0")) clean = "9" + clean;
+      if (clean.length === 10) clean = "90" + clean;
+      return clean;
+    }
+
+    async function loadSettings() {
+      try {
+        const snap = await getDoc(doc(db, "settings", "salon"));
+        if (snap.exists()) {
+          const data = snap.data();
+          const mergedStaff = Array.isArray(data.staff) && data.staff.length > 0
+            ? data.staff
+            : salonConfig.staff;
+
+          salonConfig = {
+            ...salonConfig,
+            ...data,
+            whatsapp: "905412723688",
+            staff: mergedStaff,
+            staffPasswords: {
+              ...DEFAULT_STAFF_PASSWORDS,
+              ...(data.staffPasswords || {})
+            },
+            services: (data.services || salonConfig.services).map(s => ({
+              ...s,
+              duration: Number(s.duration) || Number(data.interval) || 60
+            })),
+            staffServices: {
+              ...salonConfig.staffServices,
+              ...(data.staffServices || {})
+            },
+            staffLeaves: {
+              ...salonConfig.staffLeaves,
+              ...(data.staffLeaves || {})
+            },
+            blockedSlots: {
+              ...(salonConfig.blockedSlots || {}),
+              ...(data.blockedSlots || {})
+            },
+            blockedRanges: {
+              ...(salonConfig.blockedRanges || {}),
+              ...(data.blockedRanges || {})
+            }
+          };
+          selectedStaff = salonConfig.staff[0] || "";
+          selectedService = salonConfig.services[0]?.name || "";
+        } else {
+          await setDoc(doc(db, "settings", "salon"), salonConfig);
+        }
+      } catch (e) {
+        console.warn("Varsayilan ayarlar kullaniliyor:", e);
+      }
+      ensurePairConsistency();
+      renderStaffAndServices();
+      renderTimeSlots();
+      syncAdminInputs();
+    }
+
+    onSnapshot(collection(db, "appointments"), (snapshot) => {
+      allBookings = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderTimeSlots();
+      renderAdminBookings();
+    });
+
+    function renderStaffAndServices() {
+      const eligibleStaffForService = getAllowedStaffForService(selectedService);
+      const staffEl = document.getElementById("staffList");
+      const colsClass = salonConfig.staff.length === 2 ? "grid-cols-2" : "grid-cols-3";
+      staffEl.className = `grid ${colsClass} gap-2`;
+      staffEl.innerHTML = salonConfig.staff.map(name => {
+        const isSelected = selectedStaff === name;
+        const canDoSelectedService = eligibleStaffForService.includes(name);
+        return `
+          <button type="button" onclick="selectStaff('${name.replace(/'/g, "\\'")}')"
+            class="p-2.5 rounded-xl border text-xs font-bold transition flex flex-col items-center gap-1.5 ${isSelected ? 'gold-btn border-amber-300' : canDoSelectedService ? 'bg-zinc-900/90 text-zinc-200 border-amber-500/20 hover:border-amber-400/60' : 'bg-zinc-900/40 text-zinc-500 border-zinc-800 opacity-70'}">
+            ${renderStaffAvatar(name, "w-9 h-9 text-xs")}
+            <span class="truncate max-w-full">${name}</span>
+          </button>
+        `;
+      }).join("");
+
+      const allowedServicesForStaff = getAllowedServicesForStaff(selectedStaff);
+      document.getElementById("filterModeBadge").textContent = `${selectedStaff} (${allowedServicesForStaff.length} islem)`;
+
+      const srvEl = document.getElementById("serviceList");
+      if (allowedServicesForStaff.length === 0) {
+        srvEl.innerHTML = `<p class="text-xs text-zinc-400 p-2">Bu uzman icin henuz islem tanimlanmamis.</p>`;
+      } else {
+        srvEl.innerHTML = allowedServicesForStaff.map(sName => {
+          const s = getServiceObj(sName);
+          const dur = Number(s.duration) || Number(salonConfig.interval) || 60;
+          const isSelected = selectedService === s.name;
+          return `
+            <div onclick="selectService('${s.name.replace(/'/g, "\\'")}')"
+              class="flex items-center justify-between p-3 rounded-xl border cursor-pointer transition ${isSelected ? 'border-amber-400 bg-amber-500/15' : 'border-amber-500/20 bg-zinc-900/80 hover:bg-zinc-900'}">
+              <div>
+                <div class="font-semibold text-sm text-white">${s.name}</div>
+                <div class="text-[11px] text-zinc-400">Sure: ${dur} dk</div>
+              </div>
+              <span class="text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">${s.price}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const activeSrv = getServiceObj(selectedService);
+      document.getElementById("selectedDurationBadge").textContent = `${Number(activeSrv.duration) || 60} dk`;
+    }
+
+    function generateSlots(start, end, stepMin) {
+      const slots = [];
+      const limit = timeToMinutes(end);
+      let current = timeToMinutes(start);
+      while (current < limit) {
+        const hh = String(Math.floor(current / 60)).padStart(2, "0");
+        const mm = String(current % 60).padStart(2, "0");
+        slots.push(`${hh}:${mm}`);
+        current += Number(stepMin);
+      }
+      return slots;
+    }
+
+    function isSlotBlocked(slotTime, dateVal, staffName, reqDuration) {
+      if (getDayOffReason(staffName, dateVal)) return true;
+      if (isManuallyBlockedSlot(slotTime, dateVal, staffName, reqDuration)) return true;
+
+      const slotStart = timeToMinutes(slotTime);
+      const slotEnd = slotStart + (Number(reqDuration) || 60);
+      const dayEnd = timeToMinutes(salonConfig.endHour);
+      if (slotEnd > dayEnd) return true;
+
+      return allBookings.some(b => {
+        if (b.date !== dateVal || b.staff !== staffName || b.status === "cancelled") return false;
+        const bStart = timeToMinutes(b.time);
+        const bDur = Number(b.duration) || Number(salonConfig.interval) || 60;
+        const bEnd = bStart + bDur;
+        return slotStart < bEnd && slotEnd > bStart;
+      });
+    }
+
+    function renderTimeSlots() {
+      const dateVal = document.getElementById("bookingDate").value;
+      const offReason = getDayOffReason(selectedStaff, dateVal);
+      const bannerEl = document.getElementById("staffDayOffBanner");
+      if (offReason) {
+        bannerEl.innerHTML = offReason;
+        bannerEl.classList.remove("hidden");
+        selectedTime = "";
+      } else {
+        bannerEl.innerHTML = "";
+        bannerEl.classList.add("hidden");
+      }
+
+      const slots = generateSlots(salonConfig.startHour, salonConfig.endHour, salonConfig.interval);
+      const activeSrv = getServiceObj(selectedService);
+      const reqDuration = Number(activeSrv.duration) || Number(salonConfig.interval) || 60;
+
+      const container = document.getElementById("timeSlots");
+      container.innerHTML = slots.map(t => {
+        const isBooked = isSlotBlocked(t, dateVal, selectedStaff, reqDuration);
+        const isSelected = selectedTime === t && !isBooked;
+        return `
+          <button type="button" ${isBooked ? 'disabled' : `onclick="selectTime('${t}')"`}
+            class="py-2 rounded-xl border transition ${isBooked ? 'slot-booked' : isSelected ? 'slot-selected' : 'bg-zinc-900/90 text-zinc-200 border-amber-500/20 hover:border-amber-400/60'}">
+            ${t}
+          </button>
+        `;
+      }).join("");
+    }
+
+    window.selectStaff = (name) => {
+      selectedStaff = name;
+      lastSelectionSource = "staff";
+      ensurePairConsistency();
+      selectedTime = "";
+      renderStaffAndServices();
+      renderTimeSlots();
+    };
+
+    window.selectService = (name) => {
+      selectedService = name;
+      lastSelectionSource = "service";
+      ensurePairConsistency();
+      selectedTime = "";
+      renderStaffAndServices();
+      renderTimeSlots();
+    };
+
+    window.selectTime = (time) => {
+      selectedTime = time;
+      renderTimeSlots();
+    };
+
+    document.getElementById("bookingDate").addEventListener("change", () => {
+      selectedTime = "";
+      renderTimeSlots();
+    });
+
+    window.createBooking = async () => {
+      const date = document.getElementById("bookingDate").value;
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const note = document.getElementById("custNote").value.trim();
+      const saveMember = document.getElementById("saveMemberProfileCheck")?.checked;
+
+      if (!selectedStaff || !selectedService || !date || !selectedTime) {
+        alert("Lutfen personel, hizmet, tarih ve saat seciniz.");
+        return;
+      }
+      if (!name || !phone) {
+        alert("Lutfen adinizi ve telefon numaranizi giriniz.");
+        return;
+      }
+
+      if (saveMember) {
+        try {
+          localStorage.setItem(MEMBER_STORAGE_KEY, JSON.stringify({ name, phone }));
+          document.getElementById("savedMemberBadge")?.classList.remove("hidden");
+          syncProfileCard(name, phone);
+        } catch (e) {
+          console.warn("Uye profili kaydedilemedi:", e);
+        }
+      }
+
+      const srvObj = getServiceObj(selectedService);
+      const duration = Number(srvObj.duration) || Number(salonConfig.interval) || 60;
+      const price = srvObj.price || "Fiyat Sorunuz";
+
+      const btn = document.getElementById("btnSubmitBooking");
+      btn.disabled = true;
+      btn.textContent = "Kaydediliyor...";
+
+      try {
+        await addDoc(collection(db, "appointments"), {
+          staff: selectedStaff,
+          service: selectedService,
+          duration,
+          price,
+          status: "pending",
+          date,
+          time: selectedTime,
+          customerName: name,
+          customerPhone: phone,
+          note,
+          createdAt: new Date().toISOString()
+        });
+
+        const summary = `${date} saat ${selectedTime} (${duration} dk) - ${selectedStaff} (${selectedService})`;
+        document.getElementById("bookingSuccessSummary").textContent = summary;
+
+        const waText = encodeURIComponent(
+          `Merhaba Saloon A Kuafor, randevu olusturdum:\n- Ad Soyad: ${name}\n- Telefon: ${phone}\n- Uzman: ${selectedStaff}\n- Islem: ${selectedService} (${duration} dk)\n- Tarih/Saat: ${date} - ${selectedTime}${note ? `\n- Not: ${note}` : ""}`
+        );
+        const waUrl = `https://wa.me/905412723688?text=${waText}`;
+        document.getElementById("btnSendWhatsapp").href = waUrl;
+        document.getElementById("bookingSuccessCard").classList.remove("hidden");
+
+        selectedTime = "";
+        document.getElementById("custNote").value = "";
+        if (!saveMember) {
+          document.getElementById("custName").value = "";
+          document.getElementById("custPhone").value = "";
+        }
+        renderTimeSlots();
+
+        window.open(waUrl, "_blank");
+      } catch (err) {
+        alert("Hata olustu: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Randevuyu Onayla";
+      }
+    };
+
+    window.lookupCustomerBookings = () => {
+      const target = normalizePhoneDigits(document.getElementById("lookupPhone").value);
+      const out = document.getElementById("lookupResults");
+      if (!target || target.length < 7) {
+        out.innerHTML = `<p class="text-zinc-400">Gecerli bir telefon numarasi girin.</p>`;
+        return;
+      }
+      const matches = allBookings
+        .filter(b => normalizePhoneDigits(b.customerPhone).includes(target))
+        .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+      if (matches.length === 0) {
+        out.innerHTML = `<p class="text-zinc-400">Bu numaraya ait randevu bulunamadi.</p>`;
+        return;
+      }
+      out.innerHTML = matches.map(b => {
+        const stLabel = b.status === "approved" ? "Onaylandi" : b.status === "cancelled" ? "Iptal" : "Beklemede";
+        return `<div class="p-2.5 rounded-xl bg-zinc-900/90 border border-amber-500/20 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-white">${b.date} &middot; ${b.time} &mdash; ${b.service}</div>
+            <div class="text-zinc-400">Uzman: ${b.staff}</div>
+          </div>
+          <span class="font-bold gold-font shrink-0">${stLabel}</span>
+        </div>`;
+      }).join("");
+    };
+
+    window.switchTab = (tab) => {
+      if (tab === "admin" && !isAdminLoggedIn) return;
+      const isCust = tab === "customer";
+      document.getElementById("viewCustomer").classList.toggle("hidden", !isCust);
+      document.getElementById("viewAdmin").classList.toggle("hidden", isCust);
+      document.getElementById("btnTabCustomer").className = isCust ? "py-2.5 rounded-lg transition tab-active" : "py-2.5 rounded-lg transition text-zinc-300 hover:text-white";
+      document.getElementById("btnTabAdmin").className = !isCust ? "py-2.5 rounded-lg transition tab-active" : "py-2.5 rounded-lg transition text-zinc-300 hover:text-white";
+      applyAdminFocusMode(!isCust && isAdminLoggedIn);
+      if (isCust) setBottomNavActive("randevu");
+    };
+
+    window.loginAdmin = () => {
+      const rawName = document.getElementById("adminNameInput")?.value || "";
+      const pass = document.getElementById("adminPassInput")?.value || "";
+      const matchedStaff = findMatchedStaffName(rawName);
+      if (!matchedStaff) {
+        alert("Kayitli personel Ad Soyad bilgisi giriniz.");
+        return;
+      }
+      if (pass === getExpectedStaffPassword(matchedStaff)) {
+        activateAdminSession(matchedStaff);
+      } else {
+        alert("Hatali sifre!");
+      }
+    };
+
+    window.logoutAdmin = () => {
+      isAdminLoggedIn = false;
+      activeAdminRole = "owner";
+      activeAdminName = "Ayse Akbas";
+      applyAdminFocusMode(false);
+      switchTab("customer");
+      document.getElementById("adminTabBar").classList.add("hidden");
+      document.getElementById("adminTabBar").classList.remove("grid");
+      document.getElementById("adminPanelContent").classList.add("hidden");
+      document.getElementById("adminLoginBox").classList.remove("hidden");
+      document.getElementById("adminNameInput").value = "";
+      document.getElementById("adminPassInput").value = "";
+      setBottomNavActive("randevu");
+    };
+
+    function statusBadgeHtml(status) {
+      if (status === "approved") {
+        return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">Onaylandi</span>`;
+      }
+      if (status === "cancelled") {
+        return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/35">Iptal</span>`;
+      }
+      return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35">Beklemede</span>`;
+    }
+
+    window.renderAdminBookings = () => {
+      applyRoleVisibility();
+      const filterDate = document.getElementById("adminFilterDate").value;
+      const list = allBookings
+        .filter(b => !filterDate || b.date === filterDate)
+        .sort((a, b) => a.time.localeCompare(b.time));
+
+      const activeList = list.filter(b => b.status !== "cancelled");
+      const approvedCount = list.filter(b => b.status === "approved").length;
+      const totalRevenue = activeList.reduce((sum, b) => {
+        const srv = getServiceObj(b.service);
+        return sum + parsePriceNumber(b.price || srv.price);
+      }, 0);
+
+      document.getElementById("statTotalCount").textContent = String(list.length);
+      document.getElementById("statApprovedCount").textContent = String(approvedCount);
+      if (activeAdminRole === "owner") {
+        document.getElementById("statRevenueTotal").textContent = totalRevenue > 0 ? `${totalRevenue.toLocaleString("tr-TR")} TL` : "0 TL";
+      }
+
+      const el = document.getElementById("adminBookingsList");
+      if (list.length === 0) {
+        el.innerHTML = `<p class="text-zinc-400 text-xs">Secili tarihte randevu bulunmuyor.</p>`;
+        return;
+      }
+
+      el.innerHTML = list.map(b => {
+        const st = b.status || "pending";
+        const dur = Number(b.duration) || Number(getServiceObj(b.service).duration) || 60;
+        const waPhone = formatWaPhone(b.customerPhone);
+        const waConfirmText = encodeURIComponent(
+          `Merhaba ${b.customerName}, Saloon A Kuafor ${b.date} saat ${b.time} (${b.staff} - ${b.service}) randevunuz onaylanmistir.`
+        );
+        const waLink = waPhone ? `https://wa.me/${waPhone}?text=${waConfirmText}` : "";
+
+        return `
+          <div class="p-3 rounded-xl border border-amber-500/20 bg-zinc-900/90 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-white">${b.time} - ${b.customerName}</span>
+                  ${statusBadgeHtml(st)}
+                </div>
+                <div class="text-xs text-zinc-300 mt-0.5">${b.staff} - <span class="font-semibold gold-font">${b.service}</span> (${dur} dk)</div>
+                <div class="text-xs text-zinc-400">Tel: ${b.customerPhone} ${b.note ? `- Not: ${b.note}` : ''}</div>
+              </div>
+              <button onclick="deleteBooking('${b.id}')" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold shrink-0">Sil</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1 border-t border-zinc-800">
+              <button onclick="setBookingStatus('${b.id}', 'approved')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white">Onayla</button>
+              <button onclick="setBookingStatus('${b.id}', 'cancelled')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-red-950 text-zinc-200 border border-zinc-700">Iptal Et</button>
+              ${waLink ? `<a href="${waLink}" target="_blank" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg gold-btn">WhatsApp Onay</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    window.addStaffMember = async () => {
+      if (activeAdminRole !== "owner") return;
+      const nameInput = document.getElementById("newStaffName");
+      const passInput = document.getElementById("newStaffPass");
+      const name = (nameInput?.value || "").trim();
+      const pass = (passInput?.value || "").trim() || "1234";
+      if (!name) {
+        alert("Lutfen personel Ad Soyad bilgisini girin.");
+        return;
+      }
+      const key = normalizeTrKey(name);
+      if (salonConfig.staff.some(st => normalizeTrKey(st) === key)) {
+        alert("Bu isimde personel zaten kayitli.");
+        return;
+      }
+
+      salonConfig.staff.push(name);
+      salonConfig.staffPasswords[key] = pass;
+      salonConfig.staffServices[name] = salonConfig.services.map(s => s.name);
+      salonConfig.staffLeaves[name] = { weeklyOffDay: 0, closedDates: [] };
+
+      if (nameInput) nameInput.value = "";
+      if (passInput) passInput.value = "";
+
+      ensurePairConsistency();
+      renderStaffAndServices();
+      renderTimeSlots();
+      syncAdminInputs();
+      await saveSettingsToCloud(false);
+
+      const stEl = document.getElementById("staffSaveStatus");
+      if (stEl) {
+        stEl.textContent = "Personel eklendi";
+        setTimeout(() => { stEl.textContent = ""; }, 2000);
+      }
+    };
+
+    window.removeStaffMember = async (staffIndex) => {
+      if (activeAdminRole !== "owner") return;
+      const targetName = salonConfig.staff[staffIndex];
+      if (!targetName || normalizeTrKey(targetName) === OWNER_NAME_KEY) return;
+      if (!confirm(`${targetName} personelini listeden kaldirmak istediginize emin misiniz?`)) return;
+
+      salonConfig.staff.splice(staffIndex, 1);
+      delete salonConfig.staffPasswords[normalizeTrKey(targetName)];
+      delete salonConfig.staffServices[targetName];
+      delete salonConfig.staffLeaves[targetName];
+      delete salonConfig.blockedSlots[targetName];
+      delete salonConfig.blockedRanges[targetName];
+
+      ensurePairConsistency();
+      renderStaffAndServices();
+      renderTimeSlots();
+      syncAdminInputs();
+      await saveSettingsToCloud(false);
+    };
+
+    window.setBookingStatus = async (id, status) => {
+      await updateDoc(doc(db, "appointments", id), { status });
+    };
+
+    window.createManualBooking = async () => {
+      const staff = document.getElementById("manStaff").value;
+      const serviceName = document.getElementById("manService").value;
+      const date = document.getElementById("manDate").value;
+      const time = document.getElementById("manTime").value;
+      const customerName = document.getElementById("manName").value.trim();
+      const customerPhone = document.getElementById("manPhone").value.trim();
+
+      if (!staff || !serviceName || !date || !time || !customerName) {
+        alert("Lutfen uzman, hizmet, tarih, saat ve musteri adini giriniz.");
+        return;
+      }
+
+      const srv = getServiceObj(serviceName);
+      await addDoc(collection(db, "appointments"), {
+        staff,
+        service: serviceName,
+        duration: Number(srv.duration) || Number(salonConfig.interval) || 60,
+        price: srv.price || "Fiyat Sorunuz",
+        status: "approved",
+        date,
+        time,
+        customerName,
+        customerPhone: customerPhone || "-",
+        note: "Manuel kayit",
+        createdAt: new Date().toISOString()
+      });
+
+      document.getElementById("manName").value = "";
+      document.getElementById("manPhone").value = "";
+      alert("Manuel randevu eklendi!");
+    };
+
+    window.deleteBooking = async (id) => {
+      if (!confirm("Bu randevuyu iptal etmek istediginize emin misiniz?")) return;
+      await deleteDoc(doc(db, "appointments", id));
+    };
+
+    window.renderBlockedSlotsList = () => {
+      const staffName = document.getElementById("blockStaffSelect")?.value || salonConfig.staff[0] || "";
+      const dateVal = document.getElementById("blockDateInput")?.value || todayStr;
+      const listEl = document.getElementById("adminBlockedSlotsList");
+      if (!listEl) return;
+
+      const ranges = getBlockedRangesFor(staffName, dateVal);
+      const singles = getBlockedTimesFor(staffName, dateVal);
+
+      if (ranges.length === 0 && singles.length === 0) {
+        listEl.innerHTML = `<p class="text-[11px] text-zinc-500">${staffName} icin ${dateVal} tarihinde kapatilmis saat araligi yok.</p>`;
+        return;
+      }
+
+      const rangeHtml = ranges.map((r, idx) => `
+        <div class="flex items-center justify-between bg-red-950/50 border border-red-500/35 rounded-lg px-2.5 py-1.5 text-xs">
+          <span class="font-bold text-red-200">${dateVal} &middot; ${r.start} - ${r.end}</span>
+          <button type="button" onclick="removeManualBlockedRange('${staffName.replace(/'/g, "\\'")}', '${dateVal}', ${idx})"
+            class="bg-zinc-900 hover:bg-red-900 text-red-200 border border-red-500/40 font-bold px-2 py-0.5 rounded text-[11px]">
+            Araligi Ac
+          </button>
+        </div>
+      `).join("");
+
+      const singleHtml = singles.map(t => `
+        <div class="flex items-center justify-between bg-red-950/40 border border-red-500/30 rounded-lg px-2.5 py-1.5 text-xs">
+          <span class="font-bold text-red-200">${dateVal} &middot; ${t}</span>
+          <button type="button" onclick="removeManualBlockedSlot('${staffName.replace(/'/g, "\\'")}', '${dateVal}', '${t}')"
+            class="bg-zinc-900 hover:bg-red-900 text-red-200 border border-red-500/40 font-bold px-2 py-0.5 rounded text-[11px]">
+            Ac
+          </button>
+        </div>
+      `).join("");
+
+      listEl.innerHTML = rangeHtml + singleHtml;
+    };
+
+    window.addManualBlockedRange = async () => {
+      const staffName = document.getElementById("blockStaffSelect").value;
+      const dateVal = document.getElementById("blockDateInput").value;
+      const startVal = document.getElementById("blockStartTime").value;
+      const endVal = document.getElementById("blockEndTime").value;
+      if (!staffName || !dateVal || !startVal || !endVal) return;
+
+      if (timeToMinutes(endVal) <= timeToMinutes(startVal)) {
+        alert("Bitis saati baslangic saatinden buyuk olmalidir.");
+        return;
+      }
+
+      if (!salonConfig.blockedRanges[staffName]) salonConfig.blockedRanges[staffName] = {};
+      const current = [...getBlockedRangesFor(staffName, dateVal)];
+      current.push({ start: startVal, end: endVal });
+      current.sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+      salonConfig.blockedRanges[staffName][dateVal] = current;
+
+      renderBlockedSlotsList();
+      renderTimeSlots();
+      await saveSettingsToCloud(false);
+      const stEl = document.getElementById("slotBlockSaveStatus");
+      if (stEl) {
+        stEl.textContent = "Kaydedildi";
+        setTimeout(() => { stEl.textContent = ""; }, 2000);
+      }
+    };
+
+    window.removeManualBlockedRange = async (staffName, dateVal, idx) => {
+      const current = [...getBlockedRangesFor(staffName, dateVal)];
+      current.splice(idx, 1);
+      if (!salonConfig.blockedRanges[staffName]) salonConfig.blockedRanges[staffName] = {};
+      if (current.length > 0) salonConfig.blockedRanges[staffName][dateVal] = current;
+      else delete salonConfig.blockedRanges[staffName][dateVal];
+
+      renderBlockedSlotsList();
+      renderTimeSlots();
+      await saveSettingsToCloud(false);
+      const stEl = document.getElementById("slotBlockSaveStatus");
+      if (stEl) {
+        stEl.textContent = "Kaydedildi";
+        setTimeout(() => { stEl.textContent = ""; }, 2000);
+      }
+    };
+
+    window.removeManualBlockedSlot = async (staffName, dateVal, timeVal) => {
+      const current = getBlockedTimesFor(staffName, dateVal).filter(t => t !== timeVal);
+      if (!salonConfig.blockedSlots[staffName]) salonConfig.blockedSlots[staffName] = {};
+      if (current.length > 0) salonConfig.blockedSlots[staffName][dateVal] = current;
+      else delete salonConfig.blockedSlots[staffName][dateVal];
+
+      renderBlockedSlotsList();
+      renderTimeSlots();
+      await saveSettingsToCloud(false);
+      const stEl = document.getElementById("slotBlockSaveStatus");
+      if (stEl) {
+        stEl.textContent = "Kaydedildi";
+        setTimeout(() => { stEl.textContent = ""; }, 2000);
+      }
+    };
+
+    window.setStaffWeeklyOffDay = async (staffIndex, dayValue) => {
+      const staffName = salonConfig.staff[staffIndex];
+      if (!staffName) return;
+      const current = getStaffLeaveObj(staffName);
+      salonConfig.staffLeaves[staffName] = {
+        weeklyOffDay: Number(dayValue),
+        closedDates: current.closedDates
+      };
+      renderTimeSlots();
+      await saveSettingsToCloud(false);
+      const leaveEl = document.getElementById("leaveSaveStatus");
+      if (leaveEl) {
+        leaveEl.textContent = "Kaydedildi";
+        setTimeout(() => { leaveEl.textContent = ""; }, 2000);
+      }
+    };
+
+    window.addStaffClosedDate = async (staffIndex) => {
+      const staffName = salonConfig.staff[staffIndex];
+      const inputEl = document.getElementById(`closedDateInput_${staffIndex}`);
+      const dateVal = inputEl?.value;
+      if (!staffName || !dateVal) return;
+
+      const current = getStaffLeaveObj(staffName);
+      if (!current.closedDates.includes(dateVal)) {
+        current.closedDates.push(dateVal);
+        current.closedDates.sort();
+      }
+      salonConfig.staffLeaves[staffName] = current;
+      if (inputEl) inputEl.value = "";
+      syncAdminInputs();
+      renderTimeSlots();
+      await saveSettingsToCloud(false);
+      const leaveEl = document.getElementById("leaveSaveStatus");
+      if (leaveEl) {
+        leaveEl.textContent = "Kaydedildi";
+        setTimeout(() => { leaveEl.textContent = ""; }, 2000);
+      }
+    };
+
+    window.removeStaffClosedDate = async (staffIndex, dateVal) => {
+      const staffName = salonConfig.staff[staffIndex];
+      if (!staffName) return;
+      const current = getStaffLeaveObj(staffName);
+      current.closedDates = current.closedDates.filter(d => d !== dateVal);
+      salonConfig.staffLeaves[staffName] = current;
+      syncAdminInputs();
+      renderTimeSlots();
+      await saveSettingsToCloud(false);
+      const leaveEl = document.getElementById("leaveSaveStatus");
+      if (leaveEl) {
+        leaveEl.textContent = "Kaydedildi";
+        setTimeout(() => { leaveEl.textContent = ""; }, 2000);
+      }
+    };
+
+    window.toggleStaffService = async (staffIndex, serviceIndex, checked) => {
+      const staffName = salonConfig.staff[staffIndex];
+      const srvObj = salonConfig.services[serviceIndex];
+      if (!staffName || !srvObj) return;
+
+      const current = new Set(getAllowedServicesForStaff(staffName));
+      if (checked) current.add(srvObj.name);
+      else current.delete(srvObj.name);
+
+      salonConfig.staffServices[staffName] = Array.from(current);
+      ensurePairConsistency();
+      renderStaffAndServices();
+      renderTimeSlots();
+
+      await saveSettingsToCloud(false);
+    };
+
+    function syncAdminInputs() {
+      document.getElementById("cfgStartHour").value = salonConfig.startHour;
+      document.getElementById("cfgEndHour").value = salonConfig.endHour;
+      document.getElementById("cfgInterval").value = String(salonConfig.interval);
+
+      const staffListEditor = document.getElementById("adminStaffListEditor");
+      if (staffListEditor) {
+        staffListEditor.innerHTML = salonConfig.staff.map((stName, idx) => {
+          const isOwner = normalizeTrKey(stName) === OWNER_NAME_KEY;
+          const stPass = getExpectedStaffPassword(stName);
+          return `
+            <div class="flex items-center justify-between bg-zinc-900/90 border border-amber-500/20 rounded-xl px-3 py-2 text-xs">
+              <div>
+                <span class="font-bold text-white">${stName}</span>
+                <span class="text-zinc-400 ml-2">Sifre: ${stPass}</span>
+              </div>
+              ${isOwner
+                ? `<span class="text-[10px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full">Yonetici</span>`
+                : `<button type="button" onclick="removeStaffMember(${idx})" class="bg-red-950/70 hover:bg-red-800 text-red-200 border border-red-500/35 px-2.5 py-1 rounded-lg text-[11px] font-bold">Kaldir</button>`
+              }
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("manStaff").innerHTML = salonConfig.staff
+        .map(s => `<option value="${s}">${s}</option>`).join("");
+      document.getElementById("manService").innerHTML = salonConfig.services
+        .map(s => `<option value="${s.name}">${s.name}</option>`).join("");
+
+      const blockStaffSel = document.getElementById("blockStaffSelect");
+      const prevBlockStaff = blockStaffSel.value;
+      blockStaffSel.innerHTML = salonConfig.staff
+        .map(s => `<option value="${s}">${s}</option>`).join("");
+      if (prevBlockStaff && salonConfig.staff.includes(prevBlockStaff)) {
+        blockStaffSel.value = prevBlockStaff;
+      }
+      renderBlockedSlotsList();
+
+      const leaveEditor = document.getElementById("adminStaffLeaveEditor");
+      leaveEditor.innerHTML = salonConfig.staff.map((stName, stIdx) => {
+        const leave = getStaffLeaveObj(stName);
+        const dayOptions = [
+          `<option value="-1" ${leave.weeklyOffDay === -1 ? "selected" : ""}>Haftalik Izin Yok</option>`,
+          ...Object.entries(WEEKDAY_NAMES).map(([val, label]) =>
+            `<option value="${val}" ${leave.weeklyOffDay === Number(val) ? "selected" : ""}>Her ${label}</option>`
+          )
+        ].join("");
+
+        const chips = leave.closedDates.map(dStr => `
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-red-950/60 text-red-200 border border-red-500/35 px-2 py-0.5 rounded-full">
+            <span>${dStr}</span>
+            <button type="button" onclick="removeStaffClosedDate(${stIdx}, '${dStr}')" class="font-bold text-red-300 hover:text-white">&times;</button>
+          </span>
+        `).join("");
+
+        return `
+          <div class="p-2.5 rounded-xl bg-zinc-900/90 border border-amber-500/20 space-y-2">
+            <div class="text-xs font-bold text-white">${stName}</div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <select onchange="setStaffWeeklyOffDay(${stIdx}, this.value)" class="appy-input rounded-lg px-2 py-1.5 text-xs">
+                ${dayOptions}
+              </select>
+              <input type="date" id="closedDateInput_${stIdx}" class="appy-input rounded-lg px-2 py-1 text-xs" />
+              <button type="button" onclick="addStaffClosedDate(${stIdx})" class="gold-btn font-extrabold px-2.5 py-1.5 rounded-lg text-xs">
+                Tarih Ekle
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${chips || `<span class="text-[11px] text-zinc-500">Ozel kapali tarih yok</span>`}</div>
+          </div>
+        `;
+      }).join("");
+
+      const permEditor = document.getElementById("adminStaffPermissionsEditor");
+      permEditor.innerHTML = salonConfig.staff.map((stName, stIdx) => {
+        const allowed = getAllowedServicesForStaff(stName);
+        const checkboxes = salonConfig.services.map((srv, srvIdx) => {
+          const isChecked = allowed.includes(srv.name);
+          return `
+            <label class="inline-flex items-center gap-1.5 text-xs text-zinc-200 bg-zinc-950 border border-amber-500/25 px-2.5 py-1.5 rounded-lg cursor-pointer select-none">
+              <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleStaffService(${stIdx}, ${srvIdx}, this.checked)" class="accent-amber-400" />
+              <span>${srv.name}</span>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="p-2.5 rounded-xl bg-zinc-900/90 border border-amber-500/20 space-y-1.5">
+            <div class="text-xs font-bold text-white">${stName}</div>
+            <div class="flex flex-wrap gap-1.5">${checkboxes}</div>
+          </div>
+        `;
+      }).join("");
+
+      const editor = document.getElementById("adminServicesEditor");
+      editor.innerHTML = salonConfig.services.map((s, idx) => `
+        <div class="flex items-center gap-1.5">
+          <input type="text" value="${s.name}" onchange="updateService(${idx}, 'name', this.value)" class="appy-input flex-1 rounded-lg px-2 py-1 text-xs" />
+          <input type="text" value="${s.price}" onchange="updateService(${idx}, 'price', this.value)" class="appy-input w-20 rounded-lg px-2 py-1 text-xs" />
+          <input type="number" value="${Number(s.duration) || 60}" min="15" step="15" onchange="updateService(${idx}, 'duration', Number(this.value) || 60)" class="appy-input w-16 rounded-lg px-2 py-1 text-xs" />
+          <button onclick="removeService(${idx})" class="bg-red-950/70 text-red-300 border border-red-500/35 rounded-lg font-bold text-xs px-2 py-1">X</button>
+        </div>
+      `).join("");
+    }
+
+    window.updateService = (idx, field, val) => {
+      const oldName = salonConfig.services[idx].name;
+      salonConfig.services[idx][field] = val;
+      if (field === "name" && oldName !== val) {
+        salonConfig.staff.forEach(stName => {
+          if (Array.isArray(salonConfig.staffServices[stName])) {
+            salonConfig.staffServices[stName] = salonConfig.staffServices[stName].map(n => n === oldName ? val : n);
+          }
+        });
+        if (selectedService === oldName) selectedService = val;
+      }
+    };
+
+    window.removeService = async (idx) => {
+      const removedName = salonConfig.services[idx]?.name;
+      salonConfig.services.splice(idx, 1);
+      if (removedName) {
+        salonConfig.staff.forEach(stName => {
+          if (Array.isArray(salonConfig.staffServices[stName])) {
+            salonConfig.staffServices[stName] = salonConfig.staffServices[stName].filter(n => n !== removedName);
+          }
+        });
+      }
+      ensurePairConsistency();
+      syncAdminInputs();
+      renderStaffAndServices();
+      renderTimeSlots();
+      await saveSettingsToCloud(false);
+    };
+
+    window.addService = async () => {
+      const name = document.getElementById("newServiceName").value.trim();
+      const price = document.getElementById("newServicePrice").value.trim() || "Fiyat Sorunuz";
+      const duration = Number(document.getElementById("newServiceDuration").value) || 60;
+      if (!name) return;
+
+      salonConfig.services.push({ name, price, duration });
+      salonConfig.staff.forEach(stName => {
+        if (!Array.isArray(salonConfig.staffServices[stName])) {
+          salonConfig.staffServices[stName] = [];
+        }
+        if (!salonConfig.staffServices[stName].includes(name)) {
+          salonConfig.staffServices[stName].push(name);
+        }
+      });
+
+      document.getElementById("newServiceName").value = "";
+      document.getElementById("newServicePrice").value = "";
+      document.getElementById("newServiceDuration").value = "60";
+      syncAdminInputs();
+      renderStaffAndServices();
+      renderTimeSlots();
+      await saveSettingsToCloud(false);
+    };
+
+    window.saveSettingsToCloud = async (showAlert = true) => {
+      salonConfig.startHour = document.getElementById("cfgStartHour").value;
+      salonConfig.endHour = document.getElementById("cfgEndHour").value;
+      salonConfig.interval = Number(document.getElementById("cfgInterval").value);
+      salonConfig.whatsapp = "905412723688";
+
+      try {
+        await setDoc(doc(db, "settings", "salon"), salonConfig);
+        ensurePairConsistency();
+        renderStaffAndServices();
+        renderTimeSlots();
+        syncAdminInputs();
+
+        const statusEl = document.getElementById("permSaveStatus");
+        if (statusEl) {
+          statusEl.textContent = "Kaydedildi";
+          setTimeout(() => { statusEl.textContent = ""; }, 2000);
+        }
+        if (showAlert) {
+          alert("Kaydedildi!");
+        }
+      } catch (err) {
+        alert("Ayarlar kaydedilemedi: " + err.message);
+      }
+    };
+
+    loadSettings();
+  </script>
+</body>
+</html>
