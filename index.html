@@ -475,7 +475,7 @@
   <main id="publicView">
     <div class="page-wrap">
       <div class="hero-box">
-        <img id="mainHeroImg" src="img/1.jpg" alt="Saloon A Bayan Kuaforu" class="hero-main-img"
+        <img id="mainHeroImg" src="img/5.jpg" alt="Saloon A Bayan Kuaforu" class="hero-main-img"
           onerror="this.src='logo.jpg';" />
       </div>
 
@@ -972,15 +972,11 @@
 
     function renderThumbs() {
       const strip = document.getElementById("thumbStrip");
-      let h = "";
-      for (let i = 1; i <= 4; i++) {
-        h += `
-          <div class="thumb-item ${i === 1 ? 'active' : ''}" onclick="setHeroImg('img/${i}.jpg', this)">
-            <img src="img/${i}.jpg" alt="Salon ${i}" onerror="this.src='logo.jpg';" />
-          </div>
-        `;
-      }
-      strip.innerHTML = h;
+      strip.innerHTML = `
+        <div class="thumb-item active" onclick="setHeroImg('img/5.jpg', this)">
+          <img src="img/5.jpg" alt="Salon 5" onerror="this.src='logo.jpg';" />
+        </div>
+      `;
     }
 
     function setHeroImg(src, el) {
