@@ -94,20 +94,36 @@
 
     .page-wrap { max-width: 680px; margin: 0 auto; padding: 14px 12px 70px; }
 
-    .hero-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      margin-bottom: 10px;
+    .banner-text-box {
+      background: linear-gradient(135deg, #1B160A 0%, #111115 55%, #191408 100%);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 28px 18px;
+      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.08);
     }
 
-    .hero-main-img { width: 100%; height: 260px; object-fit: cover; display: block; background: #16140F; }
+    .banner-main-title {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
 
-    .thumb-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
-    .thumb-item { height: 76px; border-radius: 5px; overflow: hidden; border: 1px solid var(--border); cursor: pointer; background: #16140F; }
-    .thumb-item.active { border-color: var(--gold-bright); }
-    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .banner-sub-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .banner-address {
+      font-size: 12px;
+      color: var(--muted);
+    }
 
     .section-bar {
       background: linear-gradient(90deg, #2A210B 0%, #19150B 100%);
@@ -190,6 +206,47 @@
     .hours-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
     .hours-table td { padding: 11px 4px; border-bottom: 1px solid #22222A; font-size: 14px; }
     .hours-table td:last-child { text-align: right; color: var(--gold-bright); font-weight: 600; }
+    .hours-table td.closed-hour-text { color: #FF8A8A; }
+
+    .work-hours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .work-day-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #17171C;
+      flex-wrap: wrap;
+    }
+
+    .work-day-name {
+      min-width: 105px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .work-day-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .work-day-controls select,
+    .work-day-controls input[type="time"] {
+      width: auto !important;
+      padding: 7px 9px !important;
+      font-size: 12px;
+    }
 
     .date-stepper-bar {
       display: flex;
@@ -474,12 +531,11 @@
   <!-- ==================== ANA SAYFA VITRIN ==================== -->
   <main id="publicView">
     <div class="page-wrap">
-      <div class="hero-box">
-        <img id="mainHeroImg" src="img/5.jpg" alt="Saloon A Bayan Kuaforu" class="hero-main-img"
-          onerror="this.src='logo.jpg';" />
+      <div class="banner-text-box">
+        <div class="banner-main-title">SALOON A</div>
+        <div class="banner-sub-title">Bayan Kuaforu &amp; Guzellik Merkezi</div>
+        <div class="banner-address">Esentepe, Egitimciler Cd. No:44 Tepebasi Eskisehir &bull; 7/24 Online Randevu</div>
       </div>
-
-      <div class="thumb-strip" id="thumbStrip"></div>
 
       <div id="fiyatlarBolumu" class="section-bar" onclick="togglePopular()">
         <span>Sik Kullanilan Hizmetler</span>
@@ -508,15 +564,7 @@
 
       <div class="info-card">
         <h2>Calisma Saatleri</h2>
-        <table class="hours-table">
-          <tr><td>Pazartesi</td><td>09:00-19:30</td></tr>
-          <tr><td>Sali</td><td>09:00-19:30</td></tr>
-          <tr><td>Carsamba</td><td>09:00-19:30</td></tr>
-          <tr><td>Persembe</td><td>09:00-19:30</td></tr>
-          <tr><td>Cuma</td><td>09:00-19:30</td></tr>
-          <tr><td>Cumartesi</td><td>09:00-19:30</td></tr>
-          <tr><td>Pazar</td><td>09:00-19:30</td></tr>
-        </table>
+        <table class="hours-table" id="publicHoursTable"></table>
       </div>
 
       <div class="info-card">
@@ -539,9 +587,8 @@
       <button class="admin-tab owner-only-tab hidden" data-tab="admSrv" onclick="showAdminTab('admSrv', this)">Hizmet Ekle</button>
       <button class="admin-tab owner-only-tab hidden" data-tab="admStaffTab" onclick="showAdminTab('admStaffTab', this)">Personeller</button>
       <button class="admin-tab owner-only-tab hidden" data-tab="admFin" onclick="showAdminTab('admFin', this)">Kasa & Ciro</button>
+      <button class="admin-tab owner-only-tab hidden" data-tab="admHours" onclick="showAdminTab('admHours', this)">Calisma Saatleri</button>
     </nav>
-
-    <div class="grid-4" id="admKpis" style="margin-bottom:14px;"></div>
 
     <!-- SALOON A RANDEVU SISTEMI -->
     <div id="admBlockSystem" class="info-card">
@@ -554,9 +601,6 @@
           <button type="button" class="btn btn-outline-gold btn-sm" onclick="renderStaffMatrix()">Yenile</button>
         </div>
       </div>
-      <p style="font-size:12px; color:var(--muted); margin-top:6px;">
-        &lt; ve &gt; tuslariyla tek tek gun atlayabilir veya tarih alanindan gun secebilirsiniz. Onay bekleyen randevulara tiklayip onaylayabilir veya reddedebilir, acik saatlere tiklayarak kapatabilirsiniz. Gecmis saatler otomatik kapanir.
-      </p>
 
       <div class="staff-matrix-grid" id="staffMatrixGrid"></div>
     </div>
@@ -638,6 +682,7 @@
     <!-- KASA & CIRO (SADECE AYSE AKBAS) -->
     <div id="admFin" class="info-card hidden">
       <h2>Kasa & Ciro Raporu (Ayse Akbas)</h2>
+      <div class="grid-4 hidden" id="admKpis" style="margin:12px 0;"></div>
       <div class="kpi-box" style="margin:12px 0;">
         <div class="kpi-lbl">Toplam Onayli / Tamamlanan Ciro</div>
         <div class="kpi-val" id="totalCiroVal">0 TL</div>
@@ -645,6 +690,13 @@
       <div class="field"><label>Gider / Masraf Ekle (TL)</label><input type="number" id="expAmt" placeholder="0" /></div>
       <div class="field"><label>Gider Aciklamasi</label><input type="text" id="expDesc" placeholder="Boya / sarf malzeme" /></div>
       <button class="btn btn-danger" onclick="addExpense()">Gider Isle</button>
+    </div>
+
+    <!-- CALISMA SAATLERI (SADECE AYSE AKBAS) -->
+    <div id="admHours" class="info-card hidden">
+      <h2>Calisma Saatleri Ayarlari</h2>
+      <div class="work-hours-list" id="adminWorkHoursEditor"></div>
+      <button class="btn btn-gold" style="margin-top:14px;" onclick="saveWorkHours()">Calisma Saatlerini Kaydet</button>
     </div>
   </section>
 
@@ -737,6 +789,16 @@
       "12:00","12:30","13:00","13:30","14:00","14:30",
       "15:00","15:30","16:00","16:30","17:00","17:30",
       "18:00","18:30","19:00"
+    ];
+
+    const DEFAULT_WORK_HOURS = [
+      { day: "Pazartesi", open: "09:00", close: "19:30", closed: false },
+      { day: "Sali", open: "09:00", close: "19:30", closed: false },
+      { day: "Carsamba", open: "09:00", close: "19:30", closed: false },
+      { day: "Persembe", open: "09:00", close: "19:30", closed: false },
+      { day: "Cuma", open: "09:00", close: "19:30", closed: false },
+      { day: "Cumartesi", open: "09:00", close: "19:30", closed: false },
+      { day: "Pazar", open: "09:00", close: "19:30", closed: false }
     ];
 
     const DEFAULT_POPULAR = [
@@ -854,7 +916,31 @@
       return h * 60 + m;
     }
 
+    function getTurkishDayName(dateStr) {
+      if (!dateStr) return "Pazartesi";
+      const parts = dateStr.split("-").map(Number);
+      const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+      const days = ["Pazar", "Pazartesi", "Sali", "Carsamba", "Persembe", "Cuma", "Cumartesi"];
+      return days[dt.getDay()] || "Pazartesi";
+    }
+
+    function getDaySchedule(dateStr) {
+      const dayName = getTurkishDayName(dateStr);
+      const hoursList = Array.isArray(db.workHours) ? db.workHours : DEFAULT_WORK_HOURS;
+      return hoursList.find(h => h.day === dayName) || { day: dayName, open: "09:00", close: "19:30", closed: false };
+    }
+
+    function isSlotClosedByWorkHours(dateStr, slotStr) {
+      const sched = getDaySchedule(dateStr);
+      if (sched.closed) return true;
+      const slotMins = slotToMinutes(slotStr);
+      const openMins = slotToMinutes(sched.open || "09:00");
+      const closeMins = slotToMinutes(sched.close || "19:30");
+      return slotMins < openMins || slotMins >= closeMins;
+    }
+
     function isPastTimeForDate(dateStr, slotStr) {
+      if (isSlotClosedByWorkHours(dateStr, slotStr)) return true;
       const tStr = todayStr();
       if (dateStr < tStr) return true;
       if (dateStr > tStr) return false;
@@ -924,12 +1010,19 @@
     function loadDB() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.workHours) || parsed.workHours.length !== 7) {
+            parsed.workHours = JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS));
+          }
+          return parsed;
+        }
       } catch (e) {}
       return {
         staff: JSON.parse(JSON.stringify(INITIAL_STAFF)),
         popular: JSON.parse(JSON.stringify(DEFAULT_POPULAR)),
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+        workHours: JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS)),
         appointments: [],
         notes: {},
         finance: []
@@ -947,7 +1040,7 @@
     }
 
     function init() {
-      renderThumbs();
+      renderPublicWorkHours();
       renderPopular();
       renderCategories();
       renderLoginUserSelect();
@@ -962,27 +1055,74 @@
       renderAdminTimeSelect();
       renderAdminServiceDurationAccordion();
       renderStaffServicesEditor();
+      renderAdminWorkHoursEditor();
+    }
+
+    function renderPublicWorkHours() {
+      const table = document.getElementById("publicHoursTable");
+      if (!table) return;
+      const hoursList = Array.isArray(db.workHours) ? db.workHours : DEFAULT_WORK_HOURS;
+      table.innerHTML = hoursList.map(h => {
+        if (h.closed) {
+          return `<tr><td>${h.day}</td><td class="closed-hour-text">Kapali</td></tr>`;
+        }
+        return `<tr><td>${h.day}</td><td>${h.open}-${h.close}</td></tr>`;
+      }).join("");
+    }
+
+    function renderAdminWorkHoursEditor() {
+      if (!isOwnerUser()) return;
+      const wrap = document.getElementById("adminWorkHoursEditor");
+      if (!wrap) return;
+      const hoursList = Array.isArray(db.workHours) ? db.workHours : DEFAULT_WORK_HOURS;
+
+      wrap.innerHTML = hoursList.map((h, idx) => `
+        <div class="work-day-row">
+          <div class="work-day-name">${h.day}</div>
+          <div class="work-day-controls">
+            <select id="wh_status_${idx}" onchange="toggleWorkDayInputs(${idx})">
+              <option value="OPEN" ${!h.closed ? "selected" : ""}>Acik</option>
+              <option value="CLOSED" ${h.closed ? "selected" : ""}>Kapali</option>
+            </select>
+            <input type="time" id="wh_open_${idx}" value="${h.open || '09:00'}" ${h.closed ? "disabled" : ""} />
+            <span style="font-size:12px; color:var(--muted);">-</span>
+            <input type="time" id="wh_close_${idx}" value="${h.close || '19:30'}" ${h.closed ? "disabled" : ""} />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleWorkDayInputs(idx) {
+      const st = document.getElementById(`wh_status_${idx}`).value;
+      const isClosed = st === "CLOSED";
+      document.getElementById(`wh_open_${idx}`).disabled = isClosed;
+      document.getElementById(`wh_close_${idx}`).disabled = isClosed;
+    }
+
+    function saveWorkHours() {
+      if (!isOwnerUser()) return;
+      const hoursList = Array.isArray(db.workHours) ? db.workHours : JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS));
+      for (let i = 0; i < hoursList.length; i++) {
+        const closed = document.getElementById(`wh_status_${i}`).value === "CLOSED";
+        const open = document.getElementById(`wh_open_${i}`).value || "09:00";
+        const close = document.getElementById(`wh_close_${i}`).value || "19:30";
+        hoursList[i].closed = closed;
+        hoursList[i].open = open;
+        hoursList[i].close = close;
+      }
+      db.workHours = hoursList;
+      saveDB();
+      renderPublicWorkHours();
+      renderStaffMatrix();
+      renderAdminTimeSelect();
+      renderModalSlots();
+      toast("Calisma saatleri kaydedildi.");
     }
 
     function renderLoginUserSelect() {
       document.getElementById("loginUser").innerHTML = db.staff.map(s =>
         `<option value="${s.name}">${s.name}</option>`
       ).join("");
-    }
-
-    function renderThumbs() {
-      const strip = document.getElementById("thumbStrip");
-      strip.innerHTML = `
-        <div class="thumb-item active" onclick="setHeroImg('img/5.jpg', this)">
-          <img src="img/5.jpg" alt="Salon 5" onerror="this.src='logo.jpg';" />
-        </div>
-      `;
-    }
-
-    function setHeroImg(src, el) {
-      document.getElementById("mainHeroImg").src = src;
-      document.querySelectorAll(".thumb-item").forEach(x => x.classList.remove("active"));
-      el.classList.add("active");
     }
 
     function renderPopular() {
@@ -1160,8 +1300,15 @@
         else btn.classList.add("hidden");
       });
 
+      const kpisEl = document.getElementById("admKpis");
+      const finTabActive = document.querySelector('.admin-tab[data-tab="admFin"]')?.classList.contains("active");
+      if (kpisEl) {
+        if (owner && finTabActive) kpisEl.classList.remove("hidden");
+        else kpisEl.classList.add("hidden");
+      }
+
       if (!owner) {
-        ["admSrv", "admStaffTab", "admFin"].forEach(id => {
+        ["admSrv", "admStaffTab", "admFin", "admHours"].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add("hidden");
         });
@@ -1218,22 +1365,24 @@
     }
 
     function showAdminTab(id, btn) {
-      const ownerOnlyIds = ["admSrv", "admStaffTab", "admFin"];
+      const ownerOnlyIds = ["admSrv", "admStaffTab", "admFin", "admHours"];
       if (ownerOnlyIds.includes(id) && !isOwnerUser()) {
         toast("Bu bolume yalnizca Ayse Akbas erisebilir.");
         id = "admBlockSystem";
         btn = document.querySelector('.admin-tab[data-tab="admBlockSystem"]');
       }
 
-      ["admBlockSystem", "admAddAppt", "admCrm", "admSrv", "admStaffTab", "admFin"].forEach(x => {
+      ["admBlockSystem", "admAddAppt", "admCrm", "admSrv", "admStaffTab", "admFin", "admHours"].forEach(x => {
         const el = document.getElementById(x);
         if (el) el.classList.add("hidden");
       });
       document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
       document.getElementById(id).classList.remove("hidden");
       if (btn) btn.classList.add("active");
+      applyRoleVisibility();
       if (id === "admSrv" && isOwnerUser()) renderAdminServiceDurationAccordion();
       if (id === "admStaffTab" && isOwnerUser()) renderStaffServicesEditor();
+      if (id === "admHours" && isOwnerUser()) renderAdminWorkHoursEditor();
       if (id === "admAddAppt") { populateAdminStaffAndServiceSelects(); renderAdminTimeSelect(); }
     }
 
@@ -1273,7 +1422,7 @@
         <div class="kpi-box"><div class="kpi-lbl">Bugunku Randevu</div><div class="kpi-val">${listToday.length}</div></div>
         <div class="kpi-box"><div class="kpi-lbl">Onay Bekleyen</div><div class="kpi-val" style="color:var(--warn);">${pendingCount}</div></div>
         <div class="kpi-box"><div class="kpi-lbl">Musteri Sayisi</div><div class="kpi-val">${custCount}</div></div>
-        ${isOwnerUser() ? `<div class="kpi-box"><div class="kpi-lbl">Net Kasa</div><div class="kpi-val">${totalRev} TL</div></div>` : `<div class="kpi-box"><div class="kpi-lbl">Aktif Personel</div><div class="kpi-val">${db.staff.length}</div></div>`}
+        <div class="kpi-box"><div class="kpi-lbl">Net Kasa</div><div class="kpi-val">${totalRev} TL</div></div>
       `;
 
       renderStaffMatrix();
@@ -1281,6 +1430,7 @@
       if (isOwnerUser()) {
         renderAdminServiceDurationAccordion();
         renderStaffServicesEditor();
+        renderAdminWorkHoursEditor();
         document.getElementById("totalCiroVal").textContent = `${totalRev} TL`;
       }
     }
