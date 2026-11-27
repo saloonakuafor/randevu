@@ -512,7 +512,7 @@
       outline: none;
     }
 
-    input:focus, select:focus { border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 
     .auth-link-btn {
       background: none;
@@ -871,6 +871,7 @@
         </div>
         <div class="field"><label>Musteri Adi</label><input type="text" id="inName" /></div>
         <div class="field"><label>Telefon</label><input type="tel" id="inPhone" /></div>
+        <div class="field"><label>Not (Kapora / Ozel Durum)</label><input type="text" id="inNote" placeholder="Ornek: 500 TL kapora alindi, ozel boya..." /></div>
       </div>
       <button class="btn btn-gold" onclick="saveAdminBooking()">Randevuyu Ekle</button>
     </div>
@@ -1842,6 +1843,7 @@
         time: chosenSlot,
         customer: name,
         phone,
+        note: "",
         price: secretPrice,
         status: "PENDING"
       });
@@ -2179,9 +2181,10 @@
             const rowClass = isPending ? "pending-slot" : "closed-slot";
             const badgeClass = isPending ? "badge-pending" : "badge-booked";
             const badgeText = isPending ? "Onay Bekliyor" : "Kapali";
+            const noteSuffix = appt.note ? ` • Not: ${appt.note}` : "";
             const label = appt.kind === "BLOCK"
               ? `Bloke (${appt.duration || 30} dk)`
-              : `${appt.customer} - ${appt.service} (${appt.duration || 30} dk)`;
+              : `${appt.customer} - ${appt.service} (${appt.duration || 30} dk)${noteSuffix}`;
 
             return `
               <div class="staff-slot-row ${rowClass}" onclick="inspectSlot('${appt.id}')">
@@ -2236,6 +2239,7 @@
       if (!appt) return;
       const effectivePrice = appt.price !== undefined ? Number(appt.price) : getServiceSecretPrice(appt.service);
       const priceLine = isOwnerUser() && appt.kind === "BOOKING" ? `<p><strong>Tutar:</strong> ${effectivePrice} TL</p>` : "";
+      const noteLine = appt.note ? `<p><strong>Not:</strong> ${appt.note}</p>` : "";
       const occSlots = getOccupiedSlotsForAppt(appt).join(", ");
       const statusText = appt.status === "PENDING" ? "Onay Bekliyor" : (appt.kind === "BLOCK" ? "Bloke" : "Onaylandi");
 
@@ -2247,6 +2251,7 @@
         <p><strong>Musteri:</strong> ${appt.kind === "BLOCK" ? "Kapali Saat" : appt.customer}</p>
         ${appt.phone ? `<p><strong>Telefon:</strong> ${appt.phone}</p>` : ""}
         <p><strong>Hizmet:</strong> ${appt.service}</p>
+        ${noteLine}
         ${priceLine}
       `;
 
@@ -2301,12 +2306,19 @@
       const serviceName = rawSrv.replace(/\s*\(\d+\s*dk\)\s*$/, "").trim();
       const customer = document.getElementById("inName").value.trim();
       const phone = normalizePhone(document.getElementById("inPhone").value);
+      const note = (document.getElementById("inNote")?.value || "").trim();
 
       if (!time) { toast("Bu hizmet suresi icin uygun saat yok."); return; }
       if (!customer || phone.length < 10) { toast("Ad ve gecerli telefon girin."); return; }
       if (!canFitDuration(staff, date, time, duration)) { toast("Saat araligi musait degil."); return; }
 
       upsertCustomerRecord(customer, phone, "");
+      if (note) {
+        const noteKey = phone || customer;
+        if (!db.notes[noteKey]) {
+          db.notes[noteKey] = note;
+        }
+      }
 
       const secretPrice = getServiceSecretPrice(serviceName);
 
@@ -2320,6 +2332,7 @@
         duration,
         customer,
         phone,
+        note,
         price: secretPrice,
         status: "CONFIRMED"
       });
@@ -2327,6 +2340,7 @@
       saveDB();
       document.getElementById("inName").value = "";
       document.getElementById("inPhone").value = "";
+      if (document.getElementById("inNote")) document.getElementById("inNote").value = "";
       document.getElementById("inRegisteredCustomer").value = "";
       renderAdminAll();
       renderAdminTimeSelect();
