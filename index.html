@@ -818,7 +818,7 @@
         <div class="field">
           <label>Kayitli Musteriden Sec (Opsiyonel)</label>
           <select id="inRegisteredCustomer" onchange="fillFromRegisteredCustomer()">
-            <option value="">-- Elle Giris --</option>
+            <option value="">-- Kayitli Musteriden Sec --</option>
           </select>
         </div>
         <div class="field"><label>Musteri Adi</label><input type="text" id="inName" /></div>
@@ -871,8 +871,9 @@
     <!-- PERSONELLER SEKME (SADECE AYSE AKBAS) -->
     <div id="admStaffTab" class="info-card hidden">
       <h2>Yeni Personel Ekle</h2>
-      <div class="grid-3" style="margin-top:10px;">
+      <div class="grid-4" style="margin-top:10px;">
         <div class="field"><label>Personel Adi Soyadi</label><input type="text" id="newStaffName" placeholder="Ornek: Zeynep Kaya" /></div>
+        <div class="field"><label>Telefon Numarasi</label><input type="tel" id="newStaffPhone" placeholder="05XX XXX XX XX" /></div>
         <div class="field"><label>Gorev / Unvan</label><input type="text" id="newStaffRole" value="Uzman Personel" /></div>
         <div class="field"><label>Giris Sifresi</label><input type="text" id="newStaffPass" value="1234" /></div>
       </div>
@@ -964,7 +965,7 @@
     </div>
   </div>
 
-  <!-- GIRIS & KAYIT MODALI -->
+  <!-- GIRIS & KAYIT MODALI (TELEFON NUMARASI ILE GIRIS) -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal-panel" style="max-width:390px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -975,8 +976,8 @@
       <!-- GIRIS FORMU -->
       <div id="loginFormBox">
         <div class="field">
-          <label>Isim Soyad</label>
-          <input type="text" id="loginFullName" placeholder="Isim Soyad" onkeydown="if(event.key==='Enter') doLogin()" />
+          <label>Telefon Numarasi</label>
+          <input type="tel" id="loginPhone" placeholder="05XX XXX XX XX" onkeydown="if(event.key==='Enter') doLogin()" />
         </div>
         <div class="field">
           <label>Sifre</label>
@@ -1030,9 +1031,9 @@
 
   <script>
     const INITIAL_STAFF = [
-      { name: "Ayse Akbas", role: "Kurucu", pass: "2973", owner: true, services: ["ALL"] },
-      { name: "Aysenur Karabas", role: "Sac & Renk Uzmani", pass: "1234", owner: false, services: ["Sac Kesimi", "Fon", "Sac Boyama", "Ombre / Balayaj", "Keratin Bakim", "Topuz", "Sac Bakimi"] },
-      { name: "Asli Ege", role: "Bakim & Guzellik Uzmani", pass: "1234", owner: false, services: ["Manikur", "Pedikur", "Kalici Oje", "Protez Tirnak", "Profesyonel Makyaj", "Gelin Makyaji", "Kirpik Lifting", "Kas Laminasyon", "Gelin Basi", "Kas Alma", "Dudak Ustu", "Ozel Gun Hazirligi", "Yuz Agda", "Kol Agda", "Bacak Agda", "Tum Vucut Agda", "Klasik Cilt Bakimi", "Derin Nemlendirme", "Canlandirici Bakim", "Bolgesel Lazer", "Tum Vucut Lazer"] }
+      { name: "Ayse Akbas", phone: "05412723688", role: "Kurucu", pass: "2973", owner: true, services: ["ALL"] },
+      { name: "Asli Ege", phone: "05422986526", role: "Bakim & Guzellik Uzmani", pass: "1234", owner: false, services: ["Manikur", "Pedikur", "Kalici Oje", "Protez Tirnak", "Profesyonel Makyaj", "Gelin Makyaji", "Kirpik Lifting", "Kas Laminasyon", "Gelin Basi", "Kas Alma", "Dudak Ustu", "Ozel Gun Hazirligi", "Yuz Agda", "Kol Agda", "Bacak Agda", "Tum Vucut Agda", "Klasik Cilt Bakimi", "Derin Nemlendirme", "Canlandirici Bakim", "Bolgesel Lazer", "Tum Vucut Lazer"] },
+      { name: "Ayse karabas", phone: "05541756337", role: "Sac & Renk Uzmani", pass: "1234", owner: false, services: ["Sac Kesimi", "Fon", "Sac Boyama", "Ombre / Balayaj", "Keratin Bakim", "Topuz", "Sac Bakimi"] }
     ];
 
     const SLOTS = [
@@ -1139,6 +1140,16 @@
     let activeCustomer = null;
     let chosenServiceObj = { name: "Sac Kesimi", duration: 60 };
     let chosenSlot = "";
+
+    function normalizePhone(rawPhone) {
+      let digits = String(rawPhone || "").replace(/\D+/g, "");
+      if (digits.startsWith("90") && digits.length === 12) {
+        digits = "0" + digits.slice(2);
+      } else if (digits.length === 10 && digits.startsWith("5")) {
+        digits = "0" + digits;
+      }
+      return digits;
+    }
 
     function normalizeTr(str) {
       return String(str || "").trim().toLocaleLowerCase("tr");
@@ -1289,11 +1300,26 @@
       return true;
     }
 
+    function syncStaffPhones(staffList) {
+      if (!Array.isArray(staffList)) return JSON.parse(JSON.stringify(INITIAL_STAFF));
+      INITIAL_STAFF.forEach(def => {
+        const found = staffList.find(s => normalizeTr(s.name) === normalizeTr(def.name));
+        if (found) {
+          if (!found.phone) found.phone = def.phone;
+          if (def.owner) found.owner = true;
+        } else {
+          staffList.push(JSON.parse(JSON.stringify(def)));
+        }
+      });
+      return staffList;
+    }
+
     function loadDB() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          parsed.staff = syncStaffPhones(parsed.staff);
           if (!Array.isArray(parsed.workHours) || parsed.workHours.length !== 7) {
             parsed.workHours = JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS));
           }
@@ -1327,13 +1353,11 @@
 
     function upsertCustomerRecord(name, phone, pass) {
       const cleanName = String(name || "").trim();
-      const cleanPhone = String(phone || "").replace(/\s+/g, "").trim();
+      const cleanPhone = normalizePhone(phone);
       if (!cleanName || !cleanPhone) return;
       if (!Array.isArray(db.customers)) db.customers = [];
 
-      const existing = db.customers.find(c =>
-        c.phone === cleanPhone || normalizeTr(c.name) === normalizeTr(cleanName)
-      );
+      const existing = db.customers.find(c => normalizePhone(c.phone) === cleanPhone);
       if (existing) {
         existing.name = cleanName;
         existing.phone = cleanPhone;
@@ -1351,7 +1375,7 @@
       const map = new Map();
 
       (Array.isArray(db.customers) ? db.customers : []).forEach(c => {
-        const cleanPhone = String(c.phone || "").replace(/\s+/g, "").trim();
+        const cleanPhone = normalizePhone(c.phone);
         const key = cleanPhone || normalizeTr(c.name);
         if (!key) return;
         map.set(key, {
@@ -1364,7 +1388,7 @@
       db.appointments
         .filter(a => a.kind === "BOOKING" && (a.phone || a.customer))
         .forEach(a => {
-          const cleanPhone = String(a.phone || "").replace(/\s+/g, "").trim();
+          const cleanPhone = normalizePhone(a.phone);
           const key = cleanPhone || normalizeTr(a.customer);
           if (!key) return;
           if (!map.has(key)) {
@@ -1406,6 +1430,7 @@
       } catch (e) {}
       applyTheme(savedTheme);
 
+      saveDB();
       renderPublicWorkHours();
       renderPopular();
       renderCategories();
@@ -1577,7 +1602,7 @@
       const staff = document.getElementById("bkStaff").value;
       const date = document.getElementById("bkDate").value;
       const name = document.getElementById("bkName").value.trim();
-      const phone = document.getElementById("bkPhone").value.replace(/\s+/g, "").trim();
+      const phone = normalizePhone(document.getElementById("bkPhone").value);
 
       if (!chosenSlot) { toast("Lutfen uygun bir saat secin."); return; }
       if (!name || phone.length < 10) { toast("Ad soyad ve telefon numarasini girin."); return; }
@@ -1587,7 +1612,7 @@
         return;
       }
 
-      upsertCustomerRecord(name, phone, activeCustomer && activeCustomer.phone === phone ? activeCustomer.pass : "");
+      upsertCustomerRecord(name, phone, activeCustomer && normalizePhone(activeCustomer.phone) === phone ? activeCustomer.pass : "");
 
       db.appointments.push({
         id: "AP" + Date.now(),
@@ -1616,12 +1641,12 @@
     }
 
     function queryMyAppointments() {
-      const phone = document.getElementById("custQueryPhone").value.replace(/\s+/g, "").trim();
+      const phone = normalizePhone(document.getElementById("custQueryPhone").value);
       const out = document.getElementById("custQueryResult");
       if (!phone) return;
       const list = db.appointments.filter(a =>
         a.kind === "BOOKING" &&
-        a.phone.includes(phone) &&
+        normalizePhone(a.phone).includes(phone) &&
         a.status !== "CANCELLED" &&
         a.status !== "REJECTED"
       );
@@ -1664,7 +1689,7 @@
 
     function openLogin() {
       switchAuthMode("login");
-      document.getElementById("loginFullName").value = "";
+      document.getElementById("loginPhone").value = "";
       document.getElementById("loginPass").value = "";
       document.getElementById("loginModal").classList.add("open");
     }
@@ -1698,7 +1723,7 @@
 
     function doCustomerRegister() {
       const name = document.getElementById("regFullName").value.trim();
-      const phone = document.getElementById("regPhone").value.replace(/\s+/g, "").trim();
+      const phone = normalizePhone(document.getElementById("regPhone").value);
       const pass = document.getElementById("regPass").value.trim();
 
       if (!name) { toast("Lutfen isim soyad girin."); return; }
@@ -1724,16 +1749,16 @@
     }
 
     function doLogin() {
-      const fullName = document.getElementById("loginFullName").value.trim();
+      const phone = normalizePhone(document.getElementById("loginPhone").value);
       const pass = document.getElementById("loginPass").value.trim();
 
-      if (!fullName || !pass) {
-        toast("Isim soyad ve sifre girin.");
+      if (!phone || !pass) {
+        toast("Telefon numarasi ve sifre girin.");
         return;
       }
 
       const staffMatch = db.staff.find(x =>
-        normalizeTr(x.name) === normalizeTr(fullName) && String(x.pass) === pass
+        normalizePhone(x.phone) === phone && String(x.pass) === pass
       );
 
       if (staffMatch) {
@@ -1755,7 +1780,7 @@
       }
 
       const custMatch = (Array.isArray(db.customers) ? db.customers : []).find(c =>
-        normalizeTr(c.name) === normalizeTr(fullName) && String(c.pass || "") === pass
+        normalizePhone(c.phone) === phone && String(c.pass || "") === pass
       );
 
       if (custMatch) {
@@ -1768,7 +1793,7 @@
         document.getElementById("btnGoPublic").classList.add("hidden");
         document.getElementById("btnGoAdmin").classList.add("hidden");
         if (custMatch.phone) {
-          document.getElementById("custQueryPhone").value = custMatch.phone;
+          document.getElementById("custQueryPhone").value = normalizePhone(custMatch.phone);
           queryMyAppointments();
         }
         renderCustomerBanner();
@@ -1777,7 +1802,7 @@
         return;
       }
 
-      toast("Isim soyad veya sifre hatali.");
+      toast("Telefon numarasi veya sifre hatali.");
     }
 
     function applyRoleVisibility() {
@@ -2052,10 +2077,10 @@
       const duration = durMatch ? Number(durMatch[1]) : 30;
       const serviceName = rawSrv.replace(/\s*\(\d+\s*dk\)\s*$/, "").trim();
       const customer = document.getElementById("inName").value.trim();
-      const phone = document.getElementById("inPhone").value.replace(/\s+/g, "").trim();
+      const phone = normalizePhone(document.getElementById("inPhone").value);
 
       if (!time) { toast("Bu hizmet suresi icin uygun saat yok."); return; }
-      if (!customer || !phone) { toast("Ad ve telefon girin."); return; }
+      if (!customer || phone.length < 10) { toast("Ad ve gecerli telefon girin."); return; }
       if (!canFitDuration(staff, date, time, duration)) { toast("Saat araligi musait degil."); return; }
 
       upsertCustomerRecord(customer, phone, "");
@@ -2186,15 +2211,18 @@
     function addNewStaffMember() {
       if (!isOwnerUser()) return;
       const name = document.getElementById("newStaffName").value.trim();
+      const phone = normalizePhone(document.getElementById("newStaffPhone").value);
       const role = document.getElementById("newStaffRole").value.trim() || "Uzman Personel";
       const pass = document.getElementById("newStaffPass").value.trim() || "1234";
       if (!name) { toast("Personel adini girin."); return; }
-      if (db.staff.some(s => normalizeTr(s.name) === normalizeTr(name))) {
-        toast("Bu personel zaten kayitli.");
+      if (phone.length < 10) { toast("Gecerli bir telefon numarasi girin."); return; }
+      if (db.staff.some(s => normalizePhone(s.phone) === phone)) {
+        toast("Bu telefon numarasi zaten kayitli.");
         return;
       }
       db.staff.push({
         name,
+        phone,
         role,
         pass,
         owner: false,
@@ -2202,6 +2230,7 @@
       });
       saveDB();
       document.getElementById("newStaffName").value = "";
+      document.getElementById("newStaffPhone").value = "";
       populateAdminStaffAndServiceSelects();
       renderStaffMatrix();
       renderStaffServicesEditor();
@@ -2232,7 +2261,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <strong style="color:var(--accent);">${st.name}</strong>
-                <span style="font-size:12px; color:var(--muted);"> - ${st.role} (Sifre: ${st.pass})</span>
+                <span style="font-size:12px; color:var(--muted);"> - Tel: ${st.phone || "-"} &bull; ${st.role} (Sifre: ${st.pass})</span>
               </div>
               <button class="btn btn-gold btn-sm" onclick="saveStaffServices(${stIdx})">Yetkileri Kaydet</button>
             </div>
