@@ -1033,7 +1033,7 @@
     const INITIAL_STAFF = [
       { name: "Ayse Akbas", phone: "05412723688", role: "Kurucu", pass: "2973", owner: true, services: ["ALL"] },
       { name: "Asli Ege", phone: "05422986526", role: "Bakim & Guzellik Uzmani", pass: "1234", owner: false, services: ["Manikur", "Pedikur", "Kalici Oje", "Protez Tirnak", "Profesyonel Makyaj", "Gelin Makyaji", "Kirpik Lifting", "Kas Laminasyon", "Gelin Basi", "Kas Alma", "Dudak Ustu", "Ozel Gun Hazirligi", "Yuz Agda", "Kol Agda", "Bacak Agda", "Tum Vucut Agda", "Klasik Cilt Bakimi", "Derin Nemlendirme", "Canlandirici Bakim", "Bolgesel Lazer", "Tum Vucut Lazer"] },
-      { name: "Aysenur karabas", phone: "05541756337", role: "Sac & Renk Uzmani", pass: "1234", owner: false, services: ["Sac Kesimi", "Fon", "Sac Boyama", "Ombre / Balayaj", "Keratin Bakim", "Topuz", "Sac Bakimi"] }
+      { name: "Ayse karabas", phone: "05541756337", role: "Sac & Renk Uzmani", pass: "1234", owner: false, services: ["Sac Kesimi", "Fon", "Sac Boyama", "Ombre / Balayaj", "Keratin Bakim", "Topuz", "Sac Bakimi"] }
     ];
 
     const SLOTS = [
@@ -2238,6 +2238,36 @@
       toast(`${name} personele eklendi.`);
     }
 
+    function deleteStaffMember(stIdx) {
+      if (!isOwnerUser()) {
+        toast("Personel silme yetkisi yalnizca Ayse Akbas'a aittir.");
+        return;
+      }
+      const target = db.staff[stIdx];
+      if (!target) return;
+      if (target.owner) {
+        toast("Kurucu / yonetici hesabi silinemez.");
+        return;
+      }
+      if (!confirm(`${target.name} isimli personeli silmek istediginize emin misiniz?`)) {
+        return;
+      }
+
+      if (activeStaff && normalizePhone(activeStaff.phone) === normalizePhone(target.phone)) {
+        logout();
+        toast("Aktif personel hesabiniz silindi.");
+        return;
+      }
+
+      db.staff.splice(stIdx, 1);
+      saveDB();
+      populateAdminStaffAndServiceSelects();
+      renderStaffMatrix();
+      renderStaffServicesEditor();
+      renderAdminAll();
+      toast(`${target.name} silindi.`);
+    }
+
     function renderStaffServicesEditor() {
       if (!isOwnerUser()) return;
       const wrap = document.getElementById("staffServicesEditor");
@@ -2256,6 +2286,10 @@
           `;
         }).join("");
 
+        const deleteBtnHtml = st.owner
+          ? `<span style="font-size:11px; color:var(--muted); font-weight:700;">Kurucu</span>`
+          : `<button class="btn btn-danger btn-sm" onclick="deleteStaffMember(${stIdx})">Sil</button>`;
+
         return `
           <div class="staff-assign-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -2263,7 +2297,10 @@
                 <strong style="color:var(--accent);">${st.name}</strong>
                 <span style="font-size:12px; color:var(--muted);"> - Tel: ${st.phone || "-"} &bull; ${st.role} (Sifre: ${st.pass})</span>
               </div>
-              <button class="btn btn-gold btn-sm" onclick="saveStaffServices(${stIdx})">Yetkileri Kaydet</button>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="btn btn-gold btn-sm" onclick="saveStaffServices(${stIdx})">Yetkileri Kaydet</button>
+                ${deleteBtnHtml}
+              </div>
             </div>
             <div class="srv-check-grid">${checksHtml}</div>
           </div>
