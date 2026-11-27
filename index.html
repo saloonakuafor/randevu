@@ -17,6 +17,7 @@
       --text: #F5F5F7;
       --muted: #A1A1AA;
       --border: rgba(212, 175, 55, 0.22);
+      --danger: #EF4444;
       --ok: #22C55E;
       --warn: #F59E0B;
     }
@@ -42,6 +43,11 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
     .brand-title {
@@ -76,6 +82,7 @@
       border-color: transparent;
     }
     .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.4); }
     .btn-ok { background: rgba(34, 197, 94, 0.16); color: #86EFAC; border-color: rgba(34, 197, 94, 0.4); }
     main {
       flex: 1;
@@ -100,6 +107,53 @@
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 14px;
     }
+    .home-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .acc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .acc-header h2 { margin-bottom: 0; }
+    .acc-toggle {
+      background: var(--card-2);
+      color: var(--gold-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .acc-toggle:hover { border-color: var(--gold); }
+    .acc-body { display: block; }
+    .acc-body.collapsed { display: none; }
+    .service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 14px;
+      gap: 8px;
+    }
+    .nav-link-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #0A0A0C;
+      text-decoration: none;
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
     .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     input, select {
@@ -170,6 +224,60 @@
       gap: 8px;
       margin-bottom: 14px;
     }
+
+    /* Çalışma Saatleri */
+    .wh-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .wh-days-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wh-day-row {
+      display: grid;
+      grid-template-columns: 130px 125px 1fr 1fr;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .wh-day-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .wh-time-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wh-time-group label {
+      margin: 0;
+      white-space: nowrap;
+    }
+    .wh-day-row.is-closed .wh-time-select {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    @media (max-width: 768px) {
+      .wh-day-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .wh-day-name {
+        grid-column: 1 / -1;
+      }
+    }
+
     footer {
       border-top: 1px solid var(--border);
       background: var(--card);
@@ -208,14 +316,105 @@
   <main>
     <!-- ANA SAYFA -->
     <section id="sec-home" class="section active">
-      <div class="grid-2">
+      <div class="home-stack">
+        <!-- Tırnak Hizmetleri -->
         <div class="card">
-          <h2>Hizmetler</h2>
-          <div id="homeServicesList"></div>
+          <div class="acc-header">
+            <h2>Tırnak Hizmetleri</h2>
+            <button type="button" class="acc-toggle" onclick="toggleAcc('acc-nails', this)">Aç / Kapat</button>
+          </div>
+          <div id="acc-nails" class="acc-body">
+            <div class="service-row">
+              <span>Manikür</span>
+              <button type="button" class="btn btn-sm" onclick="quickBookService('Manikür')">Randevu Al</button>
+            </div>
+            <div class="service-row">
+              <span>Kalıcı Oje</span>
+              <button type="button" class="btn btn-sm" onclick="quickBookService('Kalıcı Oje')">Randevu Al</button>
+            </div>
+          </div>
         </div>
+
+        <!-- Makyaj Hizmetleri -->
         <div class="card">
-          <h2>Randevu</h2>
-          <button class="btn btn-gold" onclick="switchSection('booking')">Randevu Ekranına Git</button>
+          <div class="acc-header">
+            <h2>Makyaj Hizmetleri</h2>
+            <button type="button" class="acc-toggle" onclick="toggleAcc('acc-makeup', this)">Aç / Kapat</button>
+          </div>
+          <div id="acc-makeup" class="acc-body">
+            <div class="service-row">
+              <span>Günlük &amp; Özel Makyaj</span>
+              <button type="button" class="btn btn-sm" onclick="quickBookService('Günlük & Özel Makyaj')">Randevu Al</button>
+            </div>
+            <div class="service-row">
+              <span>İpek Kirpik / Kaş Tasarım</span>
+              <button type="button" class="btn btn-sm" onclick="quickBookService('İpek Kirpik / Kaş Tasarım')">Randevu Al</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diğer Hizmetler -->
+        <div class="card">
+          <div class="acc-header">
+            <h2>Diğer Hizmetler</h2>
+            <button type="button" class="acc-toggle" onclick="toggleAcc('acc-other', this)">Aç / Kapat</button>
+          </div>
+          <div id="acc-other" class="acc-body">
+            <div id="homeOtherServicesList"></div>
+          </div>
+        </div>
+
+        <!-- Randevularım (Sık Kullanılan Hizmetlerin Üstünde) -->
+        <div class="card">
+          <div class="acc-header">
+            <h2>Randevularım</h2>
+            <button type="button" class="acc-toggle" onclick="toggleAcc('acc-myappts', this)">Aç / Kapat</button>
+          </div>
+          <div id="acc-myappts" class="acc-body">
+            <div id="myAppointmentsBox"></div>
+          </div>
+        </div>
+
+        <!-- Sık Kullanılan Hizmetler -->
+        <div class="card">
+          <div class="acc-header">
+            <h2>Sık Kullanılan Hizmetler</h2>
+            <button type="button" class="acc-toggle" onclick="toggleAcc('acc-frequent', this)">Aç / Kapat</button>
+          </div>
+          <div id="acc-frequent" class="acc-body">
+            <div class="service-row">
+              <span>Saç Kesim &amp; Fön</span>
+              <button type="button" class="btn btn-sm" onclick="quickBookService('Saç Kesim & Fön')">Randevu Al</button>
+            </div>
+            <div class="service-row">
+              <span>Boya &amp; Dip Boya</span>
+              <button type="button" class="btn btn-sm" onclick="quickBookService('Boya & Dip Boya')">Randevu Al</button>
+            </div>
+            <div class="service-row">
+              <span>Keratin / Bakım</span>
+              <button type="button" class="btn btn-sm" onclick="quickBookService('Keratin / Bakım')">Randevu Al</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Çalışma Saatleri ve Adres (Yer Değiştirmiş Sıra) -->
+        <div class="grid-2">
+          <div class="card">
+            <h2>Çalışma Saatleri</h2>
+            <div id="homeWorkingHoursBox"></div>
+          </div>
+          <div class="card">
+            <h2>Adres</h2>
+            <p style="font-size:14px; color:var(--text);">
+              Esentepe, Eğitimciler Cd. No:44 Tepebaşı / Eskişehir
+            </p>
+            <a
+              class="nav-link-btn"
+              href="https://www.google.com/maps/dir/?api=1&destination=Esentepe,+E%C4%9Fitimciler+Cd.+No:44,+Tepeba%C5%9F%C4%B1,+Eski%C5%9Fehir"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Yol Tarifi</a>
+          </div>
         </div>
       </div>
     </section>
@@ -273,8 +472,8 @@
             <label for="loginRole">Hesap Tipi</label>
             <select id="loginRole">
               <option value="" selected disabled>Seçiniz</option>
-              <option value="founder">Yönetici</option>
-              <option value="staff">Uzman</option>
+              <option value="founder">Yönetici (Ayşe Akbaş)</option>
+              <option value="staff">Personel</option>
             </select>
           </div>
           <div class="form-group">
@@ -290,16 +489,20 @@
         <div class="tabs-sub">
           <button class="btn btn-sm active" data-stab="pending">Onay Bekliyor</button>
           <button class="btn btn-sm" data-stab="all">Tüm Randevular</button>
+          <button class="btn btn-sm founder-only" data-stab="add-appt">Randevu Ekle</button>
           <button class="btn btn-sm founder-only" data-stab="services">Hizmet Ekle</button>
           <button class="btn btn-sm founder-only" data-stab="team">Personeller</button>
           <button class="btn btn-sm founder-only" data-stab="cash">Kasa &amp; Ciro</button>
+          <button class="btn btn-sm founder-only" data-stab="working-hours">Çalışma Saatleri</button>
         </div>
 
         <div id="stab-pending" class="card stab-content"></div>
         <div id="stab-all" class="card stab-content" style="display:none;"></div>
+        <div id="stab-add-appt" class="card stab-content founder-only" style="display:none;"></div>
         <div id="stab-services" class="card stab-content founder-only" style="display:none;"></div>
         <div id="stab-team" class="card stab-content founder-only" style="display:none;"></div>
         <div id="stab-cash" class="card stab-content founder-only" style="display:none;"></div>
+        <div id="stab-working-hours" class="card stab-content founder-only" style="display:none;"></div>
       </div>
     </section>
   </main>
@@ -311,20 +514,34 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "saloon_a_randevu_v3";
-    const WORK_HOURS = ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
+    const STORAGE_KEY = "saloon_a_randevu_v6";
+    const WH_STORAGE_KEY = "saloon_a_working_hours_v1";
+    const WORK_HOURS = ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00"];
+
+    const DAYS_OF_WEEK = [
+      { key: 1, label: "Pazartesi" },
+      { key: 2, label: "Salı" },
+      { key: 3, label: "Çarşamba" },
+      { key: 4, label: "Perşembe" },
+      { key: 5, label: "Cuma" },
+      { key: 6, label: "Cumartesi" },
+      { key: 0, label: "Pazar" }
+    ];
 
     const defaultState = {
       services: [
         { id: 1, name: "Saç Kesim & Fön", duration: 60 },
         { id: 2, name: "Boya & Dip Boya", duration: 120 },
         { id: 3, name: "Keratin / Bakım", duration: 120 },
-        { id: 4, name: "Manikür / Kalıcı Oje", duration: 60 }
+        { id: 4, name: "Manikür", duration: 60 },
+        { id: 5, name: "Kalıcı Oje", duration: 60 },
+        { id: 6, name: "Günlük & Özel Makyaj", duration: 60 },
+        { id: 7, name: "İpek Kirpik / Kaş Tasarım", duration: 60 }
       ],
       staff: [
-        { id: 1, name: "Uzman 1", role: "Uzman" },
-        { id: 2, name: "Uzman 2", role: "Uzman" },
-        { id: 3, name: "Uzman 3", role: "Uzman" }
+        { id: 1, name: "Ayşe Akbaş", role: "Yönetici" },
+        { id: 2, name: "Uzman 1", role: "Personel" },
+        { id: 3, name: "Uzman 2", role: "Personel" }
       ],
       appointments: []
     };
@@ -352,12 +569,89 @@
       el._t = setTimeout(() => { el.style.display = "none"; }, 2600);
     }
 
+    window.toggleAcc = function(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("collapsed");
+      if (btn) btn.textContent = el.classList.contains("collapsed") ? "Aç" : "Kapat";
+    };
+
+    window.quickBookService = function(serviceName) {
+      const srvSel = document.getElementById("serviceSelect");
+      const found = Array.from(srvSel.options).find(opt => opt.textContent.trim() === serviceName);
+      if (found) srvSel.value = found.value;
+      switchSection("booking");
+    };
+
+    function getDefaultWorkingHours() {
+      return {
+        1: { isOpen: true, open: "09:00", close: "20:00" },
+        2: { isOpen: true, open: "09:00", close: "20:00" },
+        3: { isOpen: true, open: "09:00", close: "20:00" },
+        4: { isOpen: true, open: "09:00", close: "20:00" },
+        5: { isOpen: true, open: "09:00", close: "20:00" },
+        6: { isOpen: true, open: "09:00", close: "20:00" },
+        0: { isOpen: false, open: "09:00", close: "19:00" }
+      };
+    }
+    function loadWorkingHours() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(WH_STORAGE_KEY));
+        return { ...getDefaultWorkingHours(), ...(saved || {}) };
+      } catch {
+        return getDefaultWorkingHours();
+      }
+    }
+    function getScheduleForDateString(dateStr) {
+      if (!dateStr) return { isOpen: true, open: "09:00", close: "20:00" };
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dayOfWeek = new Date(y, m - 1, d).getDay();
+      const wh = loadWorkingHours();
+      return wh[dayOfWeek] || { isOpen: true, open: "09:00", close: "20:00" };
+    }
+
+    function renderHomeWorkingHours() {
+      const box = document.getElementById("homeWorkingHoursBox");
+      if (!box) return;
+      const wh = loadWorkingHours();
+      box.innerHTML = DAYS_OF_WEEK.map(day => {
+        const cfg = wh[day.key] || { isOpen: true, open: "09:00", close: "20:00" };
+        const text = cfg.isOpen ? `${cfg.open} - ${cfg.close}` : "Kapalı";
+        return `<div class="service-row"><span>${day.label}</span><span style="color:var(--muted);">${text}</span></div>`;
+      }).join("");
+    }
+
+    function renderMyAppointments() {
+      const box = document.getElementById("myAppointmentsBox");
+      if (!box) return;
+      if (!state.appointments.length) {
+        box.innerHTML = `<p style="font-size:13px; color:var(--muted);">Henüz randevu kaydı bulunmuyor.</p>`;
+        return;
+      }
+      box.innerHTML = state.appointments.map(a => {
+        const st = a.status === "approved"
+          ? `<span class="badge badge-ok">Onaylandı</span>`
+          : `<span class="badge badge-wait">Onay Bekliyor</span>`;
+        return `<div class="service-row">
+          <div>
+            <strong>${a.customerName}</strong> — ${a.serviceName}
+            <div style="font-size:12px; color:var(--muted);">${a.date} • ${a.time} • ${a.staffName}</div>
+          </div>
+          ${st}
+        </div>`;
+      }).join("");
+    }
+
     function switchSection(name) {
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
       document.getElementById("sec-" + name).classList.add("active");
       document.querySelectorAll("header nav .btn").forEach(b => {
         b.classList.toggle("active", b.dataset.nav === name);
       });
+      if (name === "home") {
+        renderHomeWorkingHours();
+        renderMyAppointments();
+      }
       if (name === "booking") renderSlots();
       if (name === "staff" && currentUser) renderStaffTabs();
     }
@@ -409,7 +703,7 @@
     function renderSelectors() {
       const srvSel = document.getElementById("serviceSelect");
       const stfSel = document.getElementById("staffSelect");
-      const homeSrv = document.getElementById("homeServicesList");
+      const otherList = document.getElementById("homeOtherServicesList");
 
       srvSel.innerHTML = state.services.map(s =>
         `<option value="${s.id}" data-dur="${s.duration}">${s.name}</option>`
@@ -419,9 +713,12 @@
         `<option value="${st.id}">${st.name}</option>`
       ).join("");
 
-      homeSrv.innerHTML = state.services.map(s =>
-        `<div style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:14px;">
+      const excluded = ["Manikür", "Kalıcı Oje", "Günlük & Özel Makyaj", "İpek Kirpik / Kaş Tasarım"];
+      const others = state.services.filter(s => !excluded.includes(s.name));
+      otherList.innerHTML = others.map(s =>
+        `<div class="service-row">
           <span>${s.name}</span>
+          <button type="button" class="btn btn-sm" onclick="quickBookService('${s.name.replace(/'/g, "\\'")}')">Randevu Al</button>
         </div>`
       ).join("");
     }
@@ -433,8 +730,20 @@
       const duration = srvOpt ? Number(srvOpt.dataset.dur || 60) : 60;
       const staffId = document.getElementById("staffSelect").value;
       const dateStr = dateInput.value || todayStr();
+      const dayCfg = getScheduleForDateString(dateStr);
 
-      grid.innerHTML = WORK_HOURS.map(t => {
+      if (!dayCfg.isOpen) {
+        grid.innerHTML = `<p style="grid-column:1/-1; color:var(--muted); font-size:13px;">Seçilen günde salon kapalıdır.</p>`;
+        return;
+      }
+
+      const availableHours = WORK_HOURS.filter(t => t >= dayCfg.open && t < dayCfg.close);
+      if (!availableHours.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; color:var(--muted); font-size:13px;">Seçilen saat aralığında uygun saat bulunmuyor.</p>`;
+        return;
+      }
+
+      grid.innerHTML = availableHours.map(t => {
         const blocked = isSlotBlocked(dateStr, staffId, t, duration);
         return `<button type="button" class="slot-btn" ${blocked ? "disabled" : ""} onclick="pickSlot('${t}', this)">${t}</button>`;
       }).join("");
@@ -472,6 +781,7 @@
         status: "pending"
       });
       saveState();
+      renderMyAppointments();
       document.getElementById("customerName").value = "";
       document.getElementById("customerPhone").value = "";
       renderSlots();
@@ -505,7 +815,7 @@
     document.querySelectorAll(".tabs-sub .btn").forEach(btn => {
       btn.onclick = () => {
         const tab = btn.dataset.stab;
-        if ((tab === "services" || tab === "team" || tab === "cash") && currentUser?.role !== "founder") return;
+        if (btn.classList.contains("founder-only") && currentUser?.role !== "founder") return;
         document.querySelectorAll(".tabs-sub .btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         document.querySelectorAll(".stab-content").forEach(c => c.style.display = "none");
@@ -536,9 +846,76 @@
       if (target) {
         target.status = "approved";
         saveState();
+        renderMyAppointments();
         renderStaffTabs();
         showToast("Onaylandı.");
       }
+    };
+
+    function renderWorkingHoursTab() {
+      const schedule = loadWorkingHours();
+      const timeOptsHtml = (selectedVal) => WORK_HOURS.map(
+        t => `<option value="${t}" ${selectedVal === t ? "selected" : ""}>${t}</option>`
+      ).join("");
+
+      const rowsHtml = DAYS_OF_WEEK.map(day => {
+        const cfg = schedule[day.key] || { isOpen: true, open: "09:00", close: "20:00" };
+        return `
+          <div class="wh-day-row ${cfg.isOpen ? "" : "is-closed"}" data-day-key="${day.key}">
+            <div class="wh-day-name">${day.label}</div>
+            <div>
+              <select class="wh-status-select" onchange="toggleWhDayRow(this)">
+                <option value="open" ${cfg.isOpen ? "selected" : ""}>Açık</option>
+                <option value="closed" ${!cfg.isOpen ? "selected" : ""}>Kapalı</option>
+              </select>
+            </div>
+            <div class="wh-time-group">
+              <label>Açılış</label>
+              <select class="wh-time-select wh-open-select">${timeOptsHtml(cfg.open)}</select>
+            </div>
+            <div class="wh-time-group">
+              <label>Kapanış</label>
+              <select class="wh-time-select wh-close-select">${timeOptsHtml(cfg.close)}</select>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("stab-working-hours").innerHTML = `
+        <div class="wh-header">
+          <div>
+            <h3 style="margin:0;">Çalışma Saatleri</h3>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" onclick="saveWorkingHoursTab()">Kaydet</button>
+        </div>
+        <div class="wh-days-list">${rowsHtml}</div>
+      `;
+    }
+
+    window.toggleWhDayRow = function(selectEl) {
+      const row = selectEl.closest(".wh-day-row");
+      if (!row) return;
+      row.classList.toggle("is-closed", selectEl.value === "closed");
+    };
+
+    window.saveWorkingHoursTab = function() {
+      const schedule = {};
+      const rows = document.querySelectorAll("#stab-working-hours .wh-day-row");
+      for (const row of rows) {
+        const dayKey = Number(row.dataset.dayKey);
+        const isOpen = row.querySelector(".wh-status-select").value === "open";
+        const open = row.querySelector(".wh-open-select").value;
+        const close = row.querySelector(".wh-close-select").value;
+        if (isOpen && open >= close) {
+          showToast("Kapanış saati açılış saatinden sonra olmalı.");
+          return;
+        }
+        schedule[dayKey] = { isOpen, open, close };
+      }
+      localStorage.setItem(WH_STORAGE_KEY, JSON.stringify(schedule));
+      renderHomeWorkingHours();
+      renderSlots();
+      showToast("Çalışma saatleri kaydedildi.");
     };
 
     function renderStaffTabs() {
@@ -552,6 +929,19 @@
         (state.appointments.length ? state.appointments.map(a => apptCardHtml(a, true)).join("") : `<p style="color:var(--muted);">Kayıt yok.</p>`);
 
       if (currentUser?.role === "founder") {
+        document.getElementById("stab-add-appt").innerHTML = `
+          <h3>Randevu Ekle</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>Ad Soyad</label><input id="admCustName" autocomplete="off" /></div>
+            <div class="form-group"><label>Telefon</label><input id="admCustPhone" autocomplete="off" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Tarih</label><input id="admApptDate" type="date" value="${todayStr()}" /></div>
+            <div class="form-group"><label>Saat</label><input id="admApptTime" type="time" value="10:00" step="1800" /></div>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" onclick="addAdminAppointment()">Randevu Kaydet</button>
+        `;
+
         document.getElementById("stab-services").innerHTML = `
           <h3>Hizmet Ekle</h3>
           <div class="grid-2">
@@ -570,8 +960,38 @@
           <h3>Kasa &amp; Ciro</h3>
           <p>Onaylı Randevu Sayısı: <strong>${approvedCount}</strong></p>
         `;
+
+        renderWorkingHoursTab();
       }
     }
+
+    window.addAdminAppointment = function() {
+      const name = document.getElementById("admCustName").value.trim();
+      const phone = document.getElementById("admCustPhone").value.trim();
+      const date = document.getElementById("admApptDate").value || todayStr();
+      const time = document.getElementById("admApptTime").value || "10:00";
+      if (!name || !phone) return showToast("Ad soyad ve telefon girin.");
+      const srv = state.services[0] || { id: 1, name: "Hizmet", duration: 60 };
+      const stf = state.staff[0] || { id: 1, name: "Ayşe Akbaş" };
+      state.appointments.push({
+        id: Date.now(),
+        customerName: name,
+        customerPhone: phone,
+        serviceId: srv.id,
+        serviceName: srv.name,
+        duration: srv.duration,
+        staffId: stf.id,
+        staffName: stf.name,
+        date,
+        time,
+        status: "approved"
+      });
+      saveState();
+      renderMyAppointments();
+      renderSlots();
+      renderStaffTabs();
+      showToast("Randevu eklendi.");
+    };
 
     window.addService = function() {
       const name = document.getElementById("newSrvName").value.trim();
@@ -585,6 +1005,8 @@
     };
 
     renderSelectors();
+    renderHomeWorkingHours();
+    renderMyAppointments();
     renderSlots();
   </script>
 </body>
