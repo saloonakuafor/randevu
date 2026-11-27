@@ -481,10 +481,11 @@
 
       <div class="thumb-strip" id="thumbStrip"></div>
 
-      <div id="fiyatlarBolumu" class="section-bar" style="cursor:default;">
+      <div id="fiyatlarBolumu" class="section-bar" onclick="togglePopular()">
         <span>Sik Kullanilan Hizmetler</span>
+        <span id="popularToggleIcon" style="font-size:12px;">+</span>
       </div>
-      <div class="service-list-box" id="popularServicesBox"></div>
+      <div class="service-list-box hidden" id="popularServicesBox"></div>
 
       <div id="categorySectionsBox"></div>
 
@@ -999,6 +1000,13 @@
           <button class="randevu-btn" onclick="openBookingFor('${srv.name.replace(/'/g, "\\'")}', ${srv.duration})">Randevu al</button>
         </div>
       `).join("");
+    }
+
+    function togglePopular() {
+      const box = document.getElementById("popularServicesBox");
+      const icon = document.getElementById("popularToggleIcon");
+      box.classList.toggle("hidden");
+      if (icon) icon.textContent = box.classList.contains("hidden") ? "+" : "-";
     }
 
     function renderCategories() {
