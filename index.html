@@ -657,7 +657,7 @@
       flex-wrap: wrap;
     }
 
-    .srv-edit-controls { display: flex; align-items: center; gap: 6px; }
+    .srv-edit-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .dur-input {
       width: 76px !important;
@@ -667,7 +667,16 @@
       color: var(--accent) !important;
     }
 
-    body[data-theme="dark"] .dur-input { color: var(--accent-bright) !important; }
+    .price-input {
+      width: 88px !important;
+      padding: 6px 8px !important;
+      text-align: center;
+      font-weight: 700;
+      color: var(--accent) !important;
+    }
+
+    body[data-theme="dark"] .dur-input,
+    body[data-theme="dark"] .price-input { color: var(--accent-bright) !important; }
 
     .staff-assign-card {
       background: var(--bg-row);
@@ -916,10 +925,10 @@
       </div>
     </div>
 
-    <!-- HIZMET EKLE & BASLIK SURELERI (SADECE AYSE AKBAS) -->
+    <!-- HIZMET EKLE & BASLIK SURELERI / GIZLI FIYATLAR (SADECE AYSE AKBAS) -->
     <div id="admSrv" class="info-card hidden">
       <h2>Yeni Hizmet Ekle</h2>
-      <div class="grid-3" style="margin-top:10px;">
+      <div class="grid-4" style="margin-top:10px;">
         <div class="field"><label>Hizmet Adi</label><input type="text" id="newSrvName" placeholder="Ornek: Keratin Bakim" /></div>
         <div class="field"><label>Kategori</label>
           <select id="newSrvCat">
@@ -934,13 +943,14 @@
           </select>
         </div>
         <div class="field"><label>Sure (Dakika)</label><input type="number" id="newSrvDur" value="60" min="15" step="15" /></div>
+        <div class="field"><label>Gizli Ucret (TL - Sadece Kasa)</label><input type="number" id="newSrvPrice" value="600" min="0" step="50" /></div>
       </div>
       <button class="btn btn-gold" onclick="addNewService()">Hizmeti Kaydet</button>
 
       <div style="margin-top:20px;">
-        <h2>Baslik ve Hizmet Sureleri (Dakika)</h2>
+        <h2>Baslik, Hizmet Sureleri ve Gizli Ucretler</h2>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-          Basliga tikladiginizda altindaki islemler ve dakika sureleri acilir; istediginiz sureyi guncelleyip <strong>Kaydet</strong> butonuna basin.
+          Ucretler musterilere ve diger personellere gorunmez; yalnizca kasa tutarini belirlemek icindir.
         </p>
         <div id="adminServiceDurationAccordion"></div>
       </div>
@@ -1132,81 +1142,81 @@
     ];
 
     const DEFAULT_POPULAR = [
-      { name: "Sac Kesimi", duration: 60 },
-      { name: "Fon", duration: 30 },
-      { name: "Manikur", duration: 60 },
-      { name: "Kas Alma", duration: 30 },
-      { name: "Dudak Ustu", duration: 30 },
-      { name: "Sac Bakimi", duration: 60 },
-      { name: "Sac Boyama", duration: 120 },
-      { name: "Topuz", duration: 60 },
-      { name: "Profesyonel Makyaj", duration: 60 },
-      { name: "Gelin Basi", duration: 180 },
-      { name: "Cilt Bakimi", duration: 90 },
-      { name: "Kirpik Lifting", duration: 60 }
+      { name: "Sac Kesimi", duration: 60, price: 600 },
+      { name: "Fon", duration: 30, price: 350 },
+      { name: "Manikur", duration: 60, price: 500 },
+      { name: "Kas Alma", duration: 30, price: 250 },
+      { name: "Dudak Ustu", duration: 30, price: 200 },
+      { name: "Sac Bakimi", duration: 60, price: 700 },
+      { name: "Sac Boyama", duration: 120, price: 1500 },
+      { name: "Topuz", duration: 60, price: 900 },
+      { name: "Profesyonel Makyaj", duration: 60, price: 1200 },
+      { name: "Gelin Basi", duration: 180, price: 4500 },
+      { name: "Cilt Bakimi", duration: 90, price: 1100 },
+      { name: "Kirpik Lifting", duration: 60, price: 850 }
     ];
 
     const DEFAULT_CATEGORIES = [
       {
         name: "Sac Hizmetleri",
         items: [
-          { name: "Sac Kesimi", duration: 60 },
-          { name: "Fon", duration: 30 },
-          { name: "Sac Boyama", duration: 120 },
-          { name: "Ombre / Balayaj", duration: 180 },
-          { name: "Keratin Bakim", duration: 120 },
-          { name: "Topuz", duration: 60 }
+          { name: "Sac Kesimi", duration: 60, price: 600 },
+          { name: "Fon", duration: 30, price: 350 },
+          { name: "Sac Boyama", duration: 120, price: 1500 },
+          { name: "Ombre / Balayaj", duration: 180, price: 3200 },
+          { name: "Keratin Bakim", duration: 120, price: 2000 },
+          { name: "Topuz", duration: 60, price: 900 }
         ]
       },
       {
         name: "Tirnak Hizmetleri",
         items: [
-          { name: "Manikur", duration: 60 },
-          { name: "Pedikur", duration: 60 },
-          { name: "Kalici Oje", duration: 60 },
-          { name: "Protez Tirnak", duration: 120 }
+          { name: "Manikur", duration: 60, price: 500 },
+          { name: "Pedikur", duration: 60, price: 600 },
+          { name: "Kalici Oje", duration: 60, price: 650 },
+          { name: "Protez Tirnak", duration: 120, price: 1300 }
         ]
       },
       {
         name: "Makyaj Hizmetleri",
         items: [
-          { name: "Profesyonel Makyaj", duration: 60 },
-          { name: "Gelin Makyaji", duration: 90 },
-          { name: "Kirpik Lifting", duration: 60 },
-          { name: "Kas Laminasyon", duration: 60 }
+          { name: "Profesyonel Makyaj", duration: 60, price: 1200 },
+          { name: "Gelin Makyaji", duration: 90, price: 3500 },
+          { name: "Kirpik Lifting", duration: 60, price: 850 },
+          { name: "Kas Laminasyon", duration: 60, price: 800 }
         ]
       },
       {
         name: "Estetik ve Guzellik Hizmetleri",
         items: [
-          { name: "Gelin Basi", duration: 180 },
-          { name: "Kas Alma", duration: 30 },
-          { name: "Dudak Ustu", duration: 30 },
-          { name: "Ozel Gun Hazirligi", duration: 120 }
+          { name: "Gelin Basi", duration: 180, price: 4500 },
+          { name: "Kas Alma", duration: 30, price: 250 },
+          { name: "Dudak Ustu", duration: 30, price: 200 },
+          { name: "Ozel Gun Hazirligi", duration: 120, price: 1800 }
         ]
       },
       {
         name: "Agda Hizmetleri",
         items: [
-          { name: "Yuz Agda", duration: 30 },
-          { name: "Kol Agda", duration: 30 },
-          { name: "Bacak Agda", duration: 60 },
-          { name: "Tum Vucut Agda", duration: 120 }
+          { name: "Yuz Agda", duration: 30, price: 300 },
+          { name: "Kol Agda", duration: 30, price: 400 },
+          { name: "Bacak Agda", duration: 60, price: 600 },
+          { name: "Tum Vucut Agda", duration: 120, price: 1200 }
         ]
       },
       {
         name: "Cilt Bakimi Hizmetleri",
         items: [
-          { name: "Klasik Cilt Bakimi", duration: 90 },
-          { name: "Derin Nemlendirme", duration: 90 },
-          { name: "Canlandirici Bakim", duration: 60 }
+          { name: "Klasik Cilt Bakimi", duration: 90, price: 1100 },
+          { name: "Derin Nemlendirme", duration: 90, price: 1300 },
+          { name: "Canlandirici Bakim", duration: 60, price: 950 }
         ]
       },
       {
         name: "Lazer Epilasyon Hizmetleri",
         items: [
-          { name: "Bolgesel Lazer", duration: 30 },
-          { name: "Tum Vucut Lazer", duration: 90 }
+          { name: "Bolgesel Lazer", duration: 30, price: 750 },
+          { name: "Tum Vucut Lazer", duration: 90, price: 2200 }
         ]
       }
     ];
@@ -1343,6 +1353,20 @@
         if (found) return Number(found.duration) || 30;
       }
       return 30;
+    }
+
+    function getServiceSecretPrice(serviceName) {
+      const p = db.popular.find(x => normalizeTr(x.name) === normalizeTr(serviceName));
+      if (p && p.price !== undefined && p.price !== null && p.price !== "") {
+        return Math.max(0, Number(p.price) || 0);
+      }
+      for (const cat of db.categories) {
+        const found = cat.items.find(x => normalizeTr(x.name) === normalizeTr(serviceName));
+        if (found && found.price !== undefined && found.price !== null && found.price !== "") {
+          return Math.max(0, Number(found.price) || 0);
+        }
+      }
+      return 600;
     }
 
     function getOccupiedSlotsForAppt(appt) {
@@ -1806,6 +1830,8 @@
 
       upsertCustomerRecord(name, phone, activeCustomer && normalizePhone(activeCustomer.phone) === phone ? activeCustomer.pass : "");
 
+      const secretPrice = getServiceSecretPrice(chosenServiceObj.name);
+
       db.appointments.push({
         id: "AP" + Date.now(),
         kind: "BOOKING",
@@ -1816,7 +1842,7 @@
         time: chosenSlot,
         customer: name,
         phone,
-        price: 600,
+        price: secretPrice,
         status: "PENDING"
       });
 
@@ -2208,7 +2234,8 @@
     function inspectSlot(id) {
       const appt = db.appointments.find(a => a.id === id);
       if (!appt) return;
-      const priceLine = isOwnerUser() && appt.kind === "BOOKING" ? `<p><strong>Tutar:</strong> ${appt.price} TL</p>` : "";
+      const effectivePrice = appt.price !== undefined ? Number(appt.price) : getServiceSecretPrice(appt.service);
+      const priceLine = isOwnerUser() && appt.kind === "BOOKING" ? `<p><strong>Tutar:</strong> ${effectivePrice} TL</p>` : "";
       const occSlots = getOccupiedSlotsForAppt(appt).join(", ");
       const statusText = appt.status === "PENDING" ? "Onay Bekliyor" : (appt.kind === "BLOCK" ? "Bloke" : "Onaylandi");
 
@@ -2240,7 +2267,9 @@
       const a = db.appointments.find(x => x.id === id);
       if (!a) return;
       a.status = "CONFIRMED";
-      db.finance.push({ amount: Number(a.price || 600), desc: a.customer + " - " + a.service });
+      const amt = a.price !== undefined ? Number(a.price) : getServiceSecretPrice(a.service);
+      a.price = amt;
+      db.finance.push({ amount: amt, desc: a.customer + " - " + a.service });
       saveDB();
       renderAdminAll();
       toast("Randevu onaylandi.");
@@ -2279,6 +2308,8 @@
 
       upsertCustomerRecord(customer, phone, "");
 
+      const secretPrice = getServiceSecretPrice(serviceName);
+
       db.appointments.push({
         id: "AP" + Date.now(),
         kind: "BOOKING",
@@ -2289,10 +2320,10 @@
         duration,
         customer,
         phone,
-        price: 600,
+        price: secretPrice,
         status: "CONFIRMED"
       });
-      db.finance.push({ amount: 600, desc: customer + " - " + serviceName });
+      db.finance.push({ amount: secretPrice, desc: customer + " - " + serviceName });
       saveDB();
       document.getElementById("inName").value = "";
       document.getElementById("inPhone").value = "";
@@ -2330,14 +2361,19 @@
 
       wrap.innerHTML = allGroups.map((grp, gIdx) => {
         const rowsHtml = grp.items.map((item, itemIdx) => {
-          const inputId = `dur_${grp.isPop ? "pop" : "cat" + grp.catIdx}_${itemIdx}`;
+          const prefix = `${grp.isPop ? "pop" : "cat" + grp.catIdx}_${itemIdx}`;
+          const durId = `dur_${prefix}`;
+          const priceId = `prc_${prefix}`;
+          const currentPrice = item.price !== undefined ? item.price : getServiceSecretPrice(item.name);
           return `
             <div class="srv-edit-row">
               <div><strong>${item.name}</strong></div>
               <div class="srv-edit-controls">
-                <input type="number" id="${inputId}" class="dur-input" value="${item.duration || 30}" min="15" max="360" step="15" />
+                <input type="number" id="${durId}" class="dur-input" value="${item.duration || 30}" min="15" max="360" step="15" title="Sure (dk)" />
                 <span style="font-size:12px; color:var(--muted);">dk</span>
-                <button class="btn btn-gold btn-sm" onclick="updateServiceDuration(${grp.isPop}, ${grp.catIdx}, ${itemIdx}, '${inputId}')">Kaydet</button>
+                <input type="number" id="${priceId}" class="price-input" value="${currentPrice}" min="0" step="50" title="Gizli Ucret (TL)" />
+                <span style="font-size:12px; color:var(--muted);">TL</span>
+                <button class="btn btn-gold btn-sm" onclick="updateServiceDuration(${grp.isPop}, ${grp.catIdx}, ${itemIdx}, '${durId}', '${priceId}')">Kaydet</button>
               </div>
             </div>
           `;
@@ -2347,7 +2383,7 @@
           <div style="margin-bottom:8px;">
             <div class="section-bar" onclick="toggleAdmGrp(${gIdx})">
               <span>${grp.title} (${grp.items.length})</span>
-              <span style="font-size:12px;">Ac / Sure Ayarla</span>
+              <span style="font-size:12px;">Ac / Sure & Ucret Ayarla</span>
             </div>
             <div class="service-list-box ${gIdx === 0 ? '' : 'hidden'}" id="admGrpBody_${gIdx}">
               ${rowsHtml}
@@ -2361,20 +2397,23 @@
       document.getElementById("admGrpBody_" + gIdx).classList.toggle("hidden");
     }
 
-    function updateServiceDuration(isPop, catIdx, itemIdx, inputId) {
+    function updateServiceDuration(isPop, catIdx, itemIdx, durId, priceId) {
       if (!isOwnerUser()) return;
-      const val = Math.max(15, Number(document.getElementById(inputId).value) || 30);
+      const durVal = Math.max(15, Number(document.getElementById(durId).value) || 30);
+      const priceVal = Math.max(0, Number(document.getElementById(priceId).value) || 0);
       if (isPop && db.popular[itemIdx]) {
-        db.popular[itemIdx].duration = val;
+        db.popular[itemIdx].duration = durVal;
+        db.popular[itemIdx].price = priceVal;
       } else if (!isPop && db.categories[catIdx] && db.categories[catIdx].items[itemIdx]) {
-        db.categories[catIdx].items[itemIdx].duration = val;
+        db.categories[catIdx].items[itemIdx].duration = durVal;
+        db.categories[catIdx].items[itemIdx].price = priceVal;
       }
       saveDB();
       renderPopular();
       renderCategories();
       populateAdminStaffAndServiceSelects();
       renderAdminTimeSelect();
-      toast(`Hizmet suresi ${val} dk olarak guncellendi.`);
+      toast(`Hizmet guncellendi (${durVal} dk, gizli ucret: ${priceVal} TL).`);
     }
 
     function addNewService() {
@@ -2382,9 +2421,10 @@
       const name = document.getElementById("newSrvName").value.trim();
       const cat = document.getElementById("newSrvCat").value;
       const duration = Math.max(15, Number(document.getElementById("newSrvDur").value) || 60);
+      const price = Math.max(0, Number(document.getElementById("newSrvPrice").value) || 0);
       if (!name) return;
 
-      const newObj = { name, duration };
+      const newObj = { name, duration, price };
       if (cat === "POPULAR") {
         db.popular.push(newObj);
       } else {
