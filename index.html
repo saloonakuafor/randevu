@@ -475,17 +475,16 @@
   <main id="publicView">
     <div class="page-wrap">
       <div class="hero-box">
-        <img id="mainHeroImg" src="img/5.jpg" alt="Saloon A Bayan Kuaforu" class="hero-main-img"
+        <img id="mainHeroImg" src="img/1.jpg" alt="Saloon A Bayan Kuaforu" class="hero-main-img"
           onerror="this.src='logo.jpg';" />
       </div>
 
       <div class="thumb-strip" id="thumbStrip"></div>
 
-      <div id="fiyatlarBolumu" class="section-bar" onclick="togglePopular()">
+      <div id="fiyatlarBolumu" class="section-bar" style="cursor:default;">
         <span>Sik Kullanilan Hizmetler</span>
-        <span id="popularToggleIcon" style="font-size:12px;">+</span>
       </div>
-      <div class="service-list-box hidden" id="popularServicesBox"></div>
+      <div class="service-list-box" id="popularServicesBox"></div>
 
       <div id="categorySectionsBox"></div>
 
@@ -972,11 +971,15 @@
 
     function renderThumbs() {
       const strip = document.getElementById("thumbStrip");
-      strip.innerHTML = `
-        <div class="thumb-item active" onclick="setHeroImg('img/5.jpg', this)">
-          <img src="img/5.jpg" alt="Salon 5" onerror="this.src='logo.jpg';" />
-        </div>
-      `;
+      let h = "";
+      for (let i = 1; i <= 4; i++) {
+        h += `
+          <div class="thumb-item ${i === 1 ? 'active' : ''}" onclick="setHeroImg('img/${i}.jpg', this)">
+            <img src="img/${i}.jpg" alt="Salon ${i}" onerror="this.src='logo.jpg';" />
+          </div>
+        `;
+      }
+      strip.innerHTML = h;
     }
 
     function setHeroImg(src, el) {
@@ -996,13 +999,6 @@
           <button class="randevu-btn" onclick="openBookingFor('${srv.name.replace(/'/g, "\\'")}', ${srv.duration})">Randevu al</button>
         </div>
       `).join("");
-    }
-
-    function togglePopular() {
-      const box = document.getElementById("popularServicesBox");
-      const icon = document.getElementById("popularToggleIcon");
-      box.classList.toggle("hidden");
-      if (icon) icon.textContent = box.classList.contains("hidden") ? "+" : "-";
     }
 
     function renderCategories() {
