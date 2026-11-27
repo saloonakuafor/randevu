@@ -36,6 +36,9 @@
       color: var(--text);
       line-height: 1.45;
       overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     .top-header {
@@ -92,7 +95,7 @@
     .btn-success { background: rgba(56, 184, 124, 0.16); border: 1px solid rgba(56, 184, 124, 0.45); color: #6CE5AC; }
     .btn-sm { padding: 5px 9px; font-size: 11px; }
 
-    .page-wrap { max-width: 680px; margin: 0 auto; padding: 14px 12px 70px; }
+    .page-wrap { max-width: 680px; width: 100%; margin: 0 auto; padding: 14px 12px 48px; }
 
     .banner-text-box {
       background: linear-gradient(135deg, #1B160A 0%, #111115 55%, #191408 100%);
@@ -405,7 +408,7 @@
     .slot-chip.active { background: var(--gold); color: #09090B; border-color: var(--gold-bright); }
     .slot-chip.busy { background: #101013; color: #524E46; text-decoration: line-through; cursor: not-allowed; }
 
-    .admin-wrap { max-width: 1140px; margin: 0 auto; padding: 18px 14px 80px; }
+    .admin-wrap { max-width: 1140px; width: 100%; margin: 0 auto; padding: 18px 14px 48px; }
 
     .admin-nav {
       display: flex;
@@ -493,6 +496,21 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 9px 8px; border-bottom: 1px solid #22222A; text-align: left; }
     th { color: var(--gold-bright); font-size: 12px; }
+
+    .site-footer {
+      margin-top: auto;
+      background: #0D0D10;
+      border-top: 1px solid var(--border);
+      padding: 16px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .site-footer span {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
 
     .toast {
       position: fixed;
@@ -774,6 +792,10 @@
       <button class="btn btn-gold" style="width:100%;" onclick="doLogin()">GIRIS YAP</button>
     </div>
   </div>
+
+  <footer class="site-footer">
+    <span>Tüm hakları Saloon A Bayan Kuaför'ü adına Murat Akbaş'a aittir.</span>
+  </footer>
 
   <div class="toast" id="toast"></div>
 
