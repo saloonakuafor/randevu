@@ -1,295 +1,591 @@
-<!-- ============================================================
-  1) SEKME ÇUBUĞUNA EKLENECEK BUTON (Ayşe Akbaş giriş yaptığında görünür)
-  Mevcut "Kasa & Ciro" butonunun hemen yanına ekleyin:
-============================================================ -->
-<button class="btn" data-tab="working-hours" id="tabWorkingHours" onclick="openWorkingHoursTab()">
-  Çalışma Saatleri
-</button>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Saloon A | Online Randevu</title>
+  <meta property="og:title" content="Saloon A | Online Randevu" />
+  <meta property="og:url" content="https://saloonakuafor.github.io/randevu/" />
+  <meta name="theme-color" content="#0A0A0C" />
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --card: #141418;
+      --card-2: #1B1B21;
+      --gold: #D4AF37;
+      --gold-2: #F0D27A;
+      --text: #F5F5F7;
+      --muted: #A1A1AA;
+      --border: rgba(212, 175, 55, 0.22);
+      --ok: #22C55E;
+      --warn: #F59E0B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold-2); }
+    .btn.active, .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #0A0A0C;
+      border-color: transparent;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-ok { background: rgba(34, 197, 94, 0.16); color: #86EFAC; border-color: rgba(34, 197, 94, 0.4); }
+    main {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
 
-
-<!-- ============================================================
-  2) SEKME İÇERİĞİ (Haftanın 7 Günü Alt Alta: Açık/Kapalı + Açılış/Kapanış)
-  Diğer sekme panellerinin bulunduğu alana ekleyin:
-============================================================ -->
-<div id="panel-working-hours" class="admin-panel" style="display: none;">
-  <div class="wh-card">
-    <div class="wh-header">
-      <div>
-        <h3>Çalışma Saatleri Ayarları</h3>
-        <p>Haftanın her günü için salon durumunu ve açılış-kapanış saatlerini belirleyin.</p>
-      </div>
-      <button type="button" class="wh-save-btn" onclick="saveWorkingHours()">Saatleri Kaydet</button>
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 { color: var(--gold-2); margin-bottom: 10px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+    .date-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .date-stepper input { flex: 1; }
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .slot-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .slot-btn.selected {
+      background: var(--gold);
+      color: #0A0A0C;
+      border-color: var(--gold);
+    }
+    .slot-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-wait { background: rgba(245, 158, 11, 0.2); color: #FCD34D; }
+    .badge-ok { background: rgba(34, 197, 94, 0.2); color: #86EFAC; }
+    .appt-item {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .tabs-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      padding: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--card-2);
+      color: var(--gold-2);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      z-index: 100;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-title">SALOON A</div>
     </div>
+    <nav>
+      <button class="btn active" data-nav="home">Ana Sayfa</button>
+      <button class="btn" data-nav="booking">Randevu</button>
+      <button class="btn" data-nav="staff">Müşteri Girişi</button>
+    </nav>
+  </header>
 
-    <div id="workingHoursList" class="wh-days-list"></div>
-  </div>
-</div>
+  <main>
+    <!-- ANA SAYFA -->
+    <section id="sec-home" class="section active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Hizmetler</h2>
+          <div id="homeServicesList"></div>
+        </div>
+        <div class="card">
+          <h2>Randevu</h2>
+          <button class="btn btn-gold" onclick="switchSection('booking')">Randevu Ekranına Git</button>
+        </div>
+      </div>
+    </section>
 
+    <!-- RANDEVU -->
+    <section id="sec-booking" class="section">
+      <div class="card">
+        <h1>Saloon A Randevu Sistemi</h1>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="serviceSelect">Hizmet Seçin</label>
+            <select id="serviceSelect"></select>
+          </div>
+          <div class="form-group">
+            <label for="staffSelect">Uzman Seçin</label>
+            <select id="staffSelect"></select>
+          </div>
+        </div>
 
-<!-- ============================================================
-  3) STİL KURALLARI (<style> bloğuna ekleyin)
-============================================================ -->
-<style>
-  .wh-card {
-    background: #141720;
-    border: 1px solid rgba(212, 175, 55, 0.25);
-    border-radius: 14px;
-    padding: 20px;
-    color: #f3f4f6;
-    margin-top: 16px;
-  }
-  .wh-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .wh-header h3 {
-    margin: 0 0 4px 0;
-    color: #e5c158;
-    font-size: 18px;
-  }
-  .wh-header p {
-    margin: 0;
-    font-size: 13px;
-    color: #9ca3af;
-  }
-  .wh-save-btn {
-    background: #d4af37;
-    color: #111318;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 18px;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 14px;
-  }
-  .wh-save-btn:hover {
-    background: #e5c158;
-  }
-  .wh-days-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .wh-day-row {
-    display: grid;
-    grid-template-columns: 140px 130px 1fr 1fr;
-    align-items: center;
-    gap: 12px;
-    background: #1b202c;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 10px;
-    padding: 12px 14px;
-  }
-  .wh-day-name {
-    font-weight: 700;
-    font-size: 15px;
-    color: #f9fafb;
-  }
-  .wh-status-select,
-  .wh-time-select {
-    width: 100%;
-    background: #11151e;
-    color: #f9fafb;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 14px;
-  }
-  .wh-time-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .wh-time-group label {
-    font-size: 12px;
-    color: #9ca3af;
-    white-space: nowrap;
-  }
-  .wh-day-row.is-closed .wh-time-select {
-    opacity: 0.4;
-    pointer-events: none;
-  }
-  @media (max-width: 768px) {
-    .wh-day-row {
-      grid-template-columns: 1fr 1fr;
-    }
-    .wh-day-name {
-      grid-column: 1 / -1;
-    }
-  }
-</style>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="dateInput">Tarih</label>
+            <div class="date-stepper">
+              <button type="button" class="btn btn-sm" id="prevDayBtn" title="Önceki Gün">&lt;</button>
+              <input type="date" id="dateInput" />
+              <button type="button" class="btn btn-sm" id="nextDayBtn" title="Sonraki Gün">&gt;</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="customerName">Ad Soyad</label>
+            <input type="text" id="customerName" autocomplete="off" />
+          </div>
+        </div>
 
+        <div class="form-group">
+          <label for="customerPhone">Telefon</label>
+          <input type="tel" id="customerPhone" autocomplete="off" />
+        </div>
 
-<!-- ============================================================
-  4) JAVASCRIPT MANTIĞI (<script> bloğuna ekleyin)
-============================================================ -->
-<script>
-  const WH_STORAGE_KEY = "saloon_a_working_hours_v1";
+        <div class="form-group">
+          <label>Saat Seçin</label>
+          <div id="slotsGrid" class="slots"></div>
+        </div>
 
-  const DAYS_OF_WEEK = [
-    { key: 1, label: "Pazartesi" },
-    { key: 2, label: "Salı" },
-    { key: 3, label: "Çarşamba" },
-    { key: 4, label: "Perşembe" },
-    { key: 5, label: "Cuma" },
-    { key: 6, label: "Cumartesi" },
-    { key: 0, label: "Pazar" }
-  ];
+        <button type="button" class="btn btn-gold" id="createApptBtn">Randevu Talebi Gönder</button>
+      </div>
+    </section>
 
-  // 09:00 - 21:00 arası 30 dakikalık zaman dilimleri
-  function generateTimeOptions() {
-    const times = [];
-    for (let mins = 9 * 60; mins <= 21 * 60; mins += 30) {
-      const h = String(Math.floor(mins / 60)).padStart(2, "0");
-      const m = String(mins % 60).padStart(2, "0");
-      times.push(`${h}:${m}`);
-    }
-    return times;
-  }
+    <!-- MÜŞTERİ GİRİŞİ -->
+    <section id="sec-staff" class="section">
+      <div id="staffLoginCard" class="card">
+        <h2>Müşteri Girişi</h2>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="loginRole">Hesap Tipi</label>
+            <select id="loginRole">
+              <option value="" selected disabled>Seçiniz</option>
+              <option value="founder">Yönetici</option>
+              <option value="staff">Uzman</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="loginPin">Giriş Kodu</label>
+            <input type="password" id="loginPin" autocomplete="off" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold" id="loginBtn">Giriş Yap</button>
+        <button type="button" class="btn btn-sm" id="logoutBtn" style="display:none; margin-left:8px;">Çıkış</button>
+      </div>
 
-  const WH_TIME_OPTIONS = generateTimeOptions();
+      <div id="staffPanel" style="display:none;">
+        <div class="tabs-sub">
+          <button class="btn btn-sm active" data-stab="pending">Onay Bekliyor</button>
+          <button class="btn btn-sm" data-stab="all">Tüm Randevular</button>
+          <button class="btn btn-sm founder-only" data-stab="services">Hizmet Ekle</button>
+          <button class="btn btn-sm founder-only" data-stab="team">Personeller</button>
+          <button class="btn btn-sm founder-only" data-stab="cash">Kasa &amp; Ciro</button>
+        </div>
 
-  function getDefaultWorkingHours() {
-    return {
-      1: { isOpen: true,  open: "09:00", close: "20:00" }, // Pazartesi
-      2: { isOpen: true,  open: "09:00", close: "20:00" }, // Salı
-      3: { isOpen: true,  open: "09:00", close: "20:00" }, // Çarşamba
-      4: { isOpen: true,  open: "09:00", close: "20:00" }, // Perşembe
-      5: { isOpen: true,  open: "09:00", close: "20:00" }, // Cuma
-      6: { isOpen: true,  open: "09:00", close: "20:00" }, // Cumartesi
-      0: { isOpen: false, open: "10:00", close: "18:00" }  // Pazar
+        <div id="stab-pending" class="card stab-content"></div>
+        <div id="stab-all" class="card stab-content" style="display:none;"></div>
+        <div id="stab-services" class="card stab-content founder-only" style="display:none;"></div>
+        <div id="stab-team" class="card stab-content founder-only" style="display:none;"></div>
+        <div id="stab-cash" class="card stab-content founder-only" style="display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Tüm hakları Saloon A Kuaför adına Murat Akbaş'a aittir.
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "saloon_a_randevu_v3";
+    const WORK_HOURS = ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00"];
+
+    const defaultState = {
+      services: [
+        { id: 1, name: "Saç Kesim & Fön", duration: 60 },
+        { id: 2, name: "Boya & Dip Boya", duration: 120 },
+        { id: 3, name: "Keratin / Bakım", duration: 120 },
+        { id: 4, name: "Manikür / Kalıcı Oje", duration: 60 }
+      ],
+      staff: [
+        { id: 1, name: "Uzman 1", role: "Uzman" },
+        { id: 2, name: "Uzman 2", role: "Uzman" },
+        { id: 3, name: "Uzman 3", role: "Uzman" }
+      ],
+      appointments: []
     };
-  }
 
-  function loadWorkingHours() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(WH_STORAGE_KEY));
-      return { ...getDefaultWorkingHours(), ...(saved || {}) };
-    } catch (e) {
-      return getDefaultWorkingHours();
+    let state = loadState();
+    let selectedSlot = null;
+    let currentUser = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
     }
-  }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
 
-  function renderWorkingHoursUI() {
-    const container = document.getElementById("workingHoursList");
-    if (!container) return;
-
-    const schedule = loadWorkingHours();
-    container.innerHTML = "";
-
-    DAYS_OF_WEEK.forEach((day) => {
-      const cfg = schedule[day.key] || { isOpen: true, open: "09:00", close: "20:00" };
-      const row = document.createElement("div");
-      row.className = `wh-day-row ${cfg.isOpen ? "" : "is-closed"}`;
-      row.dataset.dayKey = day.key;
-
-      const openOptionsHtml = WH_TIME_OPTIONS.map(
-        (t) => `<option value="${t}" ${cfg.open === t ? "selected" : ""}>${t}</option>`
-      ).join("");
-
-      const closeOptionsHtml = WH_TIME_OPTIONS.map(
-        (t) => `<option value="${t}" ${cfg.close === t ? "selected" : ""}>${t}</option>`
-      ).join("");
-
-      row.innerHTML = `
-        <div class="wh-day-name">${day.label}</div>
-        <div>
-          <select class="wh-status-select" onchange="toggleDayRowState(this, ${day.key})">
-            <option value="open" ${cfg.isOpen ? "selected" : ""}>Açık</option>
-            <option value="closed" ${!cfg.isOpen ? "selected" : ""}>Kapalı</option>
-          </select>
-        </div>
-        <div class="wh-time-group">
-          <label>Açılış</label>
-          <select class="wh-time-select wh-open-select">${openOptionsHtml}</select>
-        </div>
-        <div class="wh-time-group">
-          <label>Kapanış</label>
-          <select class="wh-time-select wh-close-select">${closeOptionsHtml}</select>
-        </div>
-      `;
-
-      container.appendChild(row);
+    function switchSection(name) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + name).classList.add("active");
+      document.querySelectorAll("header nav .btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.nav === name);
+      });
+      if (name === "booking") renderSlots();
+      if (name === "staff" && currentUser) renderStaffTabs();
+    }
+    document.querySelectorAll("header nav .btn").forEach(btn => {
+      btn.onclick = () => switchSection(btn.dataset.nav);
     });
-  }
 
-  function toggleDayRowState(selectEl) {
-    const row = selectEl.closest(".wh-day-row");
-    if (!row) return;
-    if (selectEl.value === "closed") {
-      row.classList.add("is-closed");
-    } else {
-      row.classList.remove("is-closed");
+    function todayStr() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10);
     }
-  }
+    function shiftDateStr(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      const yy = dt.getFullYear();
+      const mm = String(dt.getMonth() + 1).padStart(2, "0");
+      const dd = String(dt.getDate()).padStart(2, "0");
+      return `${yy}-${mm}-${dd}`;
+    }
 
-  function saveWorkingHours() {
-    const schedule = {};
-    const rows = document.querySelectorAll("#workingHoursList .wh-day-row");
+    const dateInput = document.getElementById("dateInput");
+    dateInput.value = todayStr();
+    document.getElementById("prevDayBtn").onclick = () => {
+      dateInput.value = shiftDateStr(dateInput.value || todayStr(), -1);
+      renderSlots();
+    };
+    document.getElementById("nextDayBtn").onclick = () => {
+      dateInput.value = shiftDateStr(dateInput.value || todayStr(), 1);
+      renderSlots();
+    };
+    dateInput.onchange = renderSlots;
 
-    for (const row of rows) {
-      const dayKey = Number(row.dataset.dayKey);
-      const isOpen = row.querySelector(".wh-status-select").value === "open";
-      const open = row.querySelector(".wh-open-select").value;
-      const close = row.querySelector(".wh-close-select").value;
+    function timeToMinutes(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
 
-      if (isOpen && open >= close) {
-        alert(`${DAYS_OF_WEEK.find(d => d.key === dayKey)?.label} için kapanış saati açılış saatinden sonra olmalıdır.`);
+    function isSlotBlocked(dateStr, staffId, slotTime, neededDuration) {
+      const startMin = timeToMinutes(slotTime);
+      const endMin = startMin + neededDuration;
+      return state.appointments.some(a => {
+        if (a.date !== dateStr || String(a.staffId) !== String(staffId)) return false;
+        const aStart = timeToMinutes(a.time);
+        const aEnd = aStart + (a.duration || 60);
+        return startMin < aEnd && endMin > aStart;
+      });
+    }
+
+    function renderSelectors() {
+      const srvSel = document.getElementById("serviceSelect");
+      const stfSel = document.getElementById("staffSelect");
+      const homeSrv = document.getElementById("homeServicesList");
+
+      srvSel.innerHTML = state.services.map(s =>
+        `<option value="${s.id}" data-dur="${s.duration}">${s.name}</option>`
+      ).join("");
+
+      stfSel.innerHTML = state.staff.map(st =>
+        `<option value="${st.id}">${st.name}</option>`
+      ).join("");
+
+      homeSrv.innerHTML = state.services.map(s =>
+        `<div style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:14px;">
+          <span>${s.name}</span>
+        </div>`
+      ).join("");
+    }
+
+    function renderSlots() {
+      selectedSlot = null;
+      const grid = document.getElementById("slotsGrid");
+      const srvOpt = document.getElementById("serviceSelect").selectedOptions[0];
+      const duration = srvOpt ? Number(srvOpt.dataset.dur || 60) : 60;
+      const staffId = document.getElementById("staffSelect").value;
+      const dateStr = dateInput.value || todayStr();
+
+      grid.innerHTML = WORK_HOURS.map(t => {
+        const blocked = isSlotBlocked(dateStr, staffId, t, duration);
+        return `<button type="button" class="slot-btn" ${blocked ? "disabled" : ""} onclick="pickSlot('${t}', this)">${t}</button>`;
+      }).join("");
+    }
+    window.pickSlot = function(t, btn) {
+      selectedSlot = t;
+      document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    };
+    document.getElementById("serviceSelect").onchange = renderSlots;
+    document.getElementById("staffSelect").onchange = renderSlots;
+
+    document.getElementById("createApptBtn").onclick = () => {
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const srv = state.services.find(s => String(s.id) === String(document.getElementById("serviceSelect").value));
+      const stf = state.staff.find(s => String(s.id) === String(document.getElementById("staffSelect").value));
+      const dateStr = dateInput.value;
+
+      if (!name || !phone || !selectedSlot) {
+        showToast("Lütfen gerekli alanları ve saati seçin.");
         return;
       }
+      state.appointments.push({
+        id: Date.now(),
+        customerName: name,
+        customerPhone: phone,
+        serviceId: srv.id,
+        serviceName: srv.name,
+        duration: srv.duration,
+        staffId: stf.id,
+        staffName: stf.name,
+        date: dateStr,
+        time: selectedSlot,
+        status: "pending"
+      });
+      saveState();
+      document.getElementById("customerName").value = "";
+      document.getElementById("customerPhone").value = "";
+      renderSlots();
+      showToast("Randevu talebi alındı.");
+    };
 
-      schedule[dayKey] = { isOpen, open, close };
+    document.getElementById("loginBtn").onclick = () => {
+      const role = document.getElementById("loginRole").value;
+      const pin = document.getElementById("loginPin").value.trim();
+      if (!role || pin !== "1234") {
+        showToast("Bilgileri kontrol edin.");
+        return;
+      }
+      currentUser = { role };
+      document.getElementById("staffPanel").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "inline-block";
+      document.querySelectorAll(".founder-only").forEach(el => {
+        el.style.display = role === "founder" ? "" : "none";
+      });
+      renderStaffTabs();
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      currentUser = null;
+      document.getElementById("loginRole").value = "";
+      document.getElementById("loginPin").value = "";
+      document.getElementById("staffPanel").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "none";
+    };
+
+    document.querySelectorAll(".tabs-sub .btn").forEach(btn => {
+      btn.onclick = () => {
+        const tab = btn.dataset.stab;
+        if ((tab === "services" || tab === "team" || tab === "cash") && currentUser?.role !== "founder") return;
+        document.querySelectorAll(".tabs-sub .btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".stab-content").forEach(c => c.style.display = "none");
+        document.getElementById("stab-" + tab).style.display = "block";
+        renderStaffTabs();
+      };
+    });
+
+    function apptCardHtml(a, allowApprove) {
+      const badge = a.status === "approved"
+        ? `<span class="badge badge-ok">Onaylandı</span>`
+        : `<span class="badge badge-wait">Onay Bekliyor</span>`;
+      const approveBtn = allowApprove && a.status !== "approved"
+        ? `<button type="button" class="btn btn-sm btn-ok" onclick="approveAppt(${a.id})">Onayla</button>`
+        : "";
+      return `
+        <div class="appt-item">
+          <div>
+            <strong>${a.customerName}</strong> (${a.customerPhone}) ${badge}
+            <div style="font-size:13px; color:var(--muted);">${a.date} • ${a.time} • ${a.serviceName} • ${a.staffName}</div>
+          </div>
+          <div>${approveBtn}</div>
+        </div>`;
     }
 
-    localStorage.setItem(WH_STORAGE_KEY, JSON.stringify(schedule));
-    alert("Çalışma saatleri kaydedildi.");
-  }
+    window.approveAppt = function(id) {
+      const target = state.appointments.find(a => a.id === id);
+      if (target) {
+        target.status = "approved";
+        saveState();
+        renderStaffTabs();
+        showToast("Onaylandı.");
+      }
+    };
 
-  function openWorkingHoursTab() {
-    document.querySelectorAll(".admin-panel").forEach((panel) => {
-      panel.style.display = "none";
-    });
-    document.querySelectorAll('[data-tab]').forEach((btn) => {
-      btn.classList.remove("active");
-    });
+    function renderStaffTabs() {
+      const pending = state.appointments.filter(a => a.status === "pending");
+      document.getElementById("stab-pending").innerHTML =
+        `<h3>Onay Bekliyor (${pending.length})</h3>` +
+        (pending.length ? pending.map(a => apptCardHtml(a, true)).join("") : `<p style="color:var(--muted);">Kayıt yok.</p>`);
 
-    const panel = document.getElementById("panel-working-hours");
-    const btn = document.getElementById("tabWorkingHours");
-    if (panel) panel.style.display = "block";
-    if (btn) btn.classList.add("active");
+      document.getElementById("stab-all").innerHTML =
+        `<h3>Tüm Randevular (${state.appointments.length})</h3>` +
+        (state.appointments.length ? state.appointments.map(a => apptCardHtml(a, true)).join("") : `<p style="color:var(--muted);">Kayıt yok.</p>`);
 
-    renderWorkingHoursUI();
-  }
+      if (currentUser?.role === "founder") {
+        document.getElementById("stab-services").innerHTML = `
+          <h3>Hizmet Ekle</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>Hizmet Adı</label><input id="newSrvName" autocomplete="off" /></div>
+            <div class="form-group"><label>Süre (Dakika)</label><input id="newSrvDur" type="number" value="60" min="15" step="15" /></div>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" onclick="addService()">Kaydet</button>
+        `;
 
-  // Seçilen tarihe (YYYY-MM-DD) göre salon açık mı ve hangi saat aralığında çalışıyor döndürür
-  function getScheduleForDateString(dateStr) {
-    if (!dateStr) return { isOpen: true, open: "09:00", close: "20:00" };
-    const [y, m, d] = dateStr.split("-").map(Number);
-    const dayOfWeek = new Date(y, m - 1, d).getDay(); // 0: Pazar ... 6: Cumartesi
-    const schedule = loadWorkingHours();
-    return schedule[dayOfWeek] || { isOpen: true, open: "09:00", close: "20:00" };
-  }
+        document.getElementById("stab-team").innerHTML =
+          `<h3>Personeller</h3>` +
+          state.staff.map(st => `<div class="appt-item"><span>${st.name}</span></div>`).join("");
 
-  // Randevu slotlarını oluştururken bu yardımcı fonksiyonu kullanabilirsiniz:
-  // örn: slot >= dayCfg.open && slot < dayCfg.close (dayCfg.isOpen false ise boş dizi)
-  function filterSlotsByWorkingHours(dateStr, allSlots) {
-    const dayCfg = getScheduleForDateString(dateStr);
-    if (!dayCfg.isOpen) return [];
-    return allSlots.filter((slot) => slot >= dayCfg.open && slot < dayCfg.close);
-  }
+        const approvedCount = state.appointments.filter(a => a.status === "approved").length;
+        document.getElementById("stab-cash").innerHTML = `
+          <h3>Kasa &amp; Ciro</h3>
+          <p>Onaylı Randevu Sayısı: <strong>${approvedCount}</strong></p>
+        `;
+      }
+    }
 
-  // Ayşe Akbaş giriş yaptığında çağırmak için örnek tetikleyici:
-  function applyFounderAccess(loggedInUserName) {
-    const tabBtn = document.getElementById("tabWorkingHours");
-    if (!tabBtn) return;
-    const isAyse = (loggedInUserName || "").toLocaleLowerCase("tr").includes("ayşe") ||
-                   (loggedInUserName || "").toLocaleLowerCase("tr").includes("ayse");
-    tabBtn.style.display = isAyse ? "inline-flex" : "none";
-  }
-</script>
+    window.addService = function() {
+      const name = document.getElementById("newSrvName").value.trim();
+      const duration = Number(document.getElementById("newSrvDur").value || 60);
+      if (!name) return showToast("Hizmet adı girin.");
+      state.services.push({ id: Date.now(), name, duration });
+      saveState();
+      renderSelectors();
+      renderSlots();
+      showToast("Hizmet eklendi.");
+    };
+
+    renderSelectors();
+    renderSlots();
+  </script>
+</body>
+</html>
