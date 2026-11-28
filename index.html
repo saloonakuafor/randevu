@@ -6,10 +6,8 @@
   <title>Saloon A® Bayan Kuaförü | Online Randevu</title>
   <meta property="og:title" content="Saloon A® Bayan Kuaförü | Online Randevu" />
   <meta property="og:description" content="Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir • 7/24 Online Randevu" />
-  <meta property="og:image" content="https://saloonakuafor.github.io/randevu/logo2.jpg" />
   <meta property="og:url" content="https://saloonakuafor.github.io/randevu/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://saloonakuafor.github.io/randevu/logo2.jpg" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#6E1B1B" />
 
   <style>
@@ -206,38 +204,6 @@
 
     .page-wrap { max-width: 680px; width: 100%; margin: 0 auto; padding: 16px 12px 48px; }
 
-    .brand-logo-box {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      margin-bottom: 18px;
-    }
-
-    .welcome-logo-img {
-      width: 100%;
-      max-width: 310px;
-      max-height: 175px;
-      height: auto;
-      object-fit: contain;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-      display: block;
-    }
-
-    .banner-logo-img {
-      width: 100%;
-      max-width: 260px;
-      max-height: 145px;
-      height: auto;
-      object-fit: contain;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      display: block;
-    }
-
     .welcome-wrap {
       flex: 1;
       display: flex;
@@ -253,7 +219,7 @@
       border: 1px solid var(--border);
       border-top: 3px solid var(--accent);
       border-radius: 16px;
-      padding: 34px 26px 32px;
+      padding: 36px 26px 34px;
       text-align: center;
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
     }
@@ -266,12 +232,12 @@
     }
 
     .welcome-brand {
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: 3px;
       color: var(--accent);
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     body[data-theme="dark"] .welcome-brand { color: var(--accent-bright); }
@@ -319,7 +285,7 @@
     }
 
     .banner-main-title {
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: 2.5px;
       color: var(--accent);
@@ -897,12 +863,7 @@
   <!-- ==================== ÖN KARŞILAMA SAYFASI ==================== -->
   <section id="welcomeView" class="welcome-wrap">
     <div class="welcome-card">
-      <div class="brand-logo-box" id="welcomeLogoBox">
-        <img id="welcomeLogoImg" src="logo2.jpg" alt="Saloon A® Logo" class="welcome-logo-img"
-             onload="handleLogoState(true)"
-             onerror="handleLogoState(false)" />
-      </div>
-      <div id="welcomeFallbackTitle" class="welcome-brand hidden">SALOON A<span class="reg-mark">®</span></div>
+      <div class="welcome-brand">SALOON A<span class="reg-mark">®</span></div>
       <div class="welcome-subtitle">Bayan Kuaförü &amp; Güzellik Merkezi</div>
       <div class="welcome-address">Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir &bull; 7/24 Online Randevu</div>
       <button type="button" class="btn btn-gold welcome-cta-btn" onclick="enterSalonSite()">
@@ -922,12 +883,7 @@
       </div>
 
       <div class="banner-text-box">
-        <div class="brand-logo-box" id="bannerLogoBox">
-          <img id="bannerLogoImg" src="logo2.jpg" alt="Saloon A® Logo" class="banner-logo-img"
-               onload="handleLogoState(true)"
-               onerror="handleLogoState(false)" />
-        </div>
-        <div id="bannerFallbackTitle" class="banner-main-title hidden">SALOON A<span class="reg-mark">®</span></div>
+        <div class="banner-main-title">SALOON A<span class="reg-mark">®</span></div>
         <div class="banner-sub-title">Bayan Kuaförü &amp; Güzellik Merkezi</div>
         <div class="banner-address">Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir &bull; 7/24 Online Randevu</div>
       </div>
@@ -1494,36 +1450,6 @@
       return String(str || "").trim().toLocaleLowerCase("tr");
     }
 
-    function handleLogoState(loaded) {
-      const wBox = document.getElementById("welcomeLogoBox");
-      const bBox = document.getElementById("bannerLogoBox");
-      const wTitle = document.getElementById("welcomeFallbackTitle");
-      const bTitle = document.getElementById("bannerFallbackTitle");
-
-      if (loaded) {
-        if (wBox) wBox.classList.remove("hidden");
-        if (bBox) bBox.classList.remove("hidden");
-        if (wTitle) wTitle.classList.add("hidden");
-        if (bTitle) bTitle.classList.add("hidden");
-      } else {
-        if (wBox) wBox.classList.add("hidden");
-        if (bBox) bBox.classList.add("hidden");
-        if (wTitle) wTitle.classList.remove("hidden");
-        if (bTitle) bTitle.classList.remove("hidden");
-      }
-    }
-
-    function syncThemeLogos(mode) {
-      const logoSrc = mode === "dark" ? "logo2.jpg" : "logo1.jpg";
-      const ids = ["welcomeLogoImg", "bannerLogoImg"];
-      ids.forEach(id => {
-        const img = document.getElementById(id);
-        if (img) {
-          img.src = logoSrc;
-        }
-      });
-    }
-
     function applyTheme(theme) {
       const mode = theme === "dark" ? "dark" : "light";
       if (mode === "dark") {
@@ -1531,7 +1457,6 @@
       } else {
         document.body.removeAttribute("data-theme");
       }
-      syncThemeLogos(mode);
       const btn = document.getElementById("btnToggleTheme");
       if (btn) {
         btn.textContent = mode === "dark" ? "Açık Tema" : "Koyu Tema";
@@ -1725,7 +1650,6 @@
           });
         } else {
           const prev = mergedMap.get(key);
-          // Türkçe karakterli adı tercih et
           if (finalName.length >= prev.name.length && /[ğüşıöçĞÜŞİÖÇ]/.test(finalName)) {
             prev.name = finalName;
           }
