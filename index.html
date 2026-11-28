@@ -175,6 +175,69 @@
 
     .page-wrap { max-width: 680px; width: 100%; margin: 0 auto; padding: 14px 12px 48px; }
 
+    /* ON KARŞILAMA SAYFASI */
+    .welcome-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 48px;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 42px 24px;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(110, 27, 27, 0.08);
+    }
+
+    body[data-theme="dark"] .welcome-card {
+      background: linear-gradient(135deg, #1B160A 0%, #111115 55%, #191408 100%);
+      border-color: var(--accent);
+      border-top-width: 1px;
+      box-shadow: 0 0 32px rgba(212, 175, 55, 0.12);
+    }
+
+    .welcome-brand {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 3.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    body[data-theme="dark"] .welcome-brand { color: var(--accent-bright); }
+
+    .welcome-subtitle {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .welcome-address {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .welcome-cta-btn {
+      width: 100%;
+      max-width: 340px;
+      padding: 15px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
     .banner-text-box {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -770,8 +833,20 @@
     </div>
   </header>
 
+  <!-- ==================== ON KARSILAMA SAYFASI ==================== -->
+  <section id="welcomeView" class="welcome-wrap">
+    <div class="welcome-card">
+      <div class="welcome-brand">SALOON A</div>
+      <div class="welcome-subtitle">Bayan Kuaforu &amp; Guzellik Merkezi</div>
+      <div class="welcome-address">Esentepe, Egitimciler Cd. No:44 Tepebasi Eskisehir &bull; 7/24 Online Randevu</div>
+      <button type="button" class="btn btn-gold welcome-cta-btn" onclick="enterSalonSite()">
+        Randevu Icin Tiklayin
+      </button>
+    </div>
+  </section>
+
   <!-- ==================== ANA SAYFA VITRIN ==================== -->
-  <main id="publicView">
+  <main id="publicView" class="hidden">
     <div class="page-wrap">
       <div id="activeCustomerBanner" class="customer-banner hidden">
         <div>
@@ -1269,6 +1344,12 @@
       applyTheme(isDark ? "light" : "dark");
     }
 
+    function enterSalonSite() {
+      document.getElementById("welcomeView").classList.add("hidden");
+      switchView("public");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function isOwnerUser() {
       return Boolean(activeStaff && activeStaff.owner === true);
     }
@@ -1640,9 +1721,9 @@
     }
 
     function init() {
-      let savedTheme = "light";
+      let savedTheme = "dark";
       try {
-        savedTheme = localStorage.getItem(THEME_KEY) || "light";
+        savedTheme = localStorage.getItem(THEME_KEY) || "dark";
       } catch (e) {}
       applyTheme(savedTheme);
 
@@ -2066,11 +2147,13 @@
 
     function switchView(v) {
       if (v === "admin" && activeStaff) {
+        document.getElementById("welcomeView").classList.add("hidden");
         document.getElementById("publicView").classList.add("hidden");
         document.getElementById("adminView").classList.remove("hidden");
         applyRoleVisibility();
         renderAdminAll();
       } else {
+        document.getElementById("welcomeView").classList.add("hidden");
         document.getElementById("adminView").classList.add("hidden");
         document.getElementById("publicView").classList.remove("hidden");
         renderCustomerBanner();
