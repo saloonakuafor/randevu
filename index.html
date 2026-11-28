@@ -6,15 +6,15 @@
   <title>Saloon A® Bayan Kuaförü | Online Randevu</title>
   <meta property="og:title" content="Saloon A® Bayan Kuaförü | Online Randevu" />
   <meta property="og:description" content="Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir • 7/24 Online Randevu" />
-  <meta property="og:image" content="https://saloonakuafor.github.io/randevu/logo2.jpg" />
+  <meta property="og:image" content="https://saloonakuafor.github.io/randevu/logo.jpg" />
   <meta property="og:url" content="https://saloonakuafor.github.io/randevu/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://saloonakuafor.github.io/randevu/logo2.jpg" />
+  <meta name="twitter:image" content="https://saloonakuafor.github.io/randevu/logo.jpg" />
   <meta name="theme-color" content="#6E1B1B" />
 
   <style>
     :root {
-      --bg-page: #F6F1E7;
+      --bg-page: #FAF6EE;
       --bg-surface: #FFFDF9;
       --bg-row: #FDF9F0;
       --bg-alt-row: #F7F1E3;
@@ -30,9 +30,12 @@
       --header-bg: #6E1B1B;
       --header-border: #531212;
       --header-text: #FFFFFF;
+      --logo-border: #F7E8D0;
+      --logo-bg: #FFFDF9;
+      --logo-color: #6E1B1B;
       --input-bg: #FFFFFF;
       --primary-btn-bg: #6E1B1B;
-      --primary-btn-hover: #852222;
+      --primary-btn-hover: #8F2424;
       --primary-btn-text: #FFFFFF;
       --outline-btn-bg: rgba(255, 255, 255, 0.12);
       --outline-btn-border: rgba(255, 255, 255, 0.55);
@@ -55,25 +58,28 @@
     }
 
     body[data-theme="dark"] {
-      --bg-page: #0B0B0E;
-      --bg-surface: #131318;
+      --bg-page: #09090B;
+      --bg-surface: #121216;
       --bg-row: #17171C;
       --bg-alt-row: #17171C;
-      --border: #2D2618;
+      --border: #2B2619;
       --accent: #D4AF37;
       --accent-bright: #F4D56D;
       --accent-soft: rgba(212, 175, 55, 0.16);
       --text: #F5F2EA;
-      --muted: #A69F91;
+      --muted: #A49E90;
       --danger: #E05252;
       --success: #38B87C;
       --warn: #E5A93B;
-      --header-bg: #0E0E12;
-      --header-border: #2D2618;
+      --header-bg: #0D0D10;
+      --header-border: #2B2619;
       --header-text: #F4D56D;
+      --logo-border: #D4AF37;
+      --logo-bg: #1B1810;
+      --logo-color: #F4D56D;
       --input-bg: #0D0D11;
       --primary-btn-bg: linear-gradient(135deg, #F4D56D, #D4AF37);
-      --primary-btn-hover: linear-gradient(135deg, #F9DF82, #DFBC46);
+      --primary-btn-hover: linear-gradient(135deg, #F4D56D, #D4AF37);
       --primary-btn-text: #09090B;
       --outline-btn-bg: transparent;
       --outline-btn-border: #D4AF37;
@@ -136,7 +142,7 @@
     .top-header {
       background: var(--header-bg);
       border-bottom: 1px solid var(--header-border);
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -156,10 +162,25 @@
       flex: 1 1 auto;
     }
 
+    .salon-logo {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--logo-border);
+      background: var(--logo-bg);
+      color: var(--logo-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
     .salon-title-wrap h1 {
       font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.3px;
       color: var(--header-text);
       white-space: nowrap;
       overflow: hidden;
@@ -175,14 +196,15 @@
     }
 
     @media (max-width: 460px) {
+      .salon-logo { width: 30px; height: 30px; min-width: 30px; font-size: 11px; }
       .salon-title-wrap h1 { font-size: 13px; }
       .header-actions .btn-sm { padding: 5px 8px; font-size: 11px; }
     }
 
     .btn {
       border: 1px solid transparent;
-      border-radius: 7px;
-      padding: 8px 14px;
+      border-radius: 6px;
+      padding: 8px 13px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -191,53 +213,19 @@
       justify-content: center;
       gap: 6px;
       text-decoration: none;
-      transition: transform 0.15s ease, background 0.18s ease, box-shadow 0.18s ease;
+      transition: 0.18s ease;
       white-space: nowrap;
     }
 
-    .btn:active { transform: scale(0.985); }
-    .btn-gold { background: var(--primary-btn-bg); color: var(--primary-btn-text); border-color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+    .btn-gold { background: var(--primary-btn-bg); color: var(--primary-btn-text); border-color: var(--accent); }
     .btn-gold:hover { background: var(--primary-btn-hover); }
     .btn-outline-gold { background: var(--outline-btn-bg); border: 1px solid var(--outline-btn-border); color: var(--outline-btn-text); }
     .btn-dark { background: var(--bg-alt-row); border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: rgba(198, 40, 40, 0.16); border: 1px solid rgba(198, 40, 40, 0.45); color: var(--danger); }
     .btn-success { background: rgba(30, 126, 78, 0.16); border: 1px solid rgba(30, 126, 78, 0.45); color: var(--success); }
-    .btn-sm { padding: 5px 10px; font-size: 11px; }
+    .btn-sm { padding: 5px 9px; font-size: 11px; }
 
-    .page-wrap { max-width: 680px; width: 100%; margin: 0 auto; padding: 16px 12px 48px; }
-
-    /* BUTİK LOGO ÇERÇEVESİ */
-    .brand-logo-box {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      margin-bottom: 18px;
-    }
-
-    .welcome-logo-img {
-      width: 100%;
-      max-width: 310px;
-      max-height: 175px;
-      height: auto;
-      object-fit: contain;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-      display: block;
-    }
-
-    .banner-logo-img {
-      width: 100%;
-      max-width: 260px;
-      max-height: 145px;
-      height: auto;
-      object-fit: contain;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      display: block;
-    }
+    .page-wrap { max-width: 680px; width: 100%; margin: 0 auto; padding: 14px 12px 48px; }
 
     /* ÖN KARŞILAMA SAYFASI */
     .welcome-wrap {
@@ -245,85 +233,85 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px 16px 44px;
+      padding: 28px 16px 48px;
     }
 
     .welcome-card {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 16px;
-      padding: 34px 26px 32px;
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 42px 24px;
       text-align: center;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 6px 24px rgba(110, 27, 27, 0.08);
     }
 
     body[data-theme="dark"] .welcome-card {
-      background: linear-gradient(160deg, #18140B 0%, #111116 58%, #161209 100%);
-      border-color: rgba(212, 175, 55, 0.55);
-      border-top: 2px solid var(--accent-bright);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(135deg, #1B160A 0%, #111115 55%, #191408 100%);
+      border-color: var(--accent);
+      border-top-width: 1px;
+      box-shadow: 0 0 32px rgba(212, 175, 55, 0.12);
     }
 
     .welcome-brand {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 3px;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 3.5px;
       color: var(--accent);
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     body[data-theme="dark"] .welcome-brand { color: var(--accent-bright); }
 
     .welcome-subtitle {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
+      font-size: 16px;
+      font-weight: 700;
       color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .welcome-address {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .welcome-cta-btn {
       width: 100%;
-      max-width: 320px;
-      padding: 14px 22px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
+      max-width: 340px;
+      padding: 15px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
       cursor: pointer;
     }
 
     .banner-text-box {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 14px;
-      padding: 24px 20px;
+      border-top: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 28px 18px;
       margin-bottom: 14px;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 10px rgba(110, 27, 27, 0.06);
     }
 
     body[data-theme="dark"] .banner-text-box {
-      background: linear-gradient(160deg, #18140B 0%, #111116 58%, #161209 100%);
-      border-color: rgba(212, 175, 55, 0.5);
-      border-top: 2px solid var(--accent-bright);
+      background: linear-gradient(135deg, #1B160A 0%, #111115 55%, #191408 100%);
+      border-color: var(--accent);
+      border-top-width: 1px;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.08);
     }
 
     .banner-main-title {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 2.5px;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 3px;
       color: var(--accent);
       text-transform: uppercase;
       margin-bottom: 6px;
@@ -333,7 +321,7 @@
 
     .banner-sub-title {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
       margin-bottom: 6px;
     }
@@ -346,9 +334,9 @@
     .section-bar {
       background: var(--accent);
       border: 1px solid var(--accent);
-      border-radius: 7px;
+      border-radius: 5px;
       padding: 10px 14px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       color: #FFFFFF;
       margin-top: 12px;
@@ -359,8 +347,7 @@
     }
 
     body[data-theme="dark"] .section-bar {
-      background: linear-gradient(90deg, #251E0C 0%, #17140B 100%);
-      border-color: rgba(212, 175, 55, 0.35);
+      background: linear-gradient(90deg, #2A210B 0%, #19150B 100%);
       color: var(--accent-bright);
     }
 
@@ -368,7 +355,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-top: none;
-      border-radius: 0 0 8px 8px;
+      border-radius: 0 0 6px 6px;
       margin-bottom: 10px;
     }
 
@@ -391,7 +378,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--accent);
       color: var(--accent);
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 7px 12px;
       font-size: 12px;
       font-weight: 700;
@@ -413,12 +400,12 @@
     .info-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 6px;
       padding: 16px;
-      margin-top: 16px;
+      margin-top: 18px;
     }
 
-    .info-card h2 { font-size: 17px; color: var(--accent); margin-bottom: 8px; }
+    .info-card h2 { font-size: 18px; color: var(--accent); margin-bottom: 8px; }
     body[data-theme="dark"] .info-card h2 { color: var(--accent-bright); }
     .address-text { font-size: 14px; color: var(--text); margin-bottom: 14px; }
     .action-stack { display: flex; flex-direction: column; gap: 10px; }
@@ -426,7 +413,7 @@
     .big-outline-btn {
       width: 100%;
       padding: 12px;
-      border-radius: 7px;
+      border-radius: 5px;
       border: 1px solid var(--accent);
       background: var(--big-btn-bg);
       color: var(--accent);
@@ -885,6 +872,8 @@
 
   <header class="top-header">
     <div class="salon-title-wrap">
+      <img src="logo.jpg" alt="Saloon A®" class="salon-logo" onerror="this.style.display='none'; document.getElementById('logoTxt').style.display='flex';" />
+      <div id="logoTxt" class="salon-logo" style="display:none;">SA</div>
       <h1 id="topTitleText">Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü</h1>
     </div>
     <div class="header-actions">
@@ -899,12 +888,7 @@
   <!-- ==================== ÖN KARŞILAMA SAYFASI ==================== -->
   <section id="welcomeView" class="welcome-wrap">
     <div class="welcome-card">
-      <div class="brand-logo-box" id="welcomeLogoBox">
-        <img id="welcomeLogoImg" src="logo2.jpg" alt="Saloon A® Logo" class="welcome-logo-img"
-             onload="handleLogoState(true)"
-             onerror="handleLogoState(false)" />
-      </div>
-      <div id="welcomeFallbackTitle" class="welcome-brand hidden">SALOON A<span class="reg-mark">®</span></div>
+      <div class="welcome-brand">SALOON A<span class="reg-mark">®</span></div>
       <div class="welcome-subtitle">Bayan Kuaförü &amp; Güzellik Merkezi</div>
       <div class="welcome-address">Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir &bull; 7/24 Online Randevu</div>
       <button type="button" class="btn btn-gold welcome-cta-btn" onclick="enterSalonSite()">
@@ -924,12 +908,7 @@
       </div>
 
       <div class="banner-text-box">
-        <div class="brand-logo-box" id="bannerLogoBox">
-          <img id="bannerLogoImg" src="logo2.jpg" alt="Saloon A® Logo" class="banner-logo-img"
-               onload="handleLogoState(true)"
-               onerror="handleLogoState(false)" />
-        </div>
-        <div id="bannerFallbackTitle" class="banner-main-title hidden">SALOON A<span class="reg-mark">®</span></div>
+        <div class="banner-main-title">SALOON A<span class="reg-mark">®</span></div>
         <div class="banner-sub-title">Bayan Kuaförü &amp; Güzellik Merkezi</div>
         <div class="banner-address">Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir &bull; 7/24 Online Randevu</div>
       </div>
@@ -1392,37 +1371,6 @@
       return String(str || "").trim().toLocaleLowerCase("tr");
     }
 
-    function handleLogoState(loaded) {
-      const wBox = document.getElementById("welcomeLogoBox");
-      const bBox = document.getElementById("bannerLogoBox");
-      const wTitle = document.getElementById("welcomeFallbackTitle");
-      const bTitle = document.getElementById("bannerFallbackTitle");
-
-      if (loaded) {
-        if (wBox) wBox.classList.remove("hidden");
-        if (bBox) bBox.classList.remove("hidden");
-        if (wTitle) wTitle.classList.add("hidden");
-        if (bTitle) bTitle.classList.add("hidden");
-      } else {
-        if (wBox) wBox.classList.add("hidden");
-        if (bBox) bBox.classList.add("hidden");
-        if (wTitle) wTitle.classList.remove("hidden");
-        if (bTitle) bTitle.classList.remove("hidden");
-      }
-    }
-
-    function syncThemeLogos(mode) {
-      // logo1.jpg açık tema, logo2.jpg koyu tema
-      const logoSrc = mode === "dark" ? "logo2.jpg" : "logo1.jpg";
-      const ids = ["welcomeLogoImg", "bannerLogoImg"];
-      ids.forEach(id => {
-        const img = document.getElementById(id);
-        if (img) {
-          img.src = logoSrc;
-        }
-      });
-    }
-
     function applyTheme(theme) {
       const mode = theme === "dark" ? "dark" : "light";
       if (mode === "dark") {
@@ -1430,14 +1378,13 @@
       } else {
         document.body.removeAttribute("data-theme");
       }
-      syncThemeLogos(mode);
       const btn = document.getElementById("btnToggleTheme");
       if (btn) {
         btn.textContent = mode === "dark" ? "Açık Tema" : "Koyu Tema";
       }
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute("content", mode === "dark" ? "#0E0E12" : "#6E1B1B");
+        metaTheme.setAttribute("content", mode === "dark" ? "#0A0A0C" : "#6E1B1B");
       }
       try {
         localStorage.setItem(THEME_KEY, mode);
