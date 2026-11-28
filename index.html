@@ -117,20 +117,24 @@
     }
 
     .reg-mark {
-      font-size: 0.42em;
+      display: inline-block;
+      font-size: 0.38em;
       font-weight: 700;
-      vertical-align: super;
+      line-height: 1;
+      position: relative;
+      top: -0.48em;
       letter-spacing: 0;
-      line-height: 0;
-      margin-left: 1px;
+      margin-left: 2px;
       opacity: 0.92;
     }
 
     .reg-mark-inline {
-      font-size: 0.65em;
+      display: inline-block;
+      font-size: 0.62em;
       font-weight: 700;
-      vertical-align: super;
-      line-height: 0;
+      line-height: 1;
+      position: relative;
+      top: -0.35em;
       margin-left: 1px;
       opacity: 0.92;
     }
@@ -870,7 +874,7 @@
     <div class="salon-title-wrap">
       <img src="logo.jpg" alt="Saloon A®" class="salon-logo" onerror="this.style.display='none'; document.getElementById('logoTxt').style.display='flex';" />
       <div id="logoTxt" class="salon-logo" style="display:none;">SA</div>
-      <h1 id="topTitleText">Saloon A<sup class="reg-mark-inline">®</sup> Bayan Kuaforu</h1>
+      <h1 id="topTitleText">Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaforu</h1>
     </div>
     <div class="header-actions">
       <button id="btnToggleTheme" class="btn btn-outline-gold btn-sm" onclick="toggleTheme()">Koyu Tema</button>
@@ -884,7 +888,7 @@
   <!-- ==================== ON KARSILAMA SAYFASI ==================== -->
   <section id="welcomeView" class="welcome-wrap">
     <div class="welcome-card">
-      <div class="welcome-brand">SALOON A<sup class="reg-mark">®</sup></div>
+      <div class="welcome-brand">SALOON A<span class="reg-mark">®</span></div>
       <div class="welcome-subtitle">Bayan Kuaforu &amp; Guzellik Merkezi</div>
       <div class="welcome-address">Esentepe, Egitimciler Cd. No:44 Tepebasi Eskisehir &bull; 7/24 Online Randevu</div>
       <button type="button" class="btn btn-gold welcome-cta-btn" onclick="enterSalonSite()">
@@ -904,7 +908,7 @@
       </div>
 
       <div class="banner-text-box">
-        <div class="banner-main-title">SALOON A<sup class="reg-mark">®</sup></div>
+        <div class="banner-main-title">SALOON A<span class="reg-mark">®</span></div>
         <div class="banner-sub-title">Bayan Kuaforu &amp; Guzellik Merkezi</div>
         <div class="banner-address">Esentepe, Egitimciler Cd. No:44 Tepebasi Eskisehir &bull; 7/24 Online Randevu</div>
       </div>
@@ -920,7 +924,7 @@
       <div id="adresBolumu" class="info-card">
         <h2>Adres</h2>
         <p class="address-text">
-          <strong>Saloon A<sup class="reg-mark-inline">®</sup> Bayan Kuaforu</strong> Adres: Esentepe, Egitimciler Cd. No:44 Tepebasi Eskisehir
+          <strong>Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaforu</strong> Adres: Esentepe, Egitimciler Cd. No:44 Tepebasi Eskisehir
         </p>
         <div class="action-stack">
           <a class="big-outline-btn" target="_blank" rel="noopener"
@@ -953,7 +957,7 @@
   <!-- ==================== RANDEVU PANELI ==================== -->
   <section id="adminView" class="admin-wrap hidden">
     <nav class="admin-nav">
-      <button class="admin-tab active" data-tab="admBlockSystem" onclick="showAdminTab('admBlockSystem', this)">Saloon A<sup class="reg-mark-inline">®</sup> Randevu Sistemi</button>
+      <button class="admin-tab active" data-tab="admBlockSystem" onclick="showAdminTab('admBlockSystem', this)">Saloon A<span class="reg-mark-inline">®</span> Randevu Sistemi</button>
       <button class="admin-tab" data-tab="admAddAppt" onclick="showAdminTab('admAddAppt', this)">Randevu Ekle</button>
       <button class="admin-tab" data-tab="admCrm" onclick="showAdminTab('admCrm', this)">Musteriler</button>
       <button class="admin-tab" data-tab="admStats" onclick="showAdminTab('admStats', this)">Istatistikler</button>
@@ -966,7 +970,7 @@
     <!-- SALOON A RANDEVU SISTEMI -->
     <div id="admBlockSystem" class="info-card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <h2>Saloon A<sup class="reg-mark-inline">®</sup> Randevu Sistemi</h2>
+        <h2>Saloon A<span class="reg-mark-inline">®</span> Randevu Sistemi</h2>
         <div class="date-stepper-bar">
           <button type="button" class="step-btn" title="Onceki Gun" onclick="stepAdminDate(-1)">&lt;</button>
           <input type="date" id="admDatePick" style="width:auto;" onchange="renderStaffMatrix()" />
@@ -1236,7 +1240,7 @@
   </div>
 
   <footer class="site-footer">
-    <span>Tüm hakları Saloon A® Bayan Kuaför'ü adına Murat Akbaş'a aittir.</span>
+    <span>Tüm hakları Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaför'ü adına Murat Akbaş'a aittir.</span>
   </footer>
 
   <div class="toast" id="toast"></div>
@@ -2136,7 +2140,7 @@
         activeCustomer = custMatch;
         activeStaff = null;
         closeLogin();
-        document.getElementById("topTitleText").innerHTML = `Saloon A<sup class="reg-mark-inline">®</sup> Bayan Kuaforu`;
+        document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaforu`;
         document.getElementById("btnOpenLogin").classList.remove("hidden");
         document.getElementById("btnDoLogout").classList.add("hidden");
         document.getElementById("btnGoPublic").classList.add("hidden");
@@ -2183,7 +2187,7 @@
 
     function logout() {
       activeStaff = null;
-      document.getElementById("topTitleText").innerHTML = `Saloon A<sup class="reg-mark-inline">®</sup> Bayan Kuaforu`;
+      document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaforu`;
       document.getElementById("btnOpenLogin").classList.remove("hidden");
       document.getElementById("btnDoLogout").classList.add("hidden");
       document.getElementById("btnGoPublic").classList.add("hidden");
