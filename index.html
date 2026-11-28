@@ -949,7 +949,7 @@
           <button type="button" class="step-btn" title="Önceki Gün" onclick="stepAdminDate(-1)">&lt;</button>
           <input type="date" id="admDatePick" style="width:auto;" onchange="renderStaffMatrix()" />
           <button type="button" class="step-btn" title="Sonraki Gün" onclick="stepAdminDate(1)">&gt;</button>
-          <button type="button" class="btn btn-outline-gold btn-sm" style="color:var(--accent); border-color:var(--accent);" onclick="renderStaffMatrix()">Yenile</button>
+          <button type="button" class="btn btn-outline-gold btn-sm" style="color:var(--accent); border-color:var(--accent);" onclick="syncNowWithToast()">Yenile</button>
         </div>
       </div>
 
@@ -1211,6 +1211,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const SYNC_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzJOVG1ZXtfBJJb4H820ptUJvWqtEtvE3uZwrGiM-ZYJX8gytS_EByHmt1tWorczmke/exec";
+    let isRemoteSyncing = false;
+
     const SERVICE_TR_MAP = {
       "sac kesimi": "Saç Kesimi",
       "fon": "Fön",
@@ -1328,7 +1331,7 @@
     const INITIAL_STAFF = [
       { name: "Ayşe Akbaş", phone: "05412723688", role: "Kurucu", pass: "2973", owner: true, services: ["ALL"] },
       { name: "Aslı Ege", phone: "05422986526", role: "Bakım & Güzellik Uzmanı", pass: "1234", owner: false, services: ["Manikür", "Pedikür", "Kalıcı Oje", "Protez Tırnak", "Profesyonel Makyaj", "Gelin Makyajı", "Kirpik Lifting", "Kaş Laminasyon", "Gelin Başı", "Kaş Alma", "Dudak Üstü", "Özel Gün Hazırlığı", "Yüz Ağda", "Kol Ağda", "Bacak Ağda", "Tüm Vücut Ağda", "Klasik Cilt Bakımı", "Derin Nemlendirme", "Canlandırıcı Bakım", "Bölgesel Lazer", "Tüm Vücut Lazer"] },
-      { name: "Ayşe Karabaş", phone: "05541756337", role: "Saç & Renk Uzmanı", pass: "1234", owner: false, services: ["Saç Kesimi", "Fön", "Saç Boyama", "Ombre / Balayaj", "Keratin Bakım", "Topuz", "Saç Bakımı"] }
+      { name: "Ayşenur Karabaş", phone: "05541756337", role: "Saç & Renk Uzmanı", pass: "1234", owner: false, services: ["Saç Kesimi", "Fön", "Saç Boyama", "Ombre / Balayaj", "Keratin Bakım", "Topuz", "Saç Bakımı"] }
     ];
 
     const SLOTS = [
@@ -1699,20 +1702,34 @@
       }
     }
 
+    function normalizeLoadedPayload(parsed) {
+      if (!parsed || typeof parsed !== "object") return null;
+      parsed.staff = sanitizeAndDedupeStaff(parsed.staff);
+      sanitizeCatalogLists(parsed);
+      if (!Array.isArray(parsed.workHours) || parsed.workHours.length !== 7) {
+        parsed.workHours = JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS));
+      }
+      if (!Array.isArray(parsed.customers)) {
+        parsed.customers = [];
+      }
+      if (!Array.isArray(parsed.appointments)) {
+        parsed.appointments = [];
+      }
+      if (!parsed.notes || typeof parsed.notes !== "object") {
+        parsed.notes = {};
+      }
+      if (!Array.isArray(parsed.finance)) {
+        parsed.finance = [];
+      }
+      return parsed;
+    }
+
     function loadDB() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          parsed.staff = sanitizeAndDedupeStaff(parsed.staff);
-          sanitizeCatalogLists(parsed);
-          if (!Array.isArray(parsed.workHours) || parsed.workHours.length !== 7) {
-            parsed.workHours = JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS));
-          }
-          if (!Array.isArray(parsed.customers)) {
-            parsed.customers = [];
-          }
-          return parsed;
+          const norm = normalizeLoadedPayload(JSON.parse(raw));
+          if (norm) return norm;
         }
       } catch (e) {}
       return {
@@ -1727,9 +1744,77 @@
       };
     }
 
-    function saveDB() {
+    function saveDB(skipRemotePush) {
       db.staff = sanitizeAndDedupeStaff(db.staff);
       localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      if (!skipRemotePush) {
+        pushStateToSheets();
+      }
+    }
+
+    async function pushStateToSheets() {
+      if (!SYNC_WEB_APP_URL) return;
+      try {
+        await fetch(SYNC_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "syncAll",
+            data: db
+          })
+        });
+      } catch (err) {
+        console.warn("Sheets senkronizasyon yazma hatası:", err);
+      }
+    }
+
+    async function pullStateFromSheets(showFeedback) {
+      if (!SYNC_WEB_APP_URL || isRemoteSyncing) return;
+      isRemoteSyncing = true;
+      try {
+        const res = await fetch(`${SYNC_WEB_APP_URL}?t=${Date.now()}`, {
+          method: "GET",
+          cache: "no-store"
+        });
+        const json = await res.json();
+        if (json && json.ok && json.data) {
+          const remoteData = typeof json.data === "string" ? JSON.parse(json.data) : json.data;
+          const normalized = normalizeLoadedPayload(remoteData);
+          if (normalized) {
+            db = normalized;
+            localStorage.setItem(STORE_KEY, JSON.stringify(db));
+            refreshAllViewsAfterSync();
+            if (showFeedback) toast("Ortak veriler Google E-Tablolar'dan güncellendi.");
+          }
+        } else if (showFeedback) {
+          toast("Güncel veri kontrol edildi.");
+        }
+      } catch (err) {
+        if (showFeedback) toast("Bağlantı kontrol edilemedi, yerel kayıt gösteriliyor.");
+      } finally {
+        isRemoteSyncing = false;
+      }
+    }
+
+    function syncNowWithToast() {
+      renderStaffMatrix();
+      pullStateFromSheets(true);
+    }
+
+    function refreshAllViewsAfterSync() {
+      renderPublicWorkHours();
+      renderPopular();
+      renderCategories();
+      populateRegisteredCustomerSelect();
+      populateAdminStaffAndServiceSelects();
+      renderAdminTimeSelect();
+      if (document.getElementById("custQueryPhone")?.value) {
+        queryMyAppointments();
+      }
+      if (activeStaff) {
+        renderAdminAll();
+      }
     }
 
     function toast(msg) {
@@ -1932,7 +2017,7 @@
       } catch (e) {}
       applyTheme(savedTheme);
 
-      saveDB();
+      saveDB(true);
       renderPublicWorkHours();
       renderPopular();
       renderCategories();
@@ -1950,6 +2035,9 @@
       renderAdminServiceDurationAccordion();
       renderStaffServicesEditor();
       renderAdminWorkHoursEditor();
+
+      pullStateFromSheets(false);
+      setInterval(() => pullStateFromSheets(false), 30000);
     }
 
     function renderPublicWorkHours() {
