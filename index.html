@@ -119,23 +119,30 @@
     .top-header {
       background: var(--header-bg);
       border-bottom: 1px solid var(--header-border);
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 80;
       color: var(--header-text);
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
-    .salon-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .salon-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
 
     .salon-logo {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
       border-radius: 50%;
       object-fit: cover;
       border: 1.5px solid var(--logo-border);
@@ -145,10 +152,31 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
     }
 
-    .salon-title-wrap h1 { font-size: 17px; font-weight: 700; color: var(--header-text); }
+    .salon-title-wrap h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--header-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 460px) {
+      .salon-logo { width: 30px; height: 30px; min-width: 30px; font-size: 11px; }
+      .salon-title-wrap h1 { font-size: 13px; }
+      .header-actions .btn-sm { padding: 5px 8px; font-size: 11px; }
+    }
 
     .btn {
       border: 1px solid transparent;
@@ -163,6 +191,7 @@
       gap: 6px;
       text-decoration: none;
       transition: 0.18s ease;
+      white-space: nowrap;
     }
 
     .btn-gold { background: var(--primary-btn-bg); color: var(--primary-btn-text); border-color: var(--accent); }
@@ -824,7 +853,7 @@
       <div id="logoTxt" class="salon-logo" style="display:none;">SA</div>
       <h1 id="topTitleText">Saloon A Bayan Kuaforu</h1>
     </div>
-    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+    <div class="header-actions">
       <button id="btnToggleTheme" class="btn btn-outline-gold btn-sm" onclick="toggleTheme()">Koyu Tema</button>
       <button id="btnGoPublic" class="btn btn-outline-gold btn-sm hidden" onclick="switchView('public')">Ana Sayfa</button>
       <button id="btnGoAdmin" class="btn btn-outline-gold btn-sm hidden" onclick="switchView('admin')">Randevu</button>
