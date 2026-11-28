@@ -6,10 +6,10 @@
   <title>Saloon A® Bayan Kuaförü | Online Randevu</title>
   <meta property="og:title" content="Saloon A® Bayan Kuaförü | Online Randevu" />
   <meta property="og:description" content="Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir • 7/24 Online Randevu" />
-  <meta property="og:image" content="https://saloonakuafor.github.io/randevu/logo.jpg" />
+  <meta property="og:image" content="https://saloonakuafor.github.io/randevu/logo2.jpg" />
   <meta property="og:url" content="https://saloonakuafor.github.io/randevu/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://saloonakuafor.github.io/randevu/logo.jpg" />
+  <meta name="twitter:image" content="https://saloonakuafor.github.io/randevu/logo2.jpg" />
   <meta name="theme-color" content="#6E1B1B" />
 
   <style>
@@ -30,9 +30,6 @@
       --header-bg: #6E1B1B;
       --header-border: #531212;
       --header-text: #FFFFFF;
-      --logo-border: #F7E8D0;
-      --logo-bg: #FFFDF9;
-      --logo-color: #6E1B1B;
       --input-bg: #FFFFFF;
       --primary-btn-bg: #6E1B1B;
       --primary-btn-hover: #8F2424;
@@ -74,9 +71,6 @@
       --header-bg: #0D0D10;
       --header-border: #2B2619;
       --header-text: #F4D56D;
-      --logo-border: #D4AF37;
-      --logo-bg: #1B1810;
-      --logo-color: #F4D56D;
       --input-bg: #0D0D11;
       --primary-btn-bg: linear-gradient(135deg, #F4D56D, #D4AF37);
       --primary-btn-hover: linear-gradient(135deg, #F4D56D, #D4AF37);
@@ -162,22 +156,6 @@
       flex: 1 1 auto;
     }
 
-    .salon-logo {
-      width: 34px;
-      height: 34px;
-      min-width: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid var(--logo-border);
-      background: var(--logo-bg);
-      color: var(--logo-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 12px;
-    }
-
     .salon-title-wrap h1 {
       font-size: 15px;
       font-weight: 700;
@@ -196,7 +174,6 @@
     }
 
     @media (max-width: 460px) {
-      .salon-logo { width: 30px; height: 30px; min-width: 30px; font-size: 11px; }
       .salon-title-wrap h1 { font-size: 13px; }
       .header-actions .btn-sm { padding: 5px 8px; font-size: 11px; }
     }
@@ -227,6 +204,35 @@
 
     .page-wrap { max-width: 680px; width: 100%; margin: 0 auto; padding: 14px 12px 48px; }
 
+    /* KART İÇİ BÜYÜK LOGO ALANI */
+    .brand-logo-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .welcome-logo-img {
+      width: 100%;
+      max-width: 340px;
+      max-height: 170px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .banner-logo-img {
+      width: 100%;
+      max-width: 280px;
+      max-height: 140px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
     /* ÖN KARŞILAMA SAYFASI */
     .welcome-wrap {
       flex: 1;
@@ -243,7 +249,7 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--accent);
       border-radius: 12px;
-      padding: 42px 24px;
+      padding: 32px 24px;
       text-align: center;
       box-shadow: 0 6px 24px rgba(110, 27, 27, 0.08);
     }
@@ -256,12 +262,12 @@
     }
 
     .welcome-brand {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 900;
       letter-spacing: 3.5px;
       color: var(--accent);
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     body[data-theme="dark"] .welcome-brand { color: var(--accent-bright); }
@@ -276,7 +282,7 @@
     .welcome-address {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .welcome-cta-btn {
@@ -295,7 +301,7 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--accent);
       border-radius: 8px;
-      padding: 28px 18px;
+      padding: 22px 18px;
       margin-bottom: 14px;
       text-align: center;
       box-shadow: 0 2px 10px rgba(110, 27, 27, 0.06);
@@ -309,7 +315,7 @@
     }
 
     .banner-main-title {
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 900;
       letter-spacing: 3px;
       color: var(--accent);
@@ -872,8 +878,6 @@
 
   <header class="top-header">
     <div class="salon-title-wrap">
-      <img src="logo.jpg" alt="Saloon A®" class="salon-logo" onerror="this.style.display='none'; document.getElementById('logoTxt').style.display='flex';" />
-      <div id="logoTxt" class="salon-logo" style="display:none;">SA</div>
       <h1 id="topTitleText">Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü</h1>
     </div>
     <div class="header-actions">
@@ -888,6 +892,9 @@
   <!-- ==================== ÖN KARŞILAMA SAYFASI ==================== -->
   <section id="welcomeView" class="welcome-wrap">
     <div class="welcome-card">
+      <div class="brand-logo-box" id="welcomeLogoBox">
+        <img id="welcomeLogoImg" src="logo2.jpg" alt="Saloon A® Logo" class="welcome-logo-img" onerror="document.getElementById('welcomeLogoBox').style.display='none';" />
+      </div>
       <div class="welcome-brand">SALOON A<span class="reg-mark">®</span></div>
       <div class="welcome-subtitle">Bayan Kuaförü &amp; Güzellik Merkezi</div>
       <div class="welcome-address">Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir &bull; 7/24 Online Randevu</div>
@@ -908,6 +915,9 @@
       </div>
 
       <div class="banner-text-box">
+        <div class="brand-logo-box" id="bannerLogoBox">
+          <img id="bannerLogoImg" src="logo2.jpg" alt="Saloon A® Logo" class="banner-logo-img" onerror="document.getElementById('bannerLogoBox').style.display='none';" />
+        </div>
         <div class="banner-main-title">SALOON A<span class="reg-mark">®</span></div>
         <div class="banner-sub-title">Bayan Kuaförü &amp; Güzellik Merkezi</div>
         <div class="banner-address">Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir &bull; 7/24 Online Randevu</div>
@@ -1371,6 +1381,23 @@
       return String(str || "").trim().toLocaleLowerCase("tr");
     }
 
+    function syncThemeLogos(mode) {
+      // logo1.jpg koyu renk logo (açık tema), logo2.jpg açık renk logo (koyu tema)
+      const logoSrc = mode === "dark" ? "logo2.jpg" : "logo1.jpg";
+      const ids = ["welcomeLogoImg", "bannerLogoImg"];
+      ids.forEach(id => {
+        const img = document.getElementById(id);
+        if (img) {
+          img.style.display = "";
+          img.src = logoSrc;
+        }
+      });
+      const wBox = document.getElementById("welcomeLogoBox");
+      const bBox = document.getElementById("bannerLogoBox");
+      if (wBox) wBox.style.display = "";
+      if (bBox) bBox.style.display = "";
+    }
+
     function applyTheme(theme) {
       const mode = theme === "dark" ? "dark" : "light";
       if (mode === "dark") {
@@ -1378,6 +1405,7 @@
       } else {
         document.body.removeAttribute("data-theme");
       }
+      syncThemeLogos(mode);
       const btn = document.getElementById("btnToggleTheme");
       if (btn) {
         btn.textContent = mode === "dark" ? "Açık Tema" : "Koyu Tema";
