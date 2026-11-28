@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Saloon A® Bayan Kuaforu | Online Randevu</title>
-  <meta property="og:title" content="Saloon A® Bayan Kuaforu | Online Randevu" />
-  <meta property="og:description" content="Esentepe, Egitimciler Cd. No:44 Tepebasi Eskisehir - 7/24 Online Randevu" />
+  <title>Saloon A® Bayan Kuaförü | Online Randevu</title>
+  <meta property="og:title" content="Saloon A® Bayan Kuaförü | Online Randevu" />
+  <meta property="og:description" content="Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir • 7/24 Online Randevu" />
   <meta property="og:image" content="https://saloonakuafor.github.io/randevu/logo.jpg" />
   <meta property="og:url" content="https://saloonakuafor.github.io/randevu/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -227,7 +227,7 @@
 
     .page-wrap { max-width: 680px; width: 100%; margin: 0 auto; padding: 14px 12px 48px; }
 
-    /* ON KARŞILAMA SAYFASI */
+    /* ÖN KARŞILAMA SAYFASI */
     .welcome-wrap {
       flex: 1;
       display: flex;
@@ -874,47 +874,47 @@
     <div class="salon-title-wrap">
       <img src="logo.jpg" alt="Saloon A®" class="salon-logo" onerror="this.style.display='none'; document.getElementById('logoTxt').style.display='flex';" />
       <div id="logoTxt" class="salon-logo" style="display:none;">SA</div>
-      <h1 id="topTitleText">Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaforu</h1>
+      <h1 id="topTitleText">Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü</h1>
     </div>
     <div class="header-actions">
       <button id="btnToggleTheme" class="btn btn-outline-gold btn-sm" onclick="toggleTheme()">Koyu Tema</button>
       <button id="btnGoPublic" class="btn btn-outline-gold btn-sm hidden" onclick="switchView('public')">Ana Sayfa</button>
       <button id="btnGoAdmin" class="btn btn-outline-gold btn-sm hidden" onclick="switchView('admin')">Randevu</button>
-      <button id="btnOpenLogin" class="btn btn-outline-gold btn-sm" onclick="openLogin()">Giris</button>
-      <button id="btnDoLogout" class="btn btn-danger btn-sm hidden" onclick="logout()">Cikis</button>
+      <button id="btnOpenLogin" class="btn btn-outline-gold btn-sm" onclick="openLogin()">Giriş</button>
+      <button id="btnDoLogout" class="btn btn-danger btn-sm hidden" onclick="logout()">Çıkış</button>
     </div>
   </header>
 
-  <!-- ==================== ON KARSILAMA SAYFASI ==================== -->
+  <!-- ==================== ÖN KARŞILAMA SAYFASI ==================== -->
   <section id="welcomeView" class="welcome-wrap">
     <div class="welcome-card">
       <div class="welcome-brand">SALOON A<span class="reg-mark">®</span></div>
-      <div class="welcome-subtitle">Bayan Kuaforu &amp; Guzellik Merkezi</div>
-      <div class="welcome-address">Esentepe, Egitimciler Cd. No:44 Tepebasi Eskisehir &bull; 7/24 Online Randevu</div>
+      <div class="welcome-subtitle">Bayan Kuaförü &amp; Güzellik Merkezi</div>
+      <div class="welcome-address">Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir &bull; 7/24 Online Randevu</div>
       <button type="button" class="btn btn-gold welcome-cta-btn" onclick="enterSalonSite()">
-        Randevu Icin Tiklayin
+        Randevu İçin Tıklayın
       </button>
     </div>
   </section>
 
-  <!-- ==================== ANA SAYFA VITRIN ==================== -->
+  <!-- ==================== ANA SAYFA VİTRİN ==================== -->
   <main id="publicView" class="hidden">
     <div class="page-wrap">
       <div id="activeCustomerBanner" class="customer-banner hidden">
         <div>
-          Hos geldiniz, <strong id="activeCustomerNameLabel"></strong> (<span id="activeCustomerPhoneLabel"></span>)
+          Hoş geldiniz, <strong id="activeCustomerNameLabel"></strong> (<span id="activeCustomerPhoneLabel"></span>)
         </div>
-        <button type="button" class="btn btn-dark btn-sm" onclick="logoutCustomer()">Musteri Cikis</button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="logoutCustomer()">Müşteri Çıkışı</button>
       </div>
 
       <div class="banner-text-box">
         <div class="banner-main-title">SALOON A<span class="reg-mark">®</span></div>
-        <div class="banner-sub-title">Bayan Kuaforu &amp; Guzellik Merkezi</div>
-        <div class="banner-address">Esentepe, Egitimciler Cd. No:44 Tepebasi Eskisehir &bull; 7/24 Online Randevu</div>
+        <div class="banner-sub-title">Bayan Kuaförü &amp; Güzellik Merkezi</div>
+        <div class="banner-address">Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir &bull; 7/24 Online Randevu</div>
       </div>
 
       <div id="fiyatlarBolumu" class="section-bar" onclick="togglePopular()">
-        <span>Sik Kullanilan Hizmetler</span>
+        <span>Sık Kullanılan Hizmetler</span>
         <span id="popularToggleIcon" style="font-size:12px;">+</span>
       </div>
       <div class="service-list-box hidden" id="popularServicesBox"></div>
@@ -924,29 +924,29 @@
       <div id="adresBolumu" class="info-card">
         <h2>Adres</h2>
         <p class="address-text">
-          <strong>Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaforu</strong> Adres: Esentepe, Egitimciler Cd. No:44 Tepebasi Eskisehir
+          <strong>Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü</strong> Adres: Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir
         </p>
         <div class="action-stack">
           <a class="big-outline-btn" target="_blank" rel="noopener"
             href="https://www.google.com/maps/search/?api=1&query=Esentepe,+Egitimciler+Cd.+No:44+Tepebasi+Eskisehir">
-            HARITADA GOR
+            HARİTADA GÖR
           </a>
           <a class="big-outline-btn" target="_blank" rel="noopener"
             href="https://www.google.com/maps/dir/?api=1&destination=Esentepe,+Egitimciler+Cd.+No:44+Tepebasi+Eskisehir">
-            YOL TARIFI
+            YOL TARİFİ
           </a>
         </div>
       </div>
 
       <div class="info-card">
-        <h2>Calisma Saatleri</h2>
+        <h2>Çalışma Saatleri</h2>
         <table class="hours-table" id="publicHoursTable"></table>
       </div>
 
       <div class="info-card">
-        <h2>Randevularim</h2>
+        <h2>Randevularım</h2>
         <div style="display:flex; gap:8px; margin-top:8px;">
-          <input type="tel" id="custQueryPhone" placeholder="Telefon numaraniz (05XX...)" />
+          <input type="tel" id="custQueryPhone" placeholder="Telefon numaranız (05XX...)" />
           <button class="btn btn-gold" onclick="queryMyAppointments()">Sorgula</button>
         </div>
         <div id="custQueryResult" style="margin-top:10px;"></div>
@@ -954,27 +954,27 @@
     </div>
   </main>
 
-  <!-- ==================== RANDEVU PANELI ==================== -->
+  <!-- ==================== RANDEVU PANELİ ==================== -->
   <section id="adminView" class="admin-wrap hidden">
     <nav class="admin-nav">
       <button class="admin-tab active" data-tab="admBlockSystem" onclick="showAdminTab('admBlockSystem', this)">Saloon A<span class="reg-mark-inline">®</span> Randevu Sistemi</button>
       <button class="admin-tab" data-tab="admAddAppt" onclick="showAdminTab('admAddAppt', this)">Randevu Ekle</button>
-      <button class="admin-tab" data-tab="admCrm" onclick="showAdminTab('admCrm', this)">Musteriler</button>
-      <button class="admin-tab" data-tab="admStats" onclick="showAdminTab('admStats', this)">Istatistikler</button>
+      <button class="admin-tab" data-tab="admCrm" onclick="showAdminTab('admCrm', this)">Müşteriler</button>
+      <button class="admin-tab" data-tab="admStats" onclick="showAdminTab('admStats', this)">İstatistikler</button>
       <button class="admin-tab owner-only-tab hidden" data-tab="admSrv" onclick="showAdminTab('admSrv', this)">Hizmet Ekle</button>
       <button class="admin-tab owner-only-tab hidden" data-tab="admStaffTab" onclick="showAdminTab('admStaffTab', this)">Personeller</button>
-      <button class="admin-tab owner-only-tab hidden" data-tab="admFin" onclick="showAdminTab('admFin', this)">Kasa & Ciro</button>
-      <button class="admin-tab owner-only-tab hidden" data-tab="admHours" onclick="showAdminTab('admHours', this)">Calisma Saatleri</button>
+      <button class="admin-tab owner-only-tab hidden" data-tab="admFin" onclick="showAdminTab('admFin', this)">Kasa &amp; Ciro</button>
+      <button class="admin-tab owner-only-tab hidden" data-tab="admHours" onclick="showAdminTab('admHours', this)">Çalışma Saatleri</button>
     </nav>
 
-    <!-- SALOON A RANDEVU SISTEMI -->
+    <!-- SALOON A RANDEVU SİSTEMİ -->
     <div id="admBlockSystem" class="info-card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
         <h2>Saloon A<span class="reg-mark-inline">®</span> Randevu Sistemi</h2>
         <div class="date-stepper-bar">
-          <button type="button" class="step-btn" title="Onceki Gun" onclick="stepAdminDate(-1)">&lt;</button>
+          <button type="button" class="step-btn" title="Önceki Gün" onclick="stepAdminDate(-1)">&lt;</button>
           <input type="date" id="admDatePick" style="width:auto;" onchange="renderStaffMatrix()" />
-          <button type="button" class="step-btn" title="Sonraki Gun" onclick="stepAdminDate(1)">&gt;</button>
+          <button type="button" class="step-btn" title="Sonraki Gün" onclick="stepAdminDate(1)">&gt;</button>
           <button type="button" class="btn btn-outline-gold btn-sm" style="color:var(--accent); border-color:var(--accent);" onclick="renderStaffMatrix()">Yenile</button>
         </div>
       </div>
@@ -984,52 +984,52 @@
 
     <!-- RANDEVU EKLE -->
     <div id="admAddAppt" class="info-card hidden">
-      <h2>Salon Ici Randevu Ekle</h2>
+      <h2>Salon İçi Randevu Ekle</h2>
       <div class="grid-2" style="margin-top:10px;">
         <div class="field"><label>Personel</label><select id="inStaff" onchange="renderAdminTimeSelect()"></select></div>
         <div class="field"><label>Tarih</label><input type="date" id="inDate" onchange="renderAdminTimeSelect()" /></div>
-        <div class="field"><label>Hizmet (Suresine Gore Saat Kapatir)</label><select id="inServiceSelect" onchange="renderAdminTimeSelect()"></select></div>
-        <div class="field"><label>Baslangic Saati</label><select id="inTime"></select></div>
+        <div class="field"><label>Hizmet (Süresine Göre Saat Kapatır)</label><select id="inServiceSelect" onchange="renderAdminTimeSelect()"></select></div>
+        <div class="field"><label>Başlangıç Saati</label><select id="inTime"></select></div>
         <div class="field">
-          <label>Kayitli Musteriden Sec (Opsiyonel)</label>
+          <label>Kayıtlı Müşteriden Seç (Opsiyonel)</label>
           <select id="inRegisteredCustomer" onchange="fillFromRegisteredCustomer()">
-            <option value="">-- Kayitli Musteriden Sec --</option>
+            <option value="">-- Kayıtlı Müşteriden Seç --</option>
           </select>
         </div>
-        <div class="field"><label>Musteri Adi</label><input type="text" id="inName" /></div>
+        <div class="field"><label>Müşteri Adı</label><input type="text" id="inName" /></div>
         <div class="field"><label>Telefon</label><input type="tel" id="inPhone" /></div>
-        <div class="field"><label>Not (Kapora / Ozel Durum)</label><input type="text" id="inNote" placeholder="Ornek: 500 TL kapora alindi, ozel boya..." /></div>
+        <div class="field"><label>Not (Kapora / Özel Durum)</label><input type="text" id="inNote" placeholder="Örnek: 500 TL kapora alındı, özel boya..." /></div>
       </div>
       <button class="btn btn-gold" onclick="saveAdminBooking()">Randevuyu Ekle</button>
     </div>
 
-    <!-- MUSTERILER (ALFABETIK A-Z) -->
+    <!-- MÜŞTERİLER (ALFABETİK A-Z) -->
     <div id="admCrm" class="info-card hidden">
-      <h2>Musteri Kartlari & Boya Notlari (A - Z)</h2>
+      <h2>Müşteri Kartları &amp; Boya Notları (A - Z)</h2>
       <div class="table-wrap" style="margin-top:10px;">
         <table>
-          <thead><tr><th>Musteri (A-Z)</th><th>Telefon</th><th>Randevu</th><th>Not</th></tr></thead>
+          <thead><tr><th>Müşteri (A-Z)</th><th>Telefon</th><th>Randevu</th><th>Not</th></tr></thead>
           <tbody id="admCrmRows"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- ISTATISTIKLER -->
+    <!-- İSTATİSTİKLER -->
     <div id="admStats" class="info-card hidden">
-      <h2>Islem Istatistikleri (En Cok Yapilandan En Aza)</h2>
+      <h2>İşlem İstatistikleri (En Çok Yapılandan En Aza)</h2>
 
       <div class="stat-filter-bar">
         <div class="field">
-          <label>Baslangic Tarihi</label>
+          <label>Başlangıç Tarihi</label>
           <input type="date" id="statStartDate" onchange="renderServiceStats()" />
         </div>
         <div class="field">
-          <label>Bitis Tarihi</label>
+          <label>Bitiş Tarihi</label>
           <input type="date" id="statEndDate" onchange="renderServiceStats()" />
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="btn btn-dark btn-sm" onclick="setStatPreset('7d')">Son 7 Gun</button>
-          <button type="button" class="btn btn-dark btn-sm" onclick="setStatPreset('30d')">Son 30 Gun</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="setStatPreset('7d')">Son 7 Gün</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="setStatPreset('30d')">Son 30 Gün</button>
           <button type="button" class="btn btn-dark btn-sm" onclick="setStatPreset('month')">Bu Ay</button>
           <button type="button" class="btn btn-gold btn-sm" onclick="renderServiceStats()">Listele</button>
         </div>
@@ -1042,10 +1042,10 @@
           <thead>
             <tr>
               <th>#</th>
-              <th>Islem / Hizmet</th>
+              <th>İşlem / Hizmet</th>
               <th>Adet</th>
               <th>Oran</th>
-              <th style="min-width:140px;">Yogunluk</th>
+              <th style="min-width:140px;">Yoğunluk</th>
             </tr>
           </thead>
           <tbody id="admStatsRows"></tbody>
@@ -1053,75 +1053,75 @@
       </div>
     </div>
 
-    <!-- HIZMET EKLE & BASLIK SURELERI / GIZLI FIYATLAR (SADECE AYSE AKBAS) -->
+    <!-- HİZMET EKLE & BAŞLIK SÜRELERİ / GİZLİ FİYATLAR (SADECE AYŞE AKBAŞ) -->
     <div id="admSrv" class="info-card hidden">
       <h2>Yeni Hizmet Ekle</h2>
       <div class="grid-4" style="margin-top:10px;">
-        <div class="field"><label>Hizmet Adi</label><input type="text" id="newSrvName" placeholder="Ornek: Keratin Bakim" /></div>
+        <div class="field"><label>Hizmet Adı</label><input type="text" id="newSrvName" placeholder="Örnek: Keratin Bakım" /></div>
         <div class="field"><label>Kategori</label>
           <select id="newSrvCat">
-            <option value="POPULAR">Sik Kullanilan Hizmetler</option>
-            <option value="Sac Hizmetleri">Sac Hizmetleri</option>
-            <option value="Tirnak Hizmetleri">Tirnak Hizmetleri</option>
+            <option value="POPULAR">Sık Kullanılan Hizmetler</option>
+            <option value="Saç Hizmetleri">Saç Hizmetleri</option>
+            <option value="Tırnak Hizmetleri">Tırnak Hizmetleri</option>
             <option value="Makyaj Hizmetleri">Makyaj Hizmetleri</option>
-            <option value="Estetik ve Guzellik Hizmetleri">Estetik ve Guzellik Hizmetleri</option>
-            <option value="Agda Hizmetleri">Agda Hizmetleri</option>
-            <option value="Cilt Bakimi Hizmetleri">Cilt Bakimi Hizmetleri</option>
+            <option value="Estetik ve Güzellik Hizmetleri">Estetik ve Güzellik Hizmetleri</option>
+            <option value="Ağda Hizmetleri">Ağda Hizmetleri</option>
+            <option value="Cilt Bakımı Hizmetleri">Cilt Bakımı Hizmetleri</option>
             <option value="Lazer Epilasyon Hizmetleri">Lazer Epilasyon Hizmetleri</option>
           </select>
         </div>
-        <div class="field"><label>Sure (Dakika)</label><input type="number" id="newSrvDur" value="60" min="15" step="15" /></div>
-        <div class="field"><label>Gizli Ucret (TL - Sadece Kasa)</label><input type="number" id="newSrvPrice" value="600" min="0" step="50" /></div>
+        <div class="field"><label>Süre (Dakika)</label><input type="number" id="newSrvDur" value="60" min="15" step="15" /></div>
+        <div class="field"><label>Gizli Ücret (TL - Sadece Kasa)</label><input type="number" id="newSrvPrice" value="600" min="0" step="50" /></div>
       </div>
       <button class="btn btn-gold" onclick="addNewService()">Hizmeti Kaydet</button>
 
       <div style="margin-top:20px;">
-        <h2>Baslik, Hizmet Sureleri ve Gizli Ucretler</h2>
+        <h2>Başlık, Hizmet Süreleri ve Gizli Ücretler</h2>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-          Ucretler musterilere ve diger personellere gorunmez; yalnizca kasa tutarini belirlemek icindir.
+          Ücretler müşterilere ve diğer personellere görünmez; yalnızca kasa tutarını belirlemek içindir.
         </p>
         <div id="adminServiceDurationAccordion"></div>
       </div>
     </div>
 
-    <!-- PERSONELLER SEKME (SADECE AYSE AKBAS) -->
+    <!-- PERSONELLER SEKME (SADECE AYŞE AKBAŞ) -->
     <div id="admStaffTab" class="info-card hidden">
       <h2>Yeni Personel Ekle</h2>
       <div class="grid-4" style="margin-top:10px;">
-        <div class="field"><label>Personel Adi Soyadi</label><input type="text" id="newStaffName" placeholder="Ornek: Zeynep Kaya" /></div>
-        <div class="field"><label>Telefon Numarasi</label><input type="tel" id="newStaffPhone" placeholder="05XX XXX XX XX" /></div>
-        <div class="field"><label>Gorev / Unvan</label><input type="text" id="newStaffRole" value="Uzman Personel" /></div>
-        <div class="field"><label>Giris Sifresi</label><input type="text" id="newStaffPass" value="1234" /></div>
+        <div class="field"><label>Personel Adı Soyadı</label><input type="text" id="newStaffName" placeholder="Örnek: Zeynep Kaya" /></div>
+        <div class="field"><label>Telefon Numarası</label><input type="tel" id="newStaffPhone" placeholder="05XX XXX XX XX" /></div>
+        <div class="field"><label>Görev / Unvan</label><input type="text" id="newStaffRole" value="Uzman Personel" /></div>
+        <div class="field"><label>Giriş Şifresi</label><input type="text" id="newStaffPass" value="1234" /></div>
       </div>
       <button class="btn btn-gold" onclick="addNewStaffMember()">Personel Ekle</button>
 
       <div style="margin-top:22px;">
         <h2>Personel Hizmet Yetkileri</h2>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-          Her personelin verebilecegi hizmetleri secip <strong>Yetkileri Kaydet</strong> butonuna basin. Musteri randevu alirken yalnizca secili hizmetler gorunur.
+          Her personelin verebileceği hizmetleri seçip <strong>Yetkileri Kaydet</strong> butonuna basın. Müşteri randevu alırken yalnızca seçili hizmetler görünür.
         </p>
         <div id="staffServicesEditor"></div>
       </div>
     </div>
 
-    <!-- KASA & CIRO (SADECE AYSE AKBAS) -->
+    <!-- KASA & CİRO (SADECE AYŞE AKBAŞ) -->
     <div id="admFin" class="info-card hidden">
-      <h2>Kasa & Ciro Raporu (Ayse Akbas)</h2>
+      <h2>Kasa &amp; Ciro Raporu (Ayşe Akbaş)</h2>
       <div class="grid-4 hidden" id="admKpis" style="margin:12px 0;"></div>
       <div class="kpi-box" style="margin:12px 0;">
-        <div class="kpi-lbl">Toplam Onayli / Tamamlanan Ciro</div>
+        <div class="kpi-lbl">Toplam Onaylı / Tamamlanan Ciro</div>
         <div class="kpi-val" id="totalCiroVal">0 TL</div>
       </div>
       <div class="field"><label>Gider / Masraf Ekle (TL)</label><input type="number" id="expAmt" placeholder="0" /></div>
-      <div class="field"><label>Gider Aciklamasi</label><input type="text" id="expDesc" placeholder="Boya / sarf malzeme" /></div>
-      <button class="btn btn-danger" onclick="addExpense()">Gider Isle</button>
+      <div class="field"><label>Gider Açıklaması</label><input type="text" id="expDesc" placeholder="Boya / sarf malzeme" /></div>
+      <button class="btn btn-danger" onclick="addExpense()">Gider İşle</button>
     </div>
 
-    <!-- CALISMA SAATLERI (SADECE AYSE AKBAS) -->
+    <!-- ÇALIŞMA SAATLERİ (SADECE AYŞE AKBAŞ) -->
     <div id="admHours" class="info-card hidden">
-      <h2>Calisma Saatleri Ayarlari</h2>
+      <h2>Çalışma Saatleri Ayarları</h2>
       <div class="work-hours-list" id="adminWorkHoursEditor"></div>
-      <button class="btn btn-gold" style="margin-top:14px;" onclick="saveWorkHours()">Calisma Saatlerini Kaydet</button>
+      <button class="btn btn-gold" style="margin-top:14px;" onclick="saveWorkHours()">Çalışma Saatlerini Kaydet</button>
     </div>
   </section>
 
@@ -1134,7 +1134,7 @@
       </div>
 
       <div class="field">
-        <label>Secilen Hizmet & Suresi</label>
+        <label>Seçilen Hizmet &amp; Süresi</label>
         <input type="text" id="bkServiceLabel" readonly />
       </div>
 
@@ -1149,22 +1149,22 @@
       </div>
 
       <div class="field">
-        <label>Uygun Baslangic Saati</label>
+        <label>Uygun Başlangıç Saati</label>
         <div class="slots-grid" id="bkSlotsGrid"></div>
       </div>
 
       <div class="field">
-        <label>Adiniz Soyadiniz *</label>
-        <input type="text" id="bkName" placeholder="Adiniz Soyadiniz" />
+        <label>Adınız Soyadınız *</label>
+        <input type="text" id="bkName" placeholder="Adınız Soyadınız" />
       </div>
 
       <div class="field">
-        <label>Telefon Numaraniz *</label>
+        <label>Telefon Numaranız *</label>
         <input type="tel" id="bkPhone" placeholder="05XX XXX XX XX" />
       </div>
 
       <button class="btn btn-gold" style="width:100%; padding:12px;" onclick="submitCustomerBooking()">
-        ONAYA GONDER
+        ONAYA GÖNDER
       </button>
     </div>
   </div>
@@ -1173,7 +1173,7 @@
   <div class="modal-backdrop" id="slotDetailModal">
     <div class="modal-panel" style="max-width:420px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 style="color:var(--accent); font-size:16px;">Randevu / Saat Detayi</h2>
+        <h2 style="color:var(--accent); font-size:16px;">Randevu / Saat Detayı</h2>
         <button class="btn btn-dark btn-sm" onclick="closeSlotDetail()">Kapat</button>
       </div>
       <div id="slotDetailBody" style="font-size:13px; margin-bottom:14px;"></div>
@@ -1181,58 +1181,58 @@
     </div>
   </div>
 
-  <!-- GIRIS & KAYIT MODALI (TELEFON NUMARASI ILE GIRIS) -->
+  <!-- GİRİŞ & KAYIT MODALI (TELEFON NUMARASI İLE GİRİŞ) -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal-panel" style="max-width:390px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 id="authModalTitle" style="color:var(--accent); font-size:17px;">Giris</h2>
+        <h2 id="authModalTitle" style="color:var(--accent); font-size:17px;">Giriş</h2>
         <button class="btn btn-dark btn-sm" onclick="closeLogin()">X</button>
       </div>
 
-      <!-- GIRIS FORMU -->
+      <!-- GİRİŞ FORMU -->
       <div id="loginFormBox">
         <div class="field">
-          <label>Telefon Numarasi</label>
+          <label>Telefon Numarası</label>
           <input type="tel" id="loginPhone" placeholder="05XX XXX XX XX" onkeydown="if(event.key==='Enter') doLogin()" />
         </div>
         <div class="field">
-          <label>Sifre</label>
-          <input type="password" id="loginPass" placeholder="Sifreniz" onkeydown="if(event.key==='Enter') doLogin()" />
+          <label>Şifre</label>
+          <input type="password" id="loginPass" placeholder="Şifreniz" onkeydown="if(event.key==='Enter') doLogin()" />
         </div>
-        <button class="btn btn-gold" style="width:100%; padding:10px;" onclick="doLogin()">GIRIS YAP</button>
+        <button class="btn btn-gold" style="width:100%; padding:10px;" onclick="doLogin()">GİRİŞ YAP</button>
 
         <div class="auth-footer-actions">
           <button type="button" class="auth-link-btn" onclick="switchAuthMode('register')">
-            Kayitli degilseniz kayit olmak icin tiklayin
+            Kayıtlı değilseniz kayıt olmak için tıklayın
           </button>
           <button type="button" class="btn btn-dark btn-sm" style="width:100%;" onclick="continueWithoutRegistration()">
-            Kayitsiz devam et
+            Kayıtsız devam et
           </button>
         </div>
       </div>
 
-      <!-- MUSTERI KAYIT FORMU -->
+      <!-- MÜŞTERİ KAYIT FORMU -->
       <div id="registerFormBox" class="hidden">
         <div class="field">
-          <label>Isim Soyad *</label>
-          <input type="text" id="regFullName" placeholder="Adiniz Soyadiniz" onkeydown="if(event.key==='Enter') doCustomerRegister()" />
+          <label>İsim Soyad *</label>
+          <input type="text" id="regFullName" placeholder="Adınız Soyadınız" onkeydown="if(event.key==='Enter') doCustomerRegister()" />
         </div>
         <div class="field">
-          <label>Telefon Numarasi *</label>
+          <label>Telefon Numarası *</label>
           <input type="tel" id="regPhone" placeholder="05XX XXX XX XX" onkeydown="if(event.key==='Enter') doCustomerRegister()" />
         </div>
         <div class="field">
-          <label>Sifre *</label>
-          <input type="password" id="regPass" placeholder="Sifre belirleyin" onkeydown="if(event.key==='Enter') doCustomerRegister()" />
+          <label>Şifre *</label>
+          <input type="password" id="regPass" placeholder="Şifre belirleyin" onkeydown="if(event.key==='Enter') doCustomerRegister()" />
         </div>
         <button class="btn btn-gold" style="width:100%; padding:10px;" onclick="doCustomerRegister()">KAYIT OL</button>
 
         <div class="auth-footer-actions">
           <button type="button" class="auth-link-btn" onclick="switchAuthMode('login')">
-            Zaten hesabiniz var mi? Giris yapin
+            Zaten hesabınız var mı? Giriş yapın
           </button>
           <button type="button" class="btn btn-dark btn-sm" style="width:100%;" onclick="continueWithoutRegistration()">
-            Kayitsiz devam et
+            Kayıtsız devam et
           </button>
         </div>
       </div>
@@ -1247,9 +1247,9 @@
 
   <script>
     const INITIAL_STAFF = [
-      { name: "Ayse Akbas", phone: "05412723688", role: "Kurucu", pass: "2973", owner: true, services: ["ALL"] },
-      { name: "Asli Ege", phone: "05422986526", role: "Bakim & Guzellik Uzmani", pass: "1234", owner: false, services: ["Manikur", "Pedikur", "Kalici Oje", "Protez Tirnak", "Profesyonel Makyaj", "Gelin Makyaji", "Kirpik Lifting", "Kas Laminasyon", "Gelin Basi", "Kas Alma", "Dudak Ustu", "Ozel Gun Hazirligi", "Yuz Agda", "Kol Agda", "Bacak Agda", "Tum Vucut Agda", "Klasik Cilt Bakimi", "Derin Nemlendirme", "Canlandirici Bakim", "Bolgesel Lazer", "Tum Vucut Lazer"] },
-      { name: "Ayse karabas", phone: "05541756337", role: "Sac & Renk Uzmani", pass: "1234", owner: false, services: ["Sac Kesimi", "Fon", "Sac Boyama", "Ombre / Balayaj", "Keratin Bakim", "Topuz", "Sac Bakimi"] }
+      { name: "Ayşe Akbaş", phone: "05412723688", role: "Kurucu", pass: "2973", owner: true, services: ["ALL"] },
+      { name: "Aslı Ege", phone: "05422986526", role: "Bakım & Güzellik Uzmanı", pass: "1234", owner: false, services: ["Manikür", "Pedikür", "Kalıcı Oje", "Protez Tırnak", "Profesyonel Makyaj", "Gelin Makyajı", "Kirpik Lifting", "Kaş Laminasyon", "Gelin Başı", "Kaş Alma", "Dudak Üstü", "Özel Gün Hazırlığı", "Yüz Ağda", "Kol Ağda", "Bacak Ağda", "Tüm Vücut Ağda", "Klasik Cilt Bakımı", "Derin Nemlendirme", "Canlandırıcı Bakım", "Bölgesel Lazer", "Tüm Vücut Lazer"] },
+      { name: "Ayşe Karabaş", phone: "05541756337", role: "Saç & Renk Uzmanı", pass: "1234", owner: false, services: ["Saç Kesimi", "Fön", "Saç Boyama", "Ombre / Balayaj", "Keratin Bakım", "Topuz", "Saç Bakımı"] }
     ];
 
     const SLOTS = [
@@ -1261,90 +1261,90 @@
 
     const DEFAULT_WORK_HOURS = [
       { day: "Pazartesi", open: "09:00", close: "19:30", closed: false },
-      { day: "Sali", open: "09:00", close: "19:30", closed: false },
-      { day: "Carsamba", open: "09:00", close: "19:30", closed: false },
-      { day: "Persembe", open: "09:00", close: "19:30", closed: false },
+      { day: "Salı", open: "09:00", close: "19:30", closed: false },
+      { day: "Çarşamba", open: "09:00", close: "19:30", closed: false },
+      { day: "Perşembe", open: "09:00", close: "19:30", closed: false },
       { day: "Cuma", open: "09:00", close: "19:30", closed: false },
       { day: "Cumartesi", open: "09:00", close: "19:30", closed: false },
       { day: "Pazar", open: "09:00", close: "19:30", closed: false }
     ];
 
     const DEFAULT_POPULAR = [
-      { name: "Sac Kesimi", duration: 60, price: 600 },
-      { name: "Fon", duration: 30, price: 350 },
-      { name: "Manikur", duration: 60, price: 500 },
-      { name: "Kas Alma", duration: 30, price: 250 },
-      { name: "Dudak Ustu", duration: 30, price: 200 },
-      { name: "Sac Bakimi", duration: 60, price: 700 },
-      { name: "Sac Boyama", duration: 120, price: 1500 },
+      { name: "Saç Kesimi", duration: 60, price: 600 },
+      { name: "Fön", duration: 30, price: 350 },
+      { name: "Manikür", duration: 60, price: 500 },
+      { name: "Kaş Alma", duration: 30, price: 250 },
+      { name: "Dudak Üstü", duration: 30, price: 200 },
+      { name: "Saç Bakımı", duration: 60, price: 700 },
+      { name: "Saç Boyama", duration: 120, price: 1500 },
       { name: "Topuz", duration: 60, price: 900 },
       { name: "Profesyonel Makyaj", duration: 60, price: 1200 },
-      { name: "Gelin Basi", duration: 180, price: 4500 },
-      { name: "Cilt Bakimi", duration: 90, price: 1100 },
+      { name: "Gelin Başı", duration: 180, price: 4500 },
+      { name: "Cilt Bakımı", duration: 90, price: 1100 },
       { name: "Kirpik Lifting", duration: 60, price: 850 }
     ];
 
     const DEFAULT_CATEGORIES = [
       {
-        name: "Sac Hizmetleri",
+        name: "Saç Hizmetleri",
         items: [
-          { name: "Sac Kesimi", duration: 60, price: 600 },
-          { name: "Fon", duration: 30, price: 350 },
-          { name: "Sac Boyama", duration: 120, price: 1500 },
+          { name: "Saç Kesimi", duration: 60, price: 600 },
+          { name: "Fön", duration: 30, price: 350 },
+          { name: "Saç Boyama", duration: 120, price: 1500 },
           { name: "Ombre / Balayaj", duration: 180, price: 3200 },
-          { name: "Keratin Bakim", duration: 120, price: 2000 },
+          { name: "Keratin Bakım", duration: 120, price: 2000 },
           { name: "Topuz", duration: 60, price: 900 }
         ]
       },
       {
-        name: "Tirnak Hizmetleri",
+        name: "Tırnak Hizmetleri",
         items: [
-          { name: "Manikur", duration: 60, price: 500 },
-          { name: "Pedikur", duration: 60, price: 600 },
-          { name: "Kalici Oje", duration: 60, price: 650 },
-          { name: "Protez Tirnak", duration: 120, price: 1300 }
+          { name: "Manikür", duration: 60, price: 500 },
+          { name: "Pedikür", duration: 60, price: 600 },
+          { name: "Kalıcı Oje", duration: 60, price: 650 },
+          { name: "Protez Tırnak", duration: 120, price: 1300 }
         ]
       },
       {
         name: "Makyaj Hizmetleri",
         items: [
           { name: "Profesyonel Makyaj", duration: 60, price: 1200 },
-          { name: "Gelin Makyaji", duration: 90, price: 3500 },
+          { name: "Gelin Makyajı", duration: 90, price: 3500 },
           { name: "Kirpik Lifting", duration: 60, price: 850 },
-          { name: "Kas Laminasyon", duration: 60, price: 800 }
+          { name: "Kaş Laminasyon", duration: 60, price: 800 }
         ]
       },
       {
-        name: "Estetik ve Guzellik Hizmetleri",
+        name: "Estetik ve Güzellik Hizmetleri",
         items: [
-          { name: "Gelin Basi", duration: 180, price: 4500 },
-          { name: "Kas Alma", duration: 30, price: 250 },
-          { name: "Dudak Ustu", duration: 30, price: 200 },
-          { name: "Ozel Gun Hazirligi", duration: 120, price: 1800 }
+          { name: "Gelin Başı", duration: 180, price: 4500 },
+          { name: "Kaş Alma", duration: 30, price: 250 },
+          { name: "Dudak Üstü", duration: 30, price: 200 },
+          { name: "Özel Gün Hazırlığı", duration: 120, price: 1800 }
         ]
       },
       {
-        name: "Agda Hizmetleri",
+        name: "Ağda Hizmetleri",
         items: [
-          { name: "Yuz Agda", duration: 30, price: 300 },
-          { name: "Kol Agda", duration: 30, price: 400 },
-          { name: "Bacak Agda", duration: 60, price: 600 },
-          { name: "Tum Vucut Agda", duration: 120, price: 1200 }
+          { name: "Yüz Ağda", duration: 30, price: 300 },
+          { name: "Kol Ağda", duration: 30, price: 400 },
+          { name: "Bacak Ağda", duration: 60, price: 600 },
+          { name: "Tüm Vücut Ağda", duration: 120, price: 1200 }
         ]
       },
       {
-        name: "Cilt Bakimi Hizmetleri",
+        name: "Cilt Bakımı Hizmetleri",
         items: [
-          { name: "Klasik Cilt Bakimi", duration: 90, price: 1100 },
+          { name: "Klasik Cilt Bakımı", duration: 90, price: 1100 },
           { name: "Derin Nemlendirme", duration: 90, price: 1300 },
-          { name: "Canlandirici Bakim", duration: 60, price: 950 }
+          { name: "Canlandırıcı Bakım", duration: 60, price: 950 }
         ]
       },
       {
         name: "Lazer Epilasyon Hizmetleri",
         items: [
-          { name: "Bolgesel Lazer", duration: 30, price: 750 },
-          { name: "Tum Vucut Lazer", duration: 90, price: 2200 }
+          { name: "Bölgesel Lazer", duration: 30, price: 750 },
+          { name: "Tüm Vücut Lazer", duration: 90, price: 2200 }
         ]
       }
     ];
@@ -1354,7 +1354,7 @@
     let db = loadDB();
     let activeStaff = null;
     let activeCustomer = null;
-    let chosenServiceObj = { name: "Sac Kesimi", duration: 60 };
+    let chosenServiceObj = { name: "Saç Kesimi", duration: 60 };
     let chosenSlot = "";
 
     function normalizePhone(rawPhone) {
@@ -1380,7 +1380,7 @@
       }
       const btn = document.getElementById("btnToggleTheme");
       if (btn) {
-        btn.textContent = mode === "dark" ? "Acik Tema" : "Koyu Tema";
+        btn.textContent = mode === "dark" ? "Açık Tema" : "Koyu Tema";
       }
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
@@ -1435,7 +1435,7 @@
       if (!dateStr) return "Pazartesi";
       const parts = dateStr.split("-").map(Number);
       const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
-      const days = ["Pazar", "Pazartesi", "Sali", "Carsamba", "Persembe", "Cuma", "Cumartesi"];
+      const days = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
       return days[dt.getDay()] || "Pazartesi";
     }
 
@@ -1646,7 +1646,7 @@
       const sel = document.getElementById("inRegisteredCustomer");
       if (!sel) return;
       const list = getAlphabeticalCustomers();
-      sel.innerHTML = `<option value="">-- Kayitli Musteriden Sec --</option>` + list.map(c =>
+      sel.innerHTML = `<option value="">-- Kayıtlı Müşteriden Seç --</option>` + list.map(c =>
         `<option value="${encodeURIComponent(c.name)}|${encodeURIComponent(c.phone)}">${c.name}${c.phone ? " (" + c.phone + ")" : ""}</option>`
       ).join("");
     }
@@ -1720,7 +1720,7 @@
 
       const countsMap = new Map();
       matchingAppts.forEach(a => {
-        const srvName = String(a.service || "Belirtilmemis Islem").trim();
+        const srvName = String(a.service || "Belirtilmemiş İşlem").trim();
         const key = normalizeTr(srvName);
         if (!countsMap.has(key)) {
           countsMap.set(key, { name: srvName, count: 0 });
@@ -1738,17 +1738,17 @@
 
       summaryBox.innerHTML = `
         <div class="kpi-box">
-          <div class="kpi-lbl">Secilen Aralikta Toplam Islem</div>
+          <div class="kpi-lbl">Seçilen Aralıkta Toplam İşlem</div>
           <div class="kpi-val">${totalCount}</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-lbl">En Cok Yapilan Islem</div>
+          <div class="kpi-lbl">En Çok Yapılan İşlem</div>
           <div class="kpi-val" style="font-size:16px;">${topService}</div>
         </div>
       `;
 
       if (!sortedStats.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Secilen tarih araliginda kayitli islem bulunamadi.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Seçilen tarih aralığında kayıtlı işlem bulunamadı.</td></tr>`;
         return;
       }
 
@@ -1805,7 +1805,7 @@
       const hoursList = Array.isArray(db.workHours) ? db.workHours : DEFAULT_WORK_HOURS;
       table.innerHTML = hoursList.map(h => {
         if (h.closed) {
-          return `<tr><td>${h.day}</td><td class="closed-hour-text">Kapali</td></tr>`;
+          return `<tr><td>${h.day}</td><td class="closed-hour-text">Kapalı</td></tr>`;
         }
         return `<tr><td>${h.day}</td><td>${h.open}-${h.close}</td></tr>`;
       }).join("");
@@ -1822,8 +1822,8 @@
           <div class="work-day-name">${h.day}</div>
           <div class="work-day-controls">
             <select id="wh_status_${idx}" onchange="toggleWorkDayInputs(${idx})">
-              <option value="OPEN" ${!h.closed ? "selected" : ""}>Acik</option>
-              <option value="CLOSED" ${h.closed ? "selected" : ""}>Kapali</option>
+              <option value="OPEN" ${!h.closed ? "selected" : ""}>Açık</option>
+              <option value="CLOSED" ${h.closed ? "selected" : ""}>Kapalı</option>
             </select>
             <input type="time" id="wh_open_${idx}" value="${h.open || '09:00'}" ${h.closed ? "disabled" : ""} />
             <span style="font-size:12px; color:var(--muted);">-</span>
@@ -1857,7 +1857,7 @@
       renderStaffMatrix();
       renderAdminTimeSelect();
       renderModalSlots();
-      toast("Calisma saatleri kaydedildi.");
+      toast("Çalışma saatleri kaydedildi.");
     }
 
     function renderPopular() {
@@ -1866,7 +1866,7 @@
         <div class="service-row">
           <div>
             <div class="service-row-title">${srv.name}</div>
-            <div class="service-row-sub">Sure: ${srv.duration} dk</div>
+            <div class="service-row-sub">Süre: ${srv.duration} dk</div>
           </div>
           <button class="randevu-btn" onclick="openBookingFor('${srv.name.replace(/'/g, "\\'")}', ${srv.duration})">Randevu al</button>
         </div>
@@ -1893,7 +1893,7 @@
               <div class="service-row">
                 <div>
                   <div class="service-row-title">${item.name}</div>
-                  <div class="service-row-sub">Sure: ${item.duration} dk</div>
+                  <div class="service-row-sub">Süre: ${item.duration} dk</div>
                 </div>
                 <button class="randevu-btn" onclick="openBookingFor('${item.name.replace(/'/g, "\\'")}', ${item.duration})">Randevu al</button>
               </div>
@@ -1954,10 +1954,10 @@
       const name = document.getElementById("bkName").value.trim();
       const phone = normalizePhone(document.getElementById("bkPhone").value);
 
-      if (!chosenSlot) { toast("Lutfen uygun bir saat secin."); return; }
-      if (!name || phone.length < 10) { toast("Ad soyad ve telefon numarasini girin."); return; }
+      if (!chosenSlot) { toast("Lütfen uygun bir saat seçin."); return; }
+      if (!name || phone.length < 10) { toast("Ad soyad ve telefon numarasını girin."); return; }
       if (!canFitDuration(staff, date, chosenSlot, chosenServiceObj.duration)) {
-        toast("Secilen saat veya devamindaki sure dolu/gecmis.");
+        toast("Seçilen saat veya devamındaki süre dolu/geçmiş.");
         renderModalSlots();
         return;
       }
@@ -1990,7 +1990,7 @@
       closeBookModal();
       queryMyAppointments();
       if (activeStaff) renderAdminAll();
-      toast("Randevunuz onaylanmak uzere gonderildi.");
+      toast("Randevunuz onaylanmak üzere gönderildi.");
     }
 
     function queryMyAppointments() {
@@ -2004,18 +2004,18 @@
         a.status !== "REJECTED"
       );
       if (!list.length) {
-        out.innerHTML = `<p style="font-size:12px; color:var(--muted);">Aktif randevu bulunamadi.</p>`;
+        out.innerHTML = `<p style="font-size:12px; color:var(--muted);">Aktif randevu bulunamadı.</p>`;
         return;
       }
       out.innerHTML = list.map(a => {
-        const stLabel = a.status === "PENDING" ? "Onay Bekliyor" : "Onaylandi";
+        const stLabel = a.status === "PENDING" ? "Onay Bekliyor" : "Onaylandı";
         return `
           <div class="service-row" style="border:1px solid var(--border); border-radius:6px; margin-bottom:6px;">
             <div>
               <div class="service-row-title">${a.date} - ${a.time} (${a.staff}) [${stLabel}]</div>
               <div class="service-row-sub">${a.service} (${a.duration || 30} dk)</div>
             </div>
-            <button class="btn btn-danger btn-sm" onclick="cancelAppt('${a.id}')">Iptal</button>
+            <button class="btn btn-danger btn-sm" onclick="cancelAppt('${a.id}')">İptal</button>
           </div>
         `;
       }).join("");
@@ -2032,10 +2032,10 @@
       }
     }
 
-    /* GIRIS & KAYIT MODALI */
+    /* GİRİŞ & KAYIT MODALI */
     function switchAuthMode(mode) {
       const isRegister = mode === "register";
-      document.getElementById("authModalTitle").textContent = isRegister ? "Musteri Kayit" : "Giris";
+      document.getElementById("authModalTitle").textContent = isRegister ? "Müşteri Kayıt" : "Giriş";
       document.getElementById("loginFormBox").classList.toggle("hidden", isRegister);
       document.getElementById("registerFormBox").classList.toggle("hidden", !isRegister);
     }
@@ -2053,7 +2053,7 @@
 
     function continueWithoutRegistration() {
       closeLogin();
-      toast("Kayitsiz devam ediliyor.");
+      toast("Kayıtsız devam ediliyor.");
     }
 
     function renderCustomerBanner() {
@@ -2071,7 +2071,7 @@
     function logoutCustomer() {
       activeCustomer = null;
       renderCustomerBanner();
-      toast("Musteri cikisi yapildi.");
+      toast("Müşteri çıkışı yapıldı.");
     }
 
     function doCustomerRegister() {
@@ -2079,9 +2079,9 @@
       const phone = normalizePhone(document.getElementById("regPhone").value);
       const pass = document.getElementById("regPass").value.trim();
 
-      if (!name) { toast("Lutfen isim soyad girin."); return; }
-      if (phone.length < 10) { toast("Lutfen gecerli bir telefon numarasi girin."); return; }
-      if (!pass) { toast("Lutfen bir sifre belirleyin."); return; }
+      if (!name) { toast("Lütfen isim soyad girin."); return; }
+      if (phone.length < 10) { toast("Lütfen geçerli bir telefon numarası girin."); return; }
+      if (!pass) { toast("Lütfen bir şifre belirleyin."); return; }
 
       upsertCustomerRecord(name, phone, pass);
       saveDB();
@@ -2098,7 +2098,7 @@
       renderCustomerBanner();
       queryMyAppointments();
       closeLogin();
-      toast("Kaydiniz olusturuldu ve giris yapildi.");
+      toast("Kaydınız oluşturuldu ve giriş yapıldı.");
     }
 
     function doLogin() {
@@ -2106,7 +2106,7 @@
       const pass = document.getElementById("loginPass").value.trim();
 
       if (!phone || !pass) {
-        toast("Telefon numarasi ve sifre girin.");
+        toast("Telefon numarası ve şifre girin.");
         return;
       }
 
@@ -2128,7 +2128,7 @@
         applyRoleVisibility();
         switchView("admin");
         renderAdminAll();
-        toast("Personel girisi basarili.");
+        toast("Personel girişi başarılı.");
         return;
       }
 
@@ -2140,7 +2140,7 @@
         activeCustomer = custMatch;
         activeStaff = null;
         closeLogin();
-        document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaforu`;
+        document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü`;
         document.getElementById("btnOpenLogin").classList.remove("hidden");
         document.getElementById("btnDoLogout").classList.add("hidden");
         document.getElementById("btnGoPublic").classList.add("hidden");
@@ -2151,11 +2151,11 @@
         }
         renderCustomerBanner();
         switchView("public");
-        toast(`Hos geldiniz, ${custMatch.name}.`);
+        toast(`Hoş geldiniz, ${custMatch.name}.`);
         return;
       }
 
-      toast("Telefon numarasi veya sifre hatali.");
+      toast("Telefon numarası veya şifre hatalı.");
     }
 
     function applyRoleVisibility() {
@@ -2187,7 +2187,7 @@
 
     function logout() {
       activeStaff = null;
-      document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaforu`;
+      document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü`;
       document.getElementById("btnOpenLogin").classList.remove("hidden");
       document.getElementById("btnDoLogout").classList.add("hidden");
       document.getElementById("btnGoPublic").classList.add("hidden");
@@ -2216,7 +2216,7 @@
     function showAdminTab(id, btn) {
       const ownerOnlyIds = ["admSrv", "admStaffTab", "admFin", "admHours"];
       if (ownerOnlyIds.includes(id) && !isOwnerUser()) {
-        toast("Bu bolume yalnizca Ayse Akbas erisebilir.");
+        toast("Bu bölüme yalnızca Ayşe Akbaş erişebilir.");
         id = "admBlockSystem";
         btn = document.querySelector('.admin-tab[data-tab="admBlockSystem"]');
       }
@@ -2274,9 +2274,9 @@
       const totalRev = db.finance.reduce((acc, f) => acc + Number(f.amount || 0), 0);
 
       document.getElementById("admKpis").innerHTML = `
-        <div class="kpi-box"><div class="kpi-lbl">Bugunku Randevu</div><div class="kpi-val">${listToday.length}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Bugünkü Randevu</div><div class="kpi-val">${listToday.length}</div></div>
         <div class="kpi-box"><div class="kpi-lbl">Onay Bekleyen</div><div class="kpi-val" style="color:var(--warn);">${pendingCount}</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Musteri Sayisi</div><div class="kpi-val">${custCount}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Müşteri Sayısı</div><div class="kpi-val">${custCount}</div></div>
         <div class="kpi-box"><div class="kpi-lbl">Net Kasa</div><div class="kpi-val">${totalRev} TL</div></div>
       `;
 
@@ -2306,7 +2306,7 @@
             return `
               <div class="staff-slot-row past-slot">
                 <strong>${slot}</strong>
-                <span class="slot-badge badge-past">Gecti / Kapali</span>
+                <span class="slot-badge badge-past">Geçti / Kapalı</span>
               </div>
             `;
           }
@@ -2315,7 +2315,7 @@
             const isPending = appt.status === "PENDING";
             const rowClass = isPending ? "pending-slot" : "closed-slot";
             const badgeClass = isPending ? "badge-pending" : "badge-booked";
-            const badgeText = isPending ? "Onay Bekliyor" : "Kapali";
+            const badgeText = isPending ? "Onay Bekliyor" : "Kapalı";
             const noteSuffix = appt.note ? ` • Not: ${appt.note}` : "";
             const label = appt.kind === "BLOCK"
               ? `Bloke (${appt.duration || 30} dk)`
@@ -2335,7 +2335,7 @@
           return `
             <div class="staff-slot-row free" onclick="quickBlockSlot('${staff.replace(/'/g, "\\'")}', '${date}', '${slot}')">
               <strong>${slot}</strong>
-              <span class="slot-badge badge-free">Acik (Kapat)</span>
+              <span class="slot-badge badge-free">Açık (Kapat)</span>
             </div>
           `;
         }).join("");
@@ -2354,7 +2354,7 @@
       db.appointments.push({
         id: "BL" + Date.now() + "_" + Math.floor(Math.random() * 100),
         kind: "BLOCK",
-        service: "Saat Kapandi",
+        service: "Saat Kapandı",
         duration: 30,
         staff,
         date,
@@ -2366,7 +2366,7 @@
       });
       saveDB();
       renderAdminAll();
-      toast(`${staff} - ${time} kapatildi.`);
+      toast(`${staff} - ${time} kapatıldı.`);
     }
 
     function inspectSlot(id) {
@@ -2376,14 +2376,14 @@
       const priceLine = isOwnerUser() && appt.kind === "BOOKING" ? `<p><strong>Tutar:</strong> ${effectivePrice} TL</p>` : "";
       const noteLine = appt.note ? `<p><strong>Not:</strong> ${appt.note}</p>` : "";
       const occSlots = getOccupiedSlotsForAppt(appt).join(", ");
-      const statusText = appt.status === "PENDING" ? "Onay Bekliyor" : (appt.kind === "BLOCK" ? "Bloke" : "Onaylandi");
+      const statusText = appt.status === "PENDING" ? "Onay Bekliyor" : (appt.kind === "BLOCK" ? "Bloke" : "Onaylandı");
 
       document.getElementById("slotDetailBody").innerHTML = `
         <p><strong>Personel:</strong> ${appt.staff}</p>
         <p><strong>Tarih:</strong> ${appt.date}</p>
         <p><strong>Saatler:</strong> ${occSlots} (${appt.duration || 30} dk)</p>
         <p><strong>Durum:</strong> ${statusText}</p>
-        <p><strong>Musteri:</strong> ${appt.kind === "BLOCK" ? "Kapali Saat" : appt.customer}</p>
+        <p><strong>Müşteri:</strong> ${appt.kind === "BLOCK" ? "Kapalı Saat" : appt.customer}</p>
         ${appt.phone ? `<p><strong>Telefon:</strong> ${appt.phone}</p>` : ""}
         <p><strong>Hizmet:</strong> ${appt.service}</p>
         ${noteLine}
@@ -2393,9 +2393,9 @@
       let actionsHtml = "";
       if (appt.kind === "BOOKING" && appt.status === "PENDING") {
         actionsHtml += `<button class="btn btn-success btn-sm" onclick="approveAppt('${appt.id}'); closeSlotDetail();">Randevuyu Onayla</button>`;
-        actionsHtml += `<button class="btn btn-danger btn-sm" onclick="rejectAppt('${appt.id}'); closeSlotDetail();">Reddet (Saatleri Ac)</button>`;
+        actionsHtml += `<button class="btn btn-danger btn-sm" onclick="rejectAppt('${appt.id}'); closeSlotDetail();">Reddet (Saatleri Aç)</button>`;
       } else {
-        actionsHtml += `<button class="btn btn-danger btn-sm" onclick="removeAppt('${appt.id}'); closeSlotDetail();">Saatleri Ac / Sil</button>`;
+        actionsHtml += `<button class="btn btn-danger btn-sm" onclick="removeAppt('${appt.id}'); closeSlotDetail();">Saatleri Aç / Sil</button>`;
       }
       document.getElementById("slotDetailActions").innerHTML = actionsHtml;
       document.getElementById("slotDetailModal").classList.add("open");
@@ -2412,7 +2412,7 @@
       db.finance.push({ amount: amt, desc: a.customer + " - " + a.service });
       saveDB();
       renderAdminAll();
-      toast("Randevu onaylandi.");
+      toast("Randevu onaylandı.");
     }
 
     function rejectAppt(id) {
@@ -2421,21 +2421,21 @@
       a.status = "REJECTED";
       saveDB();
       renderAdminAll();
-      toast("Randevu reddedildi ve saatler acildi.");
+      toast("Randevu reddedildi ve saatler açıldı.");
     }
 
     function removeAppt(id) {
       db.appointments = db.appointments.filter(x => x.id !== id);
       saveDB();
       renderAdminAll();
-      toast("Saatler tekrar acildi.");
+      toast("Saatler tekrar açıldı.");
     }
 
     function saveAdminBooking() {
       const staff = document.getElementById("inStaff").value;
       const date = document.getElementById("inDate").value;
       const time = document.getElementById("inTime").value;
-      const rawSrv = document.getElementById("inServiceSelect").value || "Sac Kesimi (60 dk)";
+      const rawSrv = document.getElementById("inServiceSelect").value || "Saç Kesimi (60 dk)";
       const durMatch = rawSrv.match(/\((\d+)\s*dk\)/);
       const duration = durMatch ? Number(durMatch[1]) : 30;
       const serviceName = rawSrv.replace(/\s*\(\d+\s*dk\)\s*$/, "").trim();
@@ -2443,9 +2443,9 @@
       const phone = normalizePhone(document.getElementById("inPhone").value);
       const note = (document.getElementById("inNote")?.value || "").trim();
 
-      if (!time) { toast("Bu hizmet suresi icin uygun saat yok."); return; }
-      if (!customer || phone.length < 10) { toast("Ad ve gecerli telefon girin."); return; }
-      if (!canFitDuration(staff, date, time, duration)) { toast("Saat araligi musait degil."); return; }
+      if (!time) { toast("Bu hizmet süresi için uygun saat yok."); return; }
+      if (!customer || phone.length < 10) { toast("Ad ve geçerli telefon girin."); return; }
+      if (!canFitDuration(staff, date, time, duration)) { toast("Saat aralığı müsait değil."); return; }
 
       upsertCustomerRecord(customer, phone, "");
       if (note) {
@@ -2479,7 +2479,7 @@
       document.getElementById("inRegisteredCustomer").value = "";
       renderAdminAll();
       renderAdminTimeSelect();
-      toast(`Randevu eklendi (${duration} dk saatler kapandi).`);
+      toast(`Randevu eklendi (${duration} dk saatler kapandı).`);
     }
 
     function renderAdminCrm() {
@@ -2492,10 +2492,10 @@
             <td><strong>${c.name}</strong></td>
             <td>${c.phone || "-"}</td>
             <td>${c.cnt}</td>
-            <td><input type="text" value="${db.notes[noteKey] || ''}" onchange="db.notes['${safeKey}']=this.value; saveDB();" placeholder="Boya / sac notu" /></td>
+            <td><input type="text" value="${db.notes[noteKey] || ''}" onchange="db.notes['${safeKey}']=this.value; saveDB();" placeholder="Boya / saç notu" /></td>
           </tr>
         `;
-      }).join("") : `<tr><td colspan="4" style="color:var(--muted);">Kayitli musteri yok.</td></tr>`;
+      }).join("") : `<tr><td colspan="4" style="color:var(--muted);">Kayıtlı müşteri yok.</td></tr>`;
     }
 
     function renderAdminServiceDurationAccordion() {
@@ -2504,7 +2504,7 @@
       if (!wrap) return;
 
       const allGroups = [
-        { title: "Sik Kullanilan Hizmetler", items: db.popular, isPop: true, catIdx: -1 },
+        { title: "Sık Kullanılan Hizmetler", items: db.popular, isPop: true, catIdx: -1 },
         ...db.categories.map((c, idx) => ({ title: c.name, items: c.items, isPop: false, catIdx: idx }))
       ];
 
@@ -2518,9 +2518,9 @@
             <div class="srv-edit-row">
               <div><strong>${item.name}</strong></div>
               <div class="srv-edit-controls">
-                <input type="number" id="${durId}" class="dur-input" value="${item.duration || 30}" min="15" max="360" step="15" title="Sure (dk)" />
+                <input type="number" id="${durId}" class="dur-input" value="${item.duration || 30}" min="15" max="360" step="15" title="Süre (dk)" />
                 <span style="font-size:12px; color:var(--muted);">dk</span>
-                <input type="number" id="${priceId}" class="price-input" value="${currentPrice}" min="0" step="50" title="Gizli Ucret (TL)" />
+                <input type="number" id="${priceId}" class="price-input" value="${currentPrice}" min="0" step="50" title="Gizli Ücret (TL)" />
                 <span style="font-size:12px; color:var(--muted);">TL</span>
                 <button class="btn btn-gold btn-sm" onclick="updateServiceDuration(${grp.isPop}, ${grp.catIdx}, ${itemIdx}, '${durId}', '${priceId}')">Kaydet</button>
               </div>
@@ -2532,7 +2532,7 @@
           <div style="margin-bottom:8px;">
             <div class="section-bar" onclick="toggleAdmGrp(${gIdx})">
               <span>${grp.title} (${grp.items.length})</span>
-              <span style="font-size:12px;">Ac / Sure & Ucret Ayarla</span>
+              <span style="font-size:12px;">Aç / Süre &amp; Ücret Ayarla</span>
             </div>
             <div class="service-list-box ${gIdx === 0 ? '' : 'hidden'}" id="admGrpBody_${gIdx}">
               ${rowsHtml}
@@ -2562,7 +2562,7 @@
       renderCategories();
       populateAdminStaffAndServiceSelects();
       renderAdminTimeSelect();
-      toast(`Hizmet guncellendi (${durVal} dk, gizli ucret: ${priceVal} TL).`);
+      toast(`Hizmet güncellendi (${durVal} dk, gizli ücret: ${priceVal} TL).`);
     }
 
     function addNewService() {
@@ -2597,10 +2597,10 @@
       const phone = normalizePhone(document.getElementById("newStaffPhone").value);
       const role = document.getElementById("newStaffRole").value.trim() || "Uzman Personel";
       const pass = document.getElementById("newStaffPass").value.trim() || "1234";
-      if (!name) { toast("Personel adini girin."); return; }
-      if (phone.length < 10) { toast("Gecerli bir telefon numarasi girin."); return; }
+      if (!name) { toast("Personel adını girin."); return; }
+      if (phone.length < 10) { toast("Geçerli bir telefon numarası girin."); return; }
       if (db.staff.some(s => normalizePhone(s.phone) === phone)) {
-        toast("Bu telefon numarasi zaten kayitli.");
+        toast("Bu telefon numarası zaten kayıtlı.");
         return;
       }
       db.staff.push({
@@ -2609,7 +2609,7 @@
         role,
         pass,
         owner: false,
-        services: ["Sac Kesimi", "Fon"]
+        services: ["Saç Kesimi", "Fön"]
       });
       saveDB();
       document.getElementById("newStaffName").value = "";
@@ -2623,22 +2623,22 @@
 
     function deleteStaffMember(stIdx) {
       if (!isOwnerUser()) {
-        toast("Personel silme yetkisi yalnizca Ayse Akbas'a aittir.");
+        toast("Personel silme yetkisi yalnızca Ayşe Akbaş'a aittir.");
         return;
       }
       const target = db.staff[stIdx];
       if (!target) return;
       if (target.owner) {
-        toast("Kurucu / yonetici hesabi silinemez.");
+        toast("Kurucu / yönetici hesabı silinemez.");
         return;
       }
-      if (!confirm(`${target.name} isimli personeli silmek istediginize emin misiniz?`)) {
+      if (!confirm(`${target.name} isimli personeli silmek istediğinize emin misiniz?`)) {
         return;
       }
 
       if (activeStaff && normalizePhone(activeStaff.phone) === normalizePhone(target.phone)) {
         logout();
-        toast("Aktif personel hesabiniz silindi.");
+        toast("Aktif personel hesabınız silindi.");
         return;
       }
 
@@ -2678,7 +2678,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <strong style="color:var(--accent);">${st.name}</strong>
-                <span style="font-size:12px; color:var(--muted);"> - Tel: ${st.phone || "-"} &bull; ${st.role} (Sifre: ${st.pass})</span>
+                <span style="font-size:12px; color:var(--muted);"> - Tel: ${st.phone || "-"} &bull; ${st.role} (Şifre: ${st.pass})</span>
               </div>
               <div style="display:flex; gap:6px; align-items:center;">
                 <button class="btn btn-gold btn-sm" onclick="saveStaffServices(${stIdx})">Yetkileri Kaydet</button>
@@ -2711,7 +2711,7 @@
       document.getElementById("expAmt").value = "";
       document.getElementById("expDesc").value = "";
       renderAdminAll();
-      toast("Gider islendi.");
+      toast("Gider işlendi.");
     }
 
     init();
