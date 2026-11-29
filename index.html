@@ -219,7 +219,7 @@
       border: 1px solid var(--border);
       border-top: 3px solid var(--accent);
       border-radius: 16px;
-      padding: 36px 26px 34px;
+      padding: 36px 26px 32px;
       text-align: center;
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
     }
@@ -265,6 +265,48 @@
       font-weight: 700;
       letter-spacing: 0.6px;
       cursor: pointer;
+    }
+
+    .welcome-social-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-row);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+
+    body[data-theme="dark"] .welcome-social-btn {
+      background: rgba(23, 23, 28, 0.9);
+      border-color: rgba(212, 175, 55, 0.35);
+      color: var(--text);
+    }
+
+    .welcome-social-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .welcome-social-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .banner-text-box {
@@ -881,6 +923,7 @@
       <button type="button" class="btn btn-gold welcome-cta-btn" onclick="enterSalonSite()">
         Randevu İçin Tıklayın
       </button>
+      <div class="welcome-social-row" id="welcomeSocialRow"></div>
     </div>
   </section>
 
@@ -952,6 +995,7 @@
       <button class="admin-tab owner-only-tab hidden" data-tab="admStaffTab" onclick="showAdminTab('admStaffTab', this)">Personeller</button>
       <button class="admin-tab owner-only-tab hidden" data-tab="admFin" onclick="showAdminTab('admFin', this)">Kasa &amp; Ciro</button>
       <button class="admin-tab owner-only-tab hidden" data-tab="admHours" onclick="showAdminTab('admHours', this)">Çalışma Saatleri</button>
+      <button class="admin-tab owner-only-tab hidden" data-tab="admSocial" onclick="showAdminTab('admSocial', this)">Sosyal &amp; WhatsApp</button>
     </nav>
 
     <div id="admBlockSystem" class="info-card">
@@ -1102,6 +1146,28 @@
       <div class="work-hours-list" id="adminWorkHoursEditor"></div>
       <button class="btn btn-gold" style="margin-top:14px;" onclick="saveWorkHours()">Çalışma Saatlerini Kaydet</button>
     </div>
+
+    <div id="admSocial" class="info-card hidden">
+      <h2>Instagram &amp; WhatsApp Bağlantıları (Ayşe Akbaş)</h2>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+        Karşılama ekranında <strong>Randevu İçin Tıklayın</strong> butonunun altında görünen hesapları ve WhatsApp numarasını buradan güncelleyebilirsiniz.
+      </p>
+      <div class="grid-3">
+        <div class="field">
+          <label>Instagram Hesabı 1</label>
+          <input type="text" id="socIg1" placeholder="@saloonakuafor" />
+        </div>
+        <div class="field">
+          <label>Instagram Hesabı 2</label>
+          <input type="text" id="socIg2" placeholder="@saloonabeauty" />
+        </div>
+        <div class="field">
+          <label>WhatsApp Numarası</label>
+          <input type="tel" id="socWa" placeholder="05302523688" />
+        </div>
+      </div>
+      <button type="button" class="btn btn-gold" onclick="saveSocialLinks()">Bağlantıları Kaydet</button>
+    </div>
   </section>
 
   <!-- CUSTOMER BOOKING MODAL -->
@@ -1225,6 +1291,14 @@
   <script>
     const SYNC_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzJOVG1ZXtfBJJb4H820ptUJvWqtEtvE3uZwrGiM-ZYJX8gytS_EByHmt1tWorczmke/exec";
     let isRemoteSyncing = false;
+
+    const DEFAULT_SOCIAL_LINKS = {
+      instagram1: "saloonakuafor",
+      instagram2: "saloonabeauty",
+      whatsapp: "05302523688"
+    };
+
+    const OWNER_ONLY_TAB_IDS = ["admSrv", "admStaffTab", "admFin", "admHours", "admSocial"];
 
     const SERVICE_TR_MAP = {
       "sac kesimi": "Saç Kesimi",
@@ -1459,6 +1533,120 @@
         digits = "0" + digits;
       }
       return digits;
+    }
+
+    function normalizeInstagramHandle(raw) {
+      let val = String(raw || "").trim();
+      val = val.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "");
+      val = val.replace(/^@+/, "").split(/[/?#]/)[0].trim();
+      return val;
+    }
+
+    function normalizeWhatsappNumber(raw) {
+      let digits = String(raw || "").replace(/\D+/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0") && digits.length === 11) {
+        return "90" + digits.slice(1);
+      }
+      if (digits.length === 10 && digits.startsWith("5")) {
+        return "90" + digits;
+      }
+      return digits;
+    }
+
+    function sanitizeSocialLinks(rawObj) {
+      const src = rawObj && typeof rawObj === "object" ? rawObj : {};
+      const ig1 = normalizeInstagramHandle(src.instagram1 !== undefined ? src.instagram1 : DEFAULT_SOCIAL_LINKS.instagram1);
+      const ig2 = normalizeInstagramHandle(src.instagram2 !== undefined ? src.instagram2 : DEFAULT_SOCIAL_LINKS.instagram2);
+      const waRaw = src.whatsapp !== undefined ? String(src.whatsapp).trim() : DEFAULT_SOCIAL_LINKS.whatsapp;
+      return {
+        instagram1: ig1,
+        instagram2: ig2,
+        whatsapp: waRaw
+      };
+    }
+
+    function renderWelcomeSocialLinks() {
+      const wrap = document.getElementById("welcomeSocialRow");
+      if (!wrap) return;
+      const soc = sanitizeSocialLinks(db.socialLinks);
+      const items = [];
+
+      const igSvg = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      `;
+
+      const waSvg = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+      `;
+
+      if (soc.instagram1) {
+        items.push(`
+          <a class="welcome-social-btn" href="https://instagram.com/${encodeURIComponent(soc.instagram1)}" target="_blank" rel="noopener">
+            ${igSvg}
+            <span>@${soc.instagram1}</span>
+          </a>
+        `);
+      }
+
+      if (soc.instagram2) {
+        items.push(`
+          <a class="welcome-social-btn" href="https://instagram.com/${encodeURIComponent(soc.instagram2)}" target="_blank" rel="noopener">
+            ${igSvg}
+            <span>@${soc.instagram2}</span>
+          </a>
+        `);
+      }
+
+      const waDigits = normalizeWhatsappNumber(soc.whatsapp);
+      if (waDigits) {
+        const displayPhone = normalizePhone(soc.whatsapp) || soc.whatsapp;
+        items.push(`
+          <a class="welcome-social-btn" href="https://wa.me/${waDigits}" target="_blank" rel="noopener">
+            ${waSvg}
+            <span>${displayPhone}</span>
+          </a>
+        `);
+      }
+
+      wrap.innerHTML = items.join("");
+    }
+
+    function renderAdminSocialEditor() {
+      if (!isOwnerUser()) return;
+      const soc = sanitizeSocialLinks(db.socialLinks);
+      const ig1El = document.getElementById("socIg1");
+      const ig2El = document.getElementById("socIg2");
+      const waEl = document.getElementById("socWa");
+      if (ig1El) ig1El.value = soc.instagram1 ? `@${soc.instagram1}` : "";
+      if (ig2El) ig2El.value = soc.instagram2 ? `@${soc.instagram2}` : "";
+      if (waEl) waEl.value = soc.whatsapp || "";
+    }
+
+    function saveSocialLinks() {
+      if (!isOwnerUser()) {
+        toast("Bu ayarları yalnızca Ayşe Akbaş değiştirebilir.");
+        return;
+      }
+      const ig1 = normalizeInstagramHandle(document.getElementById("socIg1")?.value);
+      const ig2 = normalizeInstagramHandle(document.getElementById("socIg2")?.value);
+      const waRaw = String(document.getElementById("socWa")?.value || "").trim();
+
+      db.socialLinks = {
+        instagram1: ig1,
+        instagram2: ig2,
+        whatsapp: waRaw
+      };
+      saveDB();
+      renderWelcomeSocialLinks();
+      renderAdminSocialEditor();
+      toast("Instagram ve WhatsApp bağlantıları kaydedildi.");
     }
 
     function normalizeTr(str) {
@@ -1718,6 +1906,7 @@
       if (!parsed || typeof parsed !== "object") return null;
       parsed.staff = sanitizeAndDedupeStaff(parsed.staff);
       sanitizeCatalogLists(parsed);
+      parsed.socialLinks = sanitizeSocialLinks(parsed.socialLinks);
       if (!Array.isArray(parsed.workHours) || parsed.workHours.length !== 7) {
         parsed.workHours = JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS));
       }
@@ -1752,6 +1941,7 @@
         popular: JSON.parse(JSON.stringify(DEFAULT_POPULAR)),
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
         workHours: JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS)),
+        socialLinks: { ...DEFAULT_SOCIAL_LINKS },
         customers: [],
         hiddenCustomers: [],
         appointments: [],
@@ -1762,6 +1952,7 @@
 
     function saveDB(skipRemotePush) {
       db.staff = sanitizeAndDedupeStaff(db.staff);
+      db.socialLinks = sanitizeSocialLinks(db.socialLinks);
       localStorage.setItem(STORE_KEY, JSON.stringify(db));
       if (!skipRemotePush) {
         pushStateToSheets();
@@ -1821,6 +2012,7 @@
     }
 
     function refreshAllViewsAfterSync() {
+      renderWelcomeSocialLinks();
       renderPublicWorkHours();
       renderPopular();
       renderCategories();
@@ -2077,6 +2269,7 @@
       applyTheme(savedTheme);
 
       saveDB(true);
+      renderWelcomeSocialLinks();
       renderPublicWorkHours();
       renderPopular();
       renderCategories();
@@ -2094,6 +2287,7 @@
       renderAdminServiceDurationAccordion();
       renderStaffServicesEditor();
       renderAdminWorkHoursEditor();
+      renderAdminSocialEditor();
 
       pullStateFromSheets(false);
       setInterval(() => pullStateFromSheets(false), 30000);
@@ -2473,7 +2667,7 @@
       }
 
       if (!owner) {
-        ["admSrv", "admStaffTab", "admFin", "admHours"].forEach(id => {
+        OWNER_ONLY_TAB_IDS.forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.add("hidden");
         });
@@ -2514,14 +2708,13 @@
     }
 
     function showAdminTab(id, btn) {
-      const ownerOnlyIds = ["admSrv", "admStaffTab", "admFin", "admHours"];
-      if (ownerOnlyIds.includes(id) && !isOwnerUser()) {
+      if (OWNER_ONLY_TAB_IDS.includes(id) && !isOwnerUser()) {
         toast("Bu bölüme yalnızca Ayşe Akbaş erişebilir.");
         id = "admBlockSystem";
         btn = document.querySelector('.admin-tab[data-tab="admBlockSystem"]');
       }
 
-      ["admBlockSystem", "admAddAppt", "admCrm", "admStats", "admSrv", "admStaffTab", "admFin", "admHours"].forEach(x => {
+      ["admBlockSystem", "admAddAppt", "admCrm", "admStats", ...OWNER_ONLY_TAB_IDS].forEach(x => {
         const el = document.getElementById(x);
         if (el) el.classList.add("hidden");
       });
@@ -2533,6 +2726,7 @@
       if (id === "admSrv" && isOwnerUser()) renderAdminServiceDurationAccordion();
       if (id === "admStaffTab" && isOwnerUser()) renderStaffServicesEditor();
       if (id === "admHours" && isOwnerUser()) renderAdminWorkHoursEditor();
+      if (id === "admSocial" && isOwnerUser()) renderAdminSocialEditor();
       if (id === "admAddAppt") {
         populateAdminStaffAndServiceSelects();
         populateRegisteredCustomerSelect();
@@ -2588,6 +2782,7 @@
         renderAdminServiceDurationAccordion();
         renderStaffServicesEditor();
         renderAdminWorkHoursEditor();
+        renderAdminSocialEditor();
         document.getElementById("totalCiroVal").textContent = `${totalRev} TL`;
       }
     }
