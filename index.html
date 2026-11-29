@@ -9,12 +9,6 @@
   <meta property="og:url" content="https://saloonakuafor.github.io/randevu/" />
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#6E1B1B" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Saloon A®" />
 
   <style>
     :root {
@@ -611,6 +605,18 @@
     }
 
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    .crm-note-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 220px;
+    }
+
+    .crm-note-cell input {
+      flex: 1 1 auto;
+      min-width: 120px;
+    }
 
     .auth-link-btn {
       background: none;
@@ -1718,6 +1724,9 @@
       if (!Array.isArray(parsed.customers)) {
         parsed.customers = [];
       }
+      if (!Array.isArray(parsed.hiddenCustomers)) {
+        parsed.hiddenCustomers = [];
+      }
       if (!Array.isArray(parsed.appointments)) {
         parsed.appointments = [];
       }
@@ -1744,6 +1753,7 @@
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
         workHours: JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS)),
         customers: [],
+        hiddenCustomers: [],
         appointments: [],
         notes: {},
         finance: []
@@ -1786,8 +1796,10 @@
         const json = await res.json();
         if (json && json.ok && json.data) {
           const remoteData = typeof json.data === "string" ? JSON.parse(json.data) : json.data;
+          const localHidden = Array.isArray(db.hiddenCustomers) ? [...db.hiddenCustomers] : [];
           const normalized = normalizeLoadedPayload(remoteData);
           if (normalized) {
+            normalized.hiddenCustomers = [...new Set([...(normalized.hiddenCustomers || []), ...localHidden])];
             db = normalized;
             localStorage.setItem(STORE_KEY, JSON.stringify(db));
             refreshAllViewsAfterSync();
@@ -1831,13 +1843,21 @@
       window._t = setTimeout(() => el.style.display = "none", 3000);
     }
 
+    function getCustomerKey(name, phone) {
+      const cleanPhone = normalizePhone(phone);
+      return cleanPhone || normalizeTr(name);
+    }
+
     function upsertCustomerRecord(name, phone, pass) {
       const cleanName = String(name || "").trim();
       const cleanPhone = normalizePhone(phone);
-      if (!cleanName || !cleanPhone) return;
+      const key = getCustomerKey(cleanName, cleanPhone);
+      if (!cleanName || !key) return;
       if (!Array.isArray(db.customers)) db.customers = [];
+      if (!Array.isArray(db.hiddenCustomers)) db.hiddenCustomers = [];
+      db.hiddenCustomers = db.hiddenCustomers.filter(k => k !== key);
 
-      const existing = db.customers.find(c => normalizePhone(c.phone) === cleanPhone);
+      const existing = db.customers.find(c => getCustomerKey(c.name, c.phone) === key);
       if (existing) {
         existing.name = cleanName;
         existing.phone = cleanPhone;
@@ -1853,12 +1873,14 @@
 
     function getAlphabeticalCustomers() {
       const map = new Map();
+      const hiddenSet = new Set(Array.isArray(db.hiddenCustomers) ? db.hiddenCustomers : []);
 
       (Array.isArray(db.customers) ? db.customers : []).forEach(c => {
         const cleanPhone = normalizePhone(c.phone);
-        const key = cleanPhone || normalizeTr(c.name);
-        if (!key) return;
+        const key = getCustomerKey(c.name, cleanPhone);
+        if (!key || hiddenSet.has(key)) return;
         map.set(key, {
+          key,
           name: String(c.name || "").trim(),
           phone: cleanPhone,
           cnt: 0
@@ -1869,10 +1891,12 @@
         .filter(a => a.kind === "BOOKING" && (a.phone || a.customer))
         .forEach(a => {
           const cleanPhone = normalizePhone(a.phone);
-          const key = cleanPhone || normalizeTr(a.customer);
+          const key = getCustomerKey(a.customer, cleanPhone);
           if (!key) return;
+          if (hiddenSet.has(key)) return;
           if (!map.has(key)) {
             map.set(key, {
+              key,
               name: String(a.customer || "").trim(),
               phone: cleanPhone,
               cnt: 0
@@ -1884,6 +1908,35 @@
       return Array.from(map.values()).sort((a, b) =>
         a.name.localeCompare(b.name, "tr", { sensitivity: "base" })
       );
+    }
+
+    function deleteCustomerFromList(key, name) {
+      if (!key) return;
+      if (!confirm(`${name || "Bu müşteri"} kaydını müşteri listesinden silmek istiyor musunuz?`)) {
+        return;
+      }
+
+      if (!Array.isArray(db.hiddenCustomers)) db.hiddenCustomers = [];
+      if (!db.hiddenCustomers.includes(key)) {
+        db.hiddenCustomers.push(key);
+      }
+
+      if (Array.isArray(db.customers)) {
+        db.customers = db.customers.filter(c => getCustomerKey(c.name, c.phone) !== key);
+      }
+
+      if (db.notes && typeof db.notes === "object") {
+        Object.keys(db.notes).forEach(nk => {
+          if (getCustomerKey(nk, nk) === key || nk === key) {
+            delete db.notes[nk];
+          }
+        });
+      }
+
+      saveDB(true);
+      populateRegisteredCustomerSelect();
+      renderAdminCrm();
+      toast(`${name || "Müşteri"} kaydı listeden silindi.`);
     }
 
     function populateRegisteredCustomerSelect() {
@@ -2733,13 +2786,20 @@
       const arr = getAlphabeticalCustomers();
       document.getElementById("admCrmRows").innerHTML = arr.length ? arr.map(c => {
         const noteKey = c.phone || c.name;
-        const safeKey = String(noteKey).replace(/'/g, "\\'");
+        const safeNoteKey = String(noteKey).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const safeDelKey = String(c.key).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const safeName = String(c.name || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         return `
           <tr>
             <td><strong>${c.name}</strong></td>
             <td>${c.phone || "-"}</td>
             <td>${c.cnt}</td>
-            <td><input type="text" value="${db.notes[noteKey] || ''}" onchange="db.notes['${safeKey}']=this.value; saveDB();" placeholder="Boya / saç notu" /></td>
+            <td>
+              <div class="crm-note-cell">
+                <input type="text" value="${(db.notes[noteKey] || '').replace(/"/g, "&quot;")}" onchange="db.notes['${safeNoteKey}']=this.value; saveDB();" placeholder="Boya / saç notu" />
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteCustomerFromList('${safeDelKey}', '${safeName}')">Kaydı Sil</button>
+              </div>
+            </td>
           </tr>
         `;
       }).join("") : `<tr><td colspan="4" style="color:var(--muted);">Kayıtlı müşteri yok.</td></tr>`;
@@ -2962,12 +3022,6 @@
     }
 
     init();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
