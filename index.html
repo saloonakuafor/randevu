@@ -8,7 +8,7 @@
   <meta property="og:description" content="Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir • 7/24 Online Randevu" />
   <meta property="og:url" content="https://saloonakuafor.github.io/randevu/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" content="#C23B6B" />
+  <meta name="theme-color" content="#6E1B1B" />
 
   <style>
     :root {
@@ -17,26 +17,26 @@
       --bg-row: #FDF9F0;
       --bg-alt-row: #F7F1E3;
       --border: #E2D7C3;
-      --accent: #C23B6B;
-      --accent-bright: #D94A7C;
-      --accent-soft: #FCE8F0;
+      --accent: #6E1B1B;
+      --accent-bright: #8F2424;
+      --accent-soft: #F3E5E5;
       --text: #26211D;
       --muted: #6E655D;
       --danger: #C62828;
       --success: #1E7E4E;
       --warn: #B26A00;
-      --header-bg: #C23B6B;
-      --header-border: #8E1F47;
+      --header-bg: #6E1B1B;
+      --header-border: #531212;
       --header-text: #FFFFFF;
       --input-bg: #FFFFFF;
-      --primary-btn-bg: #C23B6B;
-      --primary-btn-hover: #B32D5E;
+      --primary-btn-bg: #6E1B1B;
+      --primary-btn-hover: #852222;
       --primary-btn-text: #FFFFFF;
-      --outline-btn-bg: rgba(255, 255, 255, 0.14);
-      --outline-btn-border: rgba(255, 255, 255, 0.65);
+      --outline-btn-bg: rgba(255, 255, 255, 0.12);
+      --outline-btn-border: rgba(255, 255, 255, 0.55);
       --outline-btn-text: #FFFFFF;
       --big-btn-bg: #FDF9F0;
-      --big-btn-hover-bg: #C23B6B;
+      --big-btn-hover-bg: #6E1B1B;
       --big-btn-hover-text: #FFFFFF;
       --pending-bg: #FFF4DC;
       --pending-border: #D99B26;
@@ -171,6 +171,74 @@
       align-items: center;
       flex-shrink: 0;
     }
+
+    .download-menu-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .download-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 155px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 6px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .download-dropdown.open {
+      display: flex;
+    }
+
+    .download-option-btn {
+      width: 100%;
+      background: var(--bg-row);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .download-option-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .install-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .install-step-item {
+      background: var(--bg-row);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
 
     @media (max-width: 460px) {
       .salon-title-wrap h1 { font-size: 13px; }
@@ -907,6 +975,19 @@
     </div>
     <div class="header-actions">
       <button id="btnToggleTheme" class="btn btn-outline-gold btn-sm" onclick="toggleTheme()">Koyu Tema</button>
+      <div class="download-menu-wrap" id="downloadMenuWrap">
+        <button id="btnOpenDownloadMenu" type="button" class="btn btn-outline-gold btn-sm" onclick="toggleDownloadMenu(event)">İndir &#9662;</button>
+        <div class="download-dropdown" id="downloadDropdown">
+          <button type="button" class="download-option-btn" onclick="startPlatformInstall('android')">
+            <span>Android</span>
+            <span style="font-size:10px; color:var(--muted);">Yükle</span>
+          </button>
+          <button type="button" class="download-option-btn" onclick="startPlatformInstall('ios')">
+            <span>iOS (iPhone)</span>
+            <span style="font-size:10px; color:var(--muted);">Ana Ekran</span>
+          </button>
+        </div>
+      </div>
       <button id="btnGoPublic" class="btn btn-outline-gold btn-sm hidden" onclick="switchView('public')">Ana Sayfa</button>
       <button id="btnGoAdmin" class="btn btn-outline-gold btn-sm hidden" onclick="switchView('admin')">Randevu</button>
       <button id="btnOpenLogin" class="btn btn-outline-gold btn-sm" onclick="openLogin()">Giriş</button>
@@ -1112,14 +1193,12 @@
 
     <div id="admStaffTab" class="info-card hidden">
       <h2>Yeni Personel Ekle</h2>
-      <div class="grid-3" style="margin-top:10px;">
+      <div class="grid-4" style="margin-top:10px;">
         <div class="field"><label>Personel Adı Soyadı</label><input type="text" id="newStaffName" placeholder="Örnek: Zeynep Kaya" /></div>
         <div class="field"><label>Telefon Numarası</label><input type="tel" id="newStaffPhone" placeholder="05XX XXX XX XX" /></div>
         <div class="field"><label>Görev / Unvan</label><input type="text" id="newStaffRole" value="Uzman Personel" /></div>
+        <div class="field"><label>Giriş Şifresi</label><input type="text" id="newStaffPass" value="1234" /></div>
       </div>
-      <p style="font-size:11px; color:var(--muted); margin-bottom:10px;">
-        Personel giriş şifreleri güvenlik için sunucudaki <strong>Script Properties (STAFF_PASS_JSON)</strong> üzerinden yönetilir.
-      </p>
       <button class="btn btn-gold" onclick="addNewStaffMember()">Personel Ekle</button>
 
       <div style="margin-top:22px;">
@@ -1284,6 +1363,22 @@
     </div>
   </div>
 
+  <!-- UYGULAMA İNDİRME / ANA EKRANA EKLEME MODALI -->
+  <div class="modal-backdrop" id="installGuideModal">
+    <div class="modal-panel" style="max-width:410px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 id="installModalTitle" style="color:var(--accent); font-size:17px;">Telefon Ekranına Ekle</h2>
+        <button type="button" class="btn btn-dark btn-sm" onclick="closeInstallModal()">Kapat</button>
+      </div>
+      <p id="installModalDesc" style="font-size:13px; color:var(--muted);"></p>
+      <div class="install-steps-list" id="installStepsList"></div>
+      <button type="button" id="btnTriggerNativeInstall" class="btn btn-gold hidden" style="width:100%; padding:11px; margin-bottom:8px;" onclick="triggerNativeAndroidInstall()">
+        Şimdi Telefon Ekranına Yükle
+      </button>
+      <button type="button" class="btn btn-dark" style="width:100%; padding:10px;" onclick="closeInstallModal()">Anladım</button>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <span>Tüm hakları Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaför'ü adına Murat Akbaş'a aittir.</span>
   </footer>
@@ -1416,11 +1511,10 @@
       return clean;
     }
 
-    // Güvenlik: Şifreler ön yüz kodunda tutulmaz; doğrulama Apps Script'te yapılır.
     const INITIAL_STAFF = [
-      { name: "Ayşe Akbaş", phone: "05412723688", role: "Kurucu", owner: true, services: ["ALL"] },
-      { name: "Aslı Ege", phone: "05422986526", role: "Bakım & Güzellik Uzmanı", owner: false, services: ["Manikür", "Pedikür", "Kalıcı Oje", "Protez Tırnak", "Profesyonel Makyaj", "Gelin Makyajı", "Kirpik Lifting", "Kaş Laminasyon", "Gelin Başı", "Kaş Alma", "Dudak Üstü", "Özel Gün Hazırlığı", "Yüz Ağda", "Kol Ağda", "Bacak Ağda", "Tüm Vücut Ağda", "Klasik Cilt Bakımı", "Derin Nemlendirme", "Canlandırıcı Bakım", "Bölgesel Lazer", "Tüm Vücut Lazer"] },
-      { name: "Ayşenur Karabaş", phone: "05541756337", role: "Saç & Renk Uzmanı", owner: false, services: ["Saç Kesimi", "Fön", "Saç Boyama", "Ombre / Balayaj", "Keratin Bakım", "Topuz", "Saç Bakımı"] }
+      { name: "Ayşe Akbaş", phone: "05412723688", role: "Kurucu", pass: "2973", owner: true, services: ["ALL"] },
+      { name: "Aslı Ege", phone: "05422986526", role: "Bakım & Güzellik Uzmanı", pass: "1234", owner: false, services: ["Manikür", "Pedikür", "Kalıcı Oje", "Protez Tırnak", "Profesyonel Makyaj", "Gelin Makyajı", "Kirpik Lifting", "Kaş Laminasyon", "Gelin Başı", "Kaş Alma", "Dudak Üstü", "Özel Gün Hazırlığı", "Yüz Ağda", "Kol Ağda", "Bacak Ağda", "Tüm Vücut Ağda", "Klasik Cilt Bakımı", "Derin Nemlendirme", "Canlandırıcı Bakım", "Bölgesel Lazer", "Tüm Vücut Lazer"] },
+      { name: "Ayşenur Karabaş", phone: "05541756337", role: "Saç & Renk Uzmanı", pass: "1234", owner: false, services: ["Saç Kesimi", "Fön", "Saç Boyama", "Ombre / Balayaj", "Keratin Bakım", "Topuz", "Saç Bakımı"] }
     ];
 
     const SLOTS = [
@@ -1524,7 +1618,6 @@
     const THEME_KEY = "SALOON_A_THEME";
     let db = loadDB();
     let activeStaff = null;
-    let activeStaffCreds = null;
     let activeCustomer = null;
     let chosenServiceObj = { name: "Saç Kesimi", duration: 60 };
     let chosenSlot = "";
@@ -1670,7 +1763,7 @@
       }
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute("content", mode === "dark" ? "#0E0E12" : "#C23B6B");
+        metaTheme.setAttribute("content", mode === "dark" ? "#0E0E12" : "#6E1B1B");
       }
       try {
         localStorage.setItem(THEME_KEY, mode);
@@ -1851,6 +1944,7 @@
             name: finalName,
             phone: finalPhone,
             role: item.role || (defMatch ? defMatch.role : "Uzman Personel"),
+            pass: String(item.pass || (defMatch ? defMatch.pass : "1234")),
             owner: Boolean(item.owner || (defMatch && defMatch.owner)),
             services: normServices
           });
@@ -1916,10 +2010,6 @@
       if (!Array.isArray(parsed.customers)) {
         parsed.customers = [];
       }
-      parsed.customers = parsed.customers.map(c => ({
-        name: String(c.name || "").trim(),
-        phone: normalizePhone(c.phone)
-      }));
       if (!Array.isArray(parsed.hiddenCustomers)) {
         parsed.hiddenCustomers = [];
       }
@@ -1936,6 +2026,13 @@
     }
 
     function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const norm = normalizeLoadedPayload(JSON.parse(raw));
+          if (norm) return norm;
+        }
+      } catch (e) {}
       return {
         staff: JSON.parse(JSON.stringify(INITIAL_STAFF)),
         popular: JSON.parse(JSON.stringify(DEFAULT_POPULAR)),
@@ -1950,17 +2047,17 @@
       };
     }
 
-    // Hassas müşteri/finans verisi tarayıcı localStorage'ına yazılmaz.
     function saveDB(skipRemotePush) {
       db.staff = sanitizeAndDedupeStaff(db.staff);
       db.socialLinks = sanitizeSocialLinks(db.socialLinks);
-      if (!skipRemotePush && activeStaff && activeStaffCreds) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      if (!skipRemotePush) {
         pushStateToSheets();
       }
     }
 
     async function pushStateToSheets() {
-      if (!SYNC_WEB_APP_URL || !activeStaffCreds) return;
+      if (!SYNC_WEB_APP_URL) return;
       try {
         await fetch(SYNC_WEB_APP_URL, {
           method: "POST",
@@ -1968,8 +2065,6 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "syncAll",
-            phone: activeStaffCreds.phone,
-            pass: activeStaffCreds.pass,
             data: db
           })
         });
@@ -1982,12 +2077,7 @@
       if (!SYNC_WEB_APP_URL || isRemoteSyncing) return;
       isRemoteSyncing = true;
       try {
-        const isAdminSession = Boolean(activeStaff && activeStaffCreds);
-        const queryUrl = isAdminSession
-          ? `${SYNC_WEB_APP_URL}?action=adminSync&phone=${encodeURIComponent(activeStaffCreds.phone)}&pass=${encodeURIComponent(activeStaffCreds.pass)}&t=${Date.now()}`
-          : `${SYNC_WEB_APP_URL}?action=public&t=${Date.now()}`;
-
-        const res = await fetch(queryUrl, {
+        const res = await fetch(`${SYNC_WEB_APP_URL}?t=${Date.now()}`, {
           method: "GET",
           cache: "no-store"
         });
@@ -1999,14 +2089,15 @@
           if (normalized) {
             normalized.hiddenCustomers = [...new Set([...(normalized.hiddenCustomers || []), ...localHidden])];
             db = normalized;
+            localStorage.setItem(STORE_KEY, JSON.stringify(db));
             refreshAllViewsAfterSync();
-            if (showFeedback) toast("Veriler Google E-Tablolar'dan güncellendi.");
+            if (showFeedback) toast("Ortak veriler Google E-Tablolar'dan güncellendi.");
           }
         } else if (showFeedback) {
           toast("Güncel veri kontrol edildi.");
         }
       } catch (err) {
-        if (showFeedback) toast("Bağlantı kontrol edilemedi.");
+        if (showFeedback) toast("Bağlantı kontrol edilemedi, yerel kayıt gösteriliyor.");
       } finally {
         isRemoteSyncing = false;
       }
@@ -2046,7 +2137,7 @@
       return cleanPhone || normalizeTr(name);
     }
 
-    function upsertCustomerRecord(name, phone) {
+    function upsertCustomerRecord(name, phone, pass) {
       const cleanName = String(name || "").trim();
       const cleanPhone = normalizePhone(phone);
       const key = getCustomerKey(cleanName, cleanPhone);
@@ -2059,10 +2150,12 @@
       if (existing) {
         existing.name = cleanName;
         existing.phone = cleanPhone;
+        if (pass) existing.pass = pass;
       } else {
         db.customers.push({
           name: cleanName,
-          phone: cleanPhone
+          phone: cleanPhone,
+          pass: pass || ""
         });
       }
     }
@@ -2129,7 +2222,7 @@
         });
       }
 
-      saveDB(false);
+      saveDB(true);
       populateRegisteredCustomerSelect();
       renderAdminCrm();
       toast(`${name || "Müşteri"} kaydı listeden silindi.`);
@@ -2272,10 +2365,7 @@
       } catch (e) {}
       applyTheme(savedTheme);
 
-      try {
-        localStorage.removeItem(STORE_KEY);
-      } catch (e) {}
-
+      saveDB(true);
       renderWelcomeSocialLinks();
       renderPublicWorkHours();
       renderPopular();
@@ -2450,7 +2540,7 @@
       renderModalSlots();
     }
 
-    async function submitCustomerBooking() {
+    function submitCustomerBooking() {
       const staff = document.getElementById("bkStaff").value;
       const date = document.getElementById("bkDate").value;
       const name = document.getElementById("bkName").value.trim();
@@ -2464,8 +2554,11 @@
         return;
       }
 
+      upsertCustomerRecord(name, phone, activeCustomer && normalizePhone(activeCustomer.phone) === phone ? activeCustomer.pass : "");
+
       const secretPrice = getServiceSecretPrice(chosenServiceObj.name);
-      const newAppt = {
+
+      db.appointments.push({
         id: "AP" + Date.now(),
         kind: "BOOKING",
         service: chosenServiceObj.name,
@@ -2478,34 +2571,9 @@
         note: "",
         price: secretPrice,
         status: "PENDING"
-      };
+      });
 
-      try {
-        const res = await fetch(SYNC_WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "createBooking",
-            booking: newAppt
-          })
-        });
-        const json = await res.json();
-        if (!json || !json.ok) {
-          if (json && json.error === "SLOT_TAKEN") {
-            toast("Bu saat az önce doldu, başka saat seçin.");
-            await pullStateFromSheets(false);
-            renderModalSlots();
-            return;
-          }
-          if (json && json.error === "RATE_LIMITED") {
-            toast("Çok sık istek gönderildi, lütfen birkaç saniye bekleyin.");
-            return;
-          }
-        }
-      } catch (e) {}
-
-      upsertCustomerRecord(name, phone);
-      db.appointments.push(newAppt);
+      saveDB();
       populateRegisteredCustomerSelect();
       if (!activeCustomer) {
         document.getElementById("bkName").value = "";
@@ -2606,10 +2674,11 @@
       if (phone.length < 10) { toast("Lütfen geçerli bir telefon numarası girin."); return; }
       if (!pass) { toast("Lütfen bir şifre belirleyin."); return; }
 
-      upsertCustomerRecord(name, phone);
-      activeCustomer = { name, phone };
+      upsertCustomerRecord(name, phone, pass);
+      saveDB();
+
+      activeCustomer = { name, phone, pass };
       activeStaff = null;
-      activeStaffCreds = null;
 
       document.getElementById("regFullName").value = "";
       document.getElementById("regPhone").value = "";
@@ -2623,7 +2692,7 @@
       toast("Kaydınız oluşturuldu ve giriş yapıldı.");
     }
 
-    async function doLogin() {
+    function doLogin() {
       const phone = normalizePhone(document.getElementById("loginPhone").value);
       const pass = document.getElementById("loginPass").value.trim();
 
@@ -2632,47 +2701,48 @@
         return;
       }
 
-      try {
-        const res = await fetch(SYNC_WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "verifyLogin",
-            phone: phone,
-            pass: pass
-          })
-        });
-        const json = await res.json();
+      const staffMatch = db.staff.find(x =>
+        normalizePhone(x.phone) === phone && String(x.pass) === pass
+      );
 
-        if (json && json.ok) {
-          activeStaffCreds = { phone: phone, pass: pass };
-          const staffInfo = json.staff || { name: "Personel", phone: phone, owner: false };
-          activeStaff = staffInfo;
-          activeCustomer = null;
+      if (staffMatch) {
+        activeStaff = staffMatch;
+        activeCustomer = null;
+        renderCustomerBanner();
+        closeLogin();
+        document.getElementById("topTitleText").textContent = staffMatch.name;
+        document.getElementById("btnOpenLogin").classList.add("hidden");
+        document.getElementById("btnDoLogout").classList.remove("hidden");
+        document.getElementById("btnGoPublic").classList.remove("hidden");
+        document.getElementById("btnGoAdmin").classList.remove("hidden");
 
-          if (json.data) {
-            const normalized = normalizeLoadedPayload(
-              typeof json.data === "string" ? JSON.parse(json.data) : json.data
-            );
-            if (normalized) db = normalized;
-          }
+        applyRoleVisibility();
+        switchView("admin");
+        renderAdminAll();
+        toast("Personel girişi başarılı.");
+        return;
+      }
 
-          renderCustomerBanner();
-          closeLogin();
-          document.getElementById("topTitleText").textContent = activeStaff.name;
-          document.getElementById("btnOpenLogin").classList.add("hidden");
-          document.getElementById("btnDoLogout").classList.remove("hidden");
-          document.getElementById("btnGoPublic").classList.remove("hidden");
-          document.getElementById("btnGoAdmin").classList.remove("hidden");
+      const custMatch = (Array.isArray(db.customers) ? db.customers : []).find(c =>
+        normalizePhone(c.phone) === phone && String(c.pass || "") === pass
+      );
 
-          applyRoleVisibility();
-          switchView("admin");
-          renderAdminAll();
-          toast("Personel girişi başarılı.");
-          return;
+      if (custMatch) {
+        activeCustomer = custMatch;
+        activeStaff = null;
+        closeLogin();
+        document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü`;
+        document.getElementById("btnOpenLogin").classList.remove("hidden");
+        document.getElementById("btnDoLogout").classList.add("hidden");
+        document.getElementById("btnGoPublic").classList.add("hidden");
+        document.getElementById("btnGoAdmin").classList.add("hidden");
+        if (custMatch.phone) {
+          document.getElementById("custQueryPhone").value = normalizePhone(custMatch.phone);
+          queryMyAppointments();
         }
-      } catch (e) {
-        toast("Sunucu doğrulaması sırasında bağlantı hatası oluştu.");
+        renderCustomerBanner();
+        switchView("public");
+        toast(`Hoş geldiniz, ${custMatch.name}.`);
         return;
       }
 
@@ -2708,7 +2778,6 @@
 
     function logout() {
       activeStaff = null;
-      activeStaffCreds = null;
       document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü`;
       document.getElementById("btnOpenLogin").classList.remove("hidden");
       document.getElementById("btnDoLogout").classList.add("hidden");
@@ -2717,7 +2786,6 @@
       applyRoleVisibility();
       renderCustomerBanner();
       switchView("public");
-      pullStateFromSheets(false);
     }
 
     function switchView(v) {
@@ -2841,10 +2909,9 @@
             const badgeClass = isPending ? "badge-pending" : "badge-booked";
             const badgeText = isPending ? "Onay Bekliyor" : "Kapalı";
             const noteSuffix = appt.note ? ` • Not: ${appt.note}` : "";
-            const customerText = appt.customer ? `${appt.customer} - ` : "";
             const label = appt.kind === "BLOCK"
               ? `Bloke (${appt.duration || 30} dk)`
-              : `${customerText}${appt.service} (${appt.duration || 30} dk)${noteSuffix}`;
+              : `${appt.customer} - ${appt.service} (${appt.duration || 30} dk)${noteSuffix}`;
 
             return `
               <div class="staff-slot-row ${rowClass}" onclick="inspectSlot('${appt.id}')">
@@ -2908,7 +2975,7 @@
         <p><strong>Tarih:</strong> ${appt.date}</p>
         <p><strong>Saatler:</strong> ${occSlots} (${appt.duration || 30} dk)</p>
         <p><strong>Durum:</strong> ${statusText}</p>
-        <p><strong>Müşteri:</strong> ${appt.kind === "BLOCK" ? "Kapalı Saat" : (appt.customer || "Kayıtlı Randevu")}</p>
+        <p><strong>Müşteri:</strong> ${appt.kind === "BLOCK" ? "Kapalı Saat" : appt.customer}</p>
         ${appt.phone ? `<p><strong>Telefon:</strong> ${appt.phone}</p>` : ""}
         <p><strong>Hizmet:</strong> ${appt.service}</p>
         ${noteLine}
@@ -2934,7 +3001,7 @@
       a.status = "CONFIRMED";
       const amt = a.price !== undefined ? Number(a.price) : getServiceSecretPrice(a.service);
       a.price = amt;
-      db.finance.push({ amount: amt, desc: (a.customer || "Müşteri") + " - " + a.service });
+      db.finance.push({ amount: amt, desc: a.customer + " - " + a.service });
       saveDB();
       renderAdminAll();
       toast("Randevu onaylandı.");
@@ -2972,7 +3039,7 @@
       if (!customer || phone.length < 10) { toast("Ad ve geçerli telefon girin."); return; }
       if (!canFitDuration(staff, date, time, duration)) { toast("Saat aralığı müsait değil."); return; }
 
-      upsertCustomerRecord(customer, phone);
+      upsertCustomerRecord(customer, phone, "");
       if (note) {
         const noteKey = phone || customer;
         if (!db.notes[noteKey]) {
@@ -3128,6 +3195,7 @@
       const name = canonicalStaffName(document.getElementById("newStaffName").value);
       const phone = normalizePhone(document.getElementById("newStaffPhone").value);
       const role = document.getElementById("newStaffRole").value.trim() || "Uzman Personel";
+      const pass = document.getElementById("newStaffPass").value.trim() || "1234";
       if (!name) { toast("Personel adını girin."); return; }
       if (phone.length < 10) { toast("Geçerli bir telefon numarası girin."); return; }
       if (db.staff.some(s => normalizePhone(s.phone) === phone || toAsciiKey(s.name) === toAsciiKey(name))) {
@@ -3138,6 +3206,7 @@
         name,
         phone,
         role,
+        pass,
         owner: false,
         services: ["Saç Kesimi", "Fön"]
       });
@@ -3208,7 +3277,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <strong style="color:var(--accent);">${st.name}</strong>
-                <span style="font-size:12px; color:var(--muted);"> - Tel: ${st.phone || "-"} &bull; ${st.role}</span>
+                <span style="font-size:12px; color:var(--muted);"> - Tel: ${st.phone || "-"} &bull; ${st.role} (Şifre: ${st.pass})</span>
               </div>
               <div style="display:flex; gap:6px; align-items:center;">
                 <button class="btn btn-gold btn-sm" onclick="saveStaffServices(${stIdx})">Yetkileri Kaydet</button>
@@ -3244,7 +3313,126 @@
       toast("Gider işlendi.");
     }
 
+    let deferredInstallPrompt = null;
+
+    function setupPwaManifestAndIcons() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0E0E12"/><rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="#D4AF37" stroke-width="14"/><text x="256" y="250" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="88" fill="#F4D56D">SALOON A</text><text x="256" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="40" fill="#F5F2EA">RANDEVU</text></svg>`;
+      const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+
+      const appleTouch = document.createElement("link");
+      appleTouch.rel = "apple-touch-icon";
+      appleTouch.href = iconDataUrl;
+      document.head.appendChild(appleTouch);
+
+      const appleCapable = document.createElement("meta");
+      appleCapable.name = "apple-mobile-web-app-capable";
+      appleCapable.content = "yes";
+      document.head.appendChild(appleCapable);
+
+      const appleTitle = document.createElement("meta");
+      appleTitle.name = "apple-mobile-web-app-title";
+      appleTitle.content = "Saloon A";
+      document.head.appendChild(appleTitle);
+
+      const baseAppUrl = window.location.href.split("#")[0].split("?")[0] + "?app=1";
+      const manifestObj = {
+        name: "Saloon A® Bayan Kuaförü Randevu",
+        short_name: "Saloon A®",
+        start_url: baseAppUrl,
+        display: "standalone",
+        background_color: "#0B0B0E",
+        theme_color: "#6E1B1B",
+        icons: [
+          { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml" },
+          { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml" }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function toggleDownloadMenu(ev) {
+      if (ev) ev.stopPropagation();
+      const dd = document.getElementById("downloadDropdown");
+      if (dd) dd.classList.toggle("open");
+    }
+
+    function closeDownloadMenu() {
+      const dd = document.getElementById("downloadDropdown");
+      if (dd) dd.classList.remove("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("downloadMenuWrap");
+      if (wrap && !wrap.contains(e.target)) {
+        closeDownloadMenu();
+      }
+    });
+
+    function closeInstallModal() {
+      const modal = document.getElementById("installGuideModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    async function triggerNativeAndroidInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      closeInstallModal();
+      if (choice && choice.outcome === "accepted") {
+        toast("Saloon A® telefon ekranınıza ekleniyor.");
+      }
+    }
+
+    function startPlatformInstall(platform) {
+      closeDownloadMenu();
+      const titleEl = document.getElementById("installModalTitle");
+      const descEl = document.getElementById("installModalDesc");
+      const stepsEl = document.getElementById("installStepsList");
+      const nativeBtn = document.getElementById("btnTriggerNativeInstall");
+
+      if (platform === "android") {
+        if (deferredInstallPrompt) {
+          triggerNativeAndroidInstall();
+          return;
+        }
+        titleEl.textContent = "Android Telefon Ekranına İndir";
+        descEl.textContent = "Saloon A® randevu sistemini uygulama olarak ana ekranınıza ekleyip tek dokunuşla giriş yapabilirsiniz:";
+        stepsEl.innerHTML = `
+          <div class="install-step-item"><strong>1. Adım:</strong> Chrome tarayıcısının sağ üst köşesindeki <strong>&#8942; (Üç Nokta)</strong> menüsüne dokunun.</div>
+          <div class="install-step-item"><strong>2. Adım:</strong> Açılan menüden <strong>"Ana ekrana ekle"</strong> veya <strong>"Uygulamayı yükle"</strong> seçeneğine basın.</div>
+          <div class="install-step-item"><strong>3. Adım:</strong> Onayladığınızda <strong>Saloon A®</strong> simgesi telefon ekranınıza iner; tıkladığınızda doğrudan randevu sistemi açılır.</div>
+        `;
+        if (nativeBtn) nativeBtn.classList.add("hidden");
+      } else {
+        titleEl.textContent = "iOS (iPhone / iPad) Ana Ekrana Ekle";
+        descEl.textContent = "Apple cihazlarda uygulamayı Safari üzerinden ana ekranınıza ekleyerek tek dokunuşla randevu sistemine girebilirsiniz:";
+        stepsEl.innerHTML = `
+          <div class="install-step-item"><strong>1. Adım:</strong> Sayfayı <strong>Safari</strong> tarayıcısında açın ve ekranın alt ortasındaki <strong>Paylaş (yukarı oklu kare)</strong> simgesine dokunun.</div>
+          <div class="install-step-item"><strong>2. Adım:</strong> Açılan menüyü aşağı kaydırıp <strong>"Ana Ekrana Ekle"</strong> seçeneğine basın.</div>
+          <div class="install-step-item"><strong>3. Adım:</strong> Sağ üstteki <strong>"Ekle"</strong> butonuna dokunun; <strong>Saloon A®</strong> simgesi telefon ekranınıza yerleşir ve tıkladığınızda doğrudan randevu ekranını açar.</div>
+        `;
+        if (nativeBtn) nativeBtn.classList.add("hidden");
+      }
+
+      document.getElementById("installGuideModal").classList.add("open");
+    }
+
+    setupPwaManifestAndIcons();
     init();
+    if (new URLSearchParams(window.location.search).get("app") === "1") {
+      enterSalonSite();
+    }
   </script>
 </body>
 </html>
