@@ -170,6 +170,16 @@
       text-overflow: ellipsis;
     }
 
+    body[data-theme="dark"] .salon-title-wrap h1.staff-active-title {
+      color: #F5F2EA;
+      font-weight: 600;
+    }
+
+    body:not([data-theme="dark"]) .salon-title-wrap h1.staff-active-title {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
     .header-actions {
       display: flex;
       gap: 6px;
@@ -1206,12 +1216,12 @@
 
       <div class="field">
         <label>Adınız Soyadınız *</label>
-        <input type="text" id="bkName" placeholder="Adınız Soyadınız" />
+        <input type="text" id="bkName" placeholder="Adınız Soyadınız" required />
       </div>
 
       <div class="field">
         <label>Telefon Numaranız *</label>
-        <input type="tel" id="bkPhone" placeholder="05XX XXX XX XX" />
+        <input type="tel" id="bkPhone" placeholder="05XX XXX XX XX" required />
       </div>
 
       <button class="btn btn-gold" style="width:100%; padding:12px;" onclick="submitCustomerBooking()">
@@ -1299,6 +1309,24 @@
     const STAFF_SESSION_KEY = "SALOON_A_STAFF_SESSION";
     let isRemoteSyncing = false;
 
+    function getStaffDisplayName(staffObj) {
+      if (!staffObj) return "";
+      const raw = staffObj.name || staffObj.ad || staffObj.fullName || "";
+      return canonicalStaffName(raw) || "Personel";
+    }
+
+    function updateHeaderTitleForUser() {
+      const titleEl = document.getElementById("topTitleText");
+      if (!titleEl) return;
+      if (activeStaff) {
+        titleEl.textContent = getStaffDisplayName(activeStaff);
+        titleEl.classList.add("staff-active-title");
+      } else {
+        titleEl.innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü`;
+        titleEl.classList.remove("staff-active-title");
+      }
+    }
+
     function createSalonIconDataUrl(size) {
       try {
         const canvas = document.createElement("canvas");
@@ -1306,11 +1334,9 @@
         canvas.height = size;
         const ctx = canvas.getContext("2d");
 
-        // Koyu siyah zemin
         ctx.fillStyle = "#0B0B0E";
         ctx.fillRect(0, 0, size, size);
 
-        // Altın çerçeve
         const inset = Math.round(size * 0.08);
         const radius = Math.round(size * 0.14);
         ctx.strokeStyle = "#D4AF37";
@@ -1323,14 +1349,12 @@
         }
         ctx.stroke();
 
-        // SALOON A başlığı
         ctx.fillStyle = "#F4D56D";
         ctx.font = `800 ${Math.round(size * 0.13)}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText("SALOON A", size / 2, size * 0.44);
 
-        // RANDEVU alt yazısı
         ctx.fillStyle = "#D4AF37";
         ctx.font = `600 ${Math.round(size * 0.052)}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillText("RANDEVU", size / 2, size * 0.59);
@@ -1496,7 +1520,7 @@
       const clean = String(name || "").trim();
       const key = toAsciiKey(clean);
       if (key === "ayse akbas" || key === "ayse akbas ") return "Ayşe Akbaş";
-      if (key === "ayse karabas") return "Ayşenur Karabaş";
+      if (key === "ayse karabas" || key === "aysenur karabas") return "Ayşenur Karabaş";
       if (key === "asli ege") return "Aslı Ege";
       return clean;
     }
@@ -1755,6 +1779,7 @@
       if (metaTheme) {
         metaTheme.setAttribute("content", mode === "dark" ? "#0E0E12" : "#C23B6B");
       }
+      updateHeaderTitleForUser();
       try {
         localStorage.setItem(THEME_KEY, mode);
       } catch (e) {}
@@ -1915,7 +1940,7 @@
       const mergedMap = new Map();
 
       const addOrMerge = (item) => {
-        const canonName = canonicalStaffName(item.name);
+        const canonName = canonicalStaffName(item.name || item.ad || item.fullName || "");
         const cleanPhone = normalizePhone(item.phone);
         const defMatch = INITIAL_STAFF.find(d =>
           toAsciiKey(d.name) === toAsciiKey(canonName) ||
@@ -1985,6 +2010,7 @@
         parsed.appointments = parsed.appointments.map(a => ({
           ...a,
           staff: canonicalStaffName(a.staff),
+          customer: String(a.customer || a.customerName || a.name || "").trim(),
           service: a.kind === "BLOCK" ? "Saat Kapandı" : normalizeServiceNameTr(a.service)
         }));
       }
@@ -2359,7 +2385,7 @@
 
         activeStaff = match;
         activeCustomer = null;
-        document.getElementById("topTitleText").textContent = match.name;
+        updateHeaderTitleForUser();
         document.getElementById("btnOpenLogin").classList.add("hidden");
         document.getElementById("btnDoLogout").classList.remove("hidden");
         document.getElementById("btnGoPublic").classList.remove("hidden");
@@ -2563,11 +2589,25 @@
     function submitCustomerBooking() {
       const staff = document.getElementById("bkStaff").value;
       const date = document.getElementById("bkDate").value;
-      const name = document.getElementById("bkName").value.trim();
-      const phone = normalizePhone(document.getElementById("bkPhone").value);
+      const nameInput = document.getElementById("bkName");
+      const phoneInput = document.getElementById("bkPhone");
+      const name = nameInput.value.trim();
+      const phone = normalizePhone(phoneInput.value);
 
-      if (!chosenSlot) { toast("Lütfen uygun bir saat seçin."); return; }
-      if (!name || phone.length < 10) { toast("Ad soyad ve telefon numarasını girin."); return; }
+      if (!name) {
+        toast("Lütfen adınızı ve soyadınızı yazın.");
+        nameInput.focus();
+        return;
+      }
+      if (!phone || phone.length < 10) {
+        toast("Lütfen geçerli bir telefon numarası yazın (05XX...).");
+        phoneInput.focus();
+        return;
+      }
+      if (!chosenSlot) {
+        toast("Lütfen uygun bir saat seçin.");
+        return;
+      }
       if (!canFitDuration(staff, date, chosenSlot, chosenServiceObj.duration)) {
         toast("Seçilen saat veya devamındaki süre dolu/geçmiş.");
         renderModalSlots();
@@ -2596,7 +2636,8 @@
       saveDB();
       populateRegisteredCustomerSelect();
       if (!activeCustomer) {
-        document.getElementById("bkName").value = "";
+        nameInput.value = "";
+        phoneInput.value = "";
       }
       document.getElementById("custQueryPhone").value = phone;
       closeBookModal();
@@ -2733,7 +2774,7 @@
         } catch (e) {}
         renderCustomerBanner();
         closeLogin();
-        document.getElementById("topTitleText").textContent = staffMatch.name;
+        updateHeaderTitleForUser();
         document.getElementById("btnOpenLogin").classList.add("hidden");
         document.getElementById("btnDoLogout").classList.remove("hidden");
         document.getElementById("btnGoPublic").classList.remove("hidden");
@@ -2754,7 +2795,7 @@
         activeCustomer = custMatch;
         activeStaff = null;
         closeLogin();
-        document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü`;
+        updateHeaderTitleForUser();
         document.getElementById("btnOpenLogin").classList.remove("hidden");
         document.getElementById("btnDoLogout").classList.add("hidden");
         document.getElementById("btnGoPublic").classList.add("hidden");
@@ -2804,7 +2845,7 @@
       try {
         localStorage.removeItem(STAFF_SESSION_KEY);
       } catch (e) {}
-      document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü`;
+      updateHeaderTitleForUser();
       document.getElementById("btnOpenLogin").classList.remove("hidden");
       document.getElementById("btnDoLogout").classList.add("hidden");
       document.getElementById("btnGoPublic").classList.add("hidden");
@@ -2819,6 +2860,7 @@
         document.getElementById("welcomeView").classList.add("hidden");
         document.getElementById("publicView").classList.add("hidden");
         document.getElementById("adminView").classList.remove("hidden");
+        updateHeaderTitleForUser();
         applyRoleVisibility();
         renderAdminAll();
       } else {
@@ -2884,6 +2926,7 @@
     }
 
     function renderAdminAll() {
+      updateHeaderTitleForUser();
       const today = todayStr();
       const listToday = db.appointments.filter(a => a.date === today && a.kind === "BOOKING" && a.status !== "CANCELLED" && a.status !== "REJECTED");
       const pendingCount = db.appointments.filter(a => a.kind === "BOOKING" && a.status === "PENDING").length;
@@ -2935,9 +2978,10 @@
             const badgeClass = isPending ? "badge-pending" : "badge-booked";
             const badgeText = isPending ? "Onay Bekliyor" : "Kapalı";
             const noteSuffix = appt.note ? ` • Not: ${appt.note}` : "";
+            const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
             const label = appt.kind === "BLOCK"
               ? `Bloke (${appt.duration || 30} dk)`
-              : `${appt.customer} - ${appt.service} (${appt.duration || 30} dk)${noteSuffix}`;
+              : `${safeCustomer} - ${appt.service} (${appt.duration || 30} dk)${noteSuffix}`;
 
             return `
               <div class="staff-slot-row ${rowClass}" onclick="inspectSlot('${appt.id}')">
@@ -2995,13 +3039,14 @@
       const noteLine = appt.note ? `<p><strong>Not:</strong> ${appt.note}</p>` : "";
       const occSlots = getOccupiedSlotsForAppt(appt).join(", ");
       const statusText = appt.status === "PENDING" ? "Onay Bekliyor" : (appt.kind === "BLOCK" ? "Bloke" : "Onaylandı");
+      const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
 
       document.getElementById("slotDetailBody").innerHTML = `
         <p><strong>Personel:</strong> ${appt.staff}</p>
         <p><strong>Tarih:</strong> ${appt.date}</p>
         <p><strong>Saatler:</strong> ${occSlots} (${appt.duration || 30} dk)</p>
         <p><strong>Durum:</strong> ${statusText}</p>
-        <p><strong>Müşteri:</strong> ${appt.kind === "BLOCK" ? "Kapalı Saat" : appt.customer}</p>
+        <p><strong>Müşteri:</strong> ${appt.kind === "BLOCK" ? "Kapalı Saat" : safeCustomer}</p>
         ${appt.phone ? `<p><strong>Telefon:</strong> ${appt.phone}</p>` : ""}
         <p><strong>Hizmet:</strong> ${appt.service}</p>
         ${noteLine}
@@ -3027,7 +3072,8 @@
       a.status = "CONFIRMED";
       const amt = a.price !== undefined ? Number(a.price) : getServiceSecretPrice(a.service);
       a.price = amt;
-      db.finance.push({ amount: amt, desc: a.customer + " - " + a.service });
+      const safeCustomer = String(a.customer || a.customerName || a.name || "Müşteri").trim() || "Müşteri";
+      db.finance.push({ amount: amt, desc: safeCustomer + " - " + a.service });
       saveDB();
       renderAdminAll();
       toast("Randevu onaylandı.");
