@@ -1296,6 +1296,7 @@
 
   <script>
     const SYNC_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzJOVG1ZXtfBJJb4H820ptUJvWqtEtvE3uZwrGiM-ZYJX8gytS_EByHmt1tWorczmke/exec";
+    const STAFF_SESSION_KEY = "SALOON_A_STAFF_SESSION";
     let isRemoteSyncing = false;
 
     function createSalonIconDataUrl(size) {
@@ -2110,6 +2111,7 @@
         queryMyAppointments();
       }
       if (activeStaff) {
+        restoreStaffSession(true);
         renderAdminAll();
       }
     }
@@ -2348,6 +2350,32 @@
       }).join("");
     }
 
+    function restoreStaffSession(silentRefresh) {
+      try {
+        const savedPhone = normalizePhone(localStorage.getItem(STAFF_SESSION_KEY) || "");
+        if (!savedPhone) return false;
+        const match = db.staff.find(s => normalizePhone(s.phone) === savedPhone);
+        if (!match) return false;
+
+        activeStaff = match;
+        activeCustomer = null;
+        document.getElementById("topTitleText").textContent = match.name;
+        document.getElementById("btnOpenLogin").classList.add("hidden");
+        document.getElementById("btnDoLogout").classList.remove("hidden");
+        document.getElementById("btnGoPublic").classList.remove("hidden");
+        document.getElementById("btnGoAdmin").classList.remove("hidden");
+        renderCustomerBanner();
+        applyRoleVisibility();
+        if (!silentRefresh) {
+          switchView("admin");
+          renderAdminAll();
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function init() {
       let savedTheme = "dark";
       try {
@@ -2375,6 +2403,8 @@
       renderStaffServicesEditor();
       renderAdminWorkHoursEditor();
       renderAdminSocialEditor();
+
+      restoreStaffSession(false);
 
       pullStateFromSheets(false);
       setInterval(() => pullStateFromSheets(false), 30000);
@@ -2698,6 +2728,9 @@
       if (staffMatch) {
         activeStaff = staffMatch;
         activeCustomer = null;
+        try {
+          localStorage.setItem(STAFF_SESSION_KEY, normalizePhone(staffMatch.phone));
+        } catch (e) {}
         renderCustomerBanner();
         closeLogin();
         document.getElementById("topTitleText").textContent = staffMatch.name;
@@ -2768,6 +2801,9 @@
 
     function logout() {
       activeStaff = null;
+      try {
+        localStorage.removeItem(STAFF_SESSION_KEY);
+      } catch (e) {}
       document.getElementById("topTitleText").innerHTML = `Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü`;
       document.getElementById("btnOpenLogin").classList.remove("hidden");
       document.getElementById("btnDoLogout").classList.add("hidden");
@@ -3087,6 +3123,29 @@
       }).join("") : `<tr><td colspan="4" style="color:var(--muted);">Kayıtlı müşteri yok.</td></tr>`;
     }
 
+    function deleteServiceItem(isPop, catIdx, itemIdx) {
+      if (!isOwnerUser()) return;
+      const targetList = isPop
+        ? db.popular
+        : (db.categories[catIdx] ? db.categories[catIdx].items : null);
+      if (!Array.isArray(targetList) || !targetList[itemIdx]) return;
+
+      const srvName = targetList[itemIdx].name || "Bu hizmet";
+      if (!confirm(`"${srvName}" hizmetini silmek istediğinize emin misiniz?`)) {
+        return;
+      }
+
+      targetList.splice(itemIdx, 1);
+      saveDB();
+      renderPopular();
+      renderCategories();
+      renderAdminServiceDurationAccordion();
+      renderStaffServicesEditor();
+      populateAdminStaffAndServiceSelects();
+      renderAdminTimeSelect();
+      toast(`"${srvName}" silindi.`);
+    }
+
     function renderAdminServiceDurationAccordion() {
       if (!isOwnerUser()) return;
       const wrap = document.getElementById("adminServiceDurationAccordion");
@@ -3112,6 +3171,7 @@
                 <input type="number" id="${priceId}" class="price-input" value="${currentPrice}" min="0" step="50" title="Gizli Ücret (TL)" />
                 <span style="font-size:12px; color:var(--muted);">TL</span>
                 <button class="btn btn-gold btn-sm" onclick="updateServiceDuration(${grp.isPop}, ${grp.catIdx}, ${itemIdx}, '${durId}', '${priceId}')">Kaydet</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteServiceItem(${grp.isPop}, ${grp.catIdx}, ${itemIdx})">Sil</button>
               </div>
             </div>
           `;
