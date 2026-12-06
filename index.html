@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Saloon A®" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Saloon A® Bayan Kuaförü | Online Randevu</title>
   <meta property="og:title" content="Saloon A® Bayan Kuaförü | Online Randevu" />
   <meta property="og:description" content="Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir • 7/24 Online Randevu" />
-  <meta property="og:url" content="https://saloonakuafor.github.io/randevu/" />
+  <meta property="og:url" content="https://saloona.com.tr/randevu/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" content="#6E1B1B" />
+  <meta name="theme-color" content="#C23B6B" />
+  <link id="dynamicManifestLink" rel="manifest" />
+  <link id="dynamicAppleIconLink" rel="apple-touch-icon" />
 
   <style>
     :root {
@@ -17,26 +23,26 @@
       --bg-row: #FDF9F0;
       --bg-alt-row: #F7F1E3;
       --border: #E2D7C3;
-      --accent: #6E1B1B;
-      --accent-bright: #8F2424;
-      --accent-soft: #F3E5E5;
+      --accent: #C23B6B;
+      --accent-bright: #D94A7C;
+      --accent-soft: #FCE8F0;
       --text: #26211D;
       --muted: #6E655D;
       --danger: #C62828;
       --success: #1E7E4E;
       --warn: #B26A00;
-      --header-bg: #6E1B1B;
-      --header-border: #531212;
+      --header-bg: #C23B6B;
+      --header-border: #8E1F47;
       --header-text: #FFFFFF;
       --input-bg: #FFFFFF;
-      --primary-btn-bg: #6E1B1B;
-      --primary-btn-hover: #852222;
+      --primary-btn-bg: #C23B6B;
+      --primary-btn-hover: #B32D5E;
       --primary-btn-text: #FFFFFF;
-      --outline-btn-bg: rgba(255, 255, 255, 0.12);
-      --outline-btn-border: rgba(255, 255, 255, 0.55);
+      --outline-btn-bg: rgba(255, 255, 255, 0.14);
+      --outline-btn-border: rgba(255, 255, 255, 0.65);
       --outline-btn-text: #FFFFFF;
       --big-btn-bg: #FDF9F0;
-      --big-btn-hover-bg: #6E1B1B;
+      --big-btn-hover-bg: #C23B6B;
       --big-btn-hover-text: #FFFFFF;
       --pending-bg: #FFF4DC;
       --pending-border: #D99B26;
@@ -172,77 +178,11 @@
       flex-shrink: 0;
     }
 
-    .download-menu-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .download-dropdown {
-      position: absolute;
-      top: calc(100% + 6px);
-      right: 0;
-      min-width: 155px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 8px;
-      padding: 6px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-      z-index: 120;
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .download-dropdown.open {
-      display: flex;
-    }
-
-    .download-option-btn {
-      width: 100%;
-      background: var(--bg-row);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-      transition: background 0.16s ease, border-color 0.16s ease;
-    }
-
-    .download-option-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .install-steps-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .install-step-item {
-      background: var(--bg-row);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      padding: 9px 11px;
-      font-size: 13px;
-      color: var(--text);
-    }
-
-
-    @media (max-width: 460px) {
-      .salon-title-wrap h1 { font-size: 13px; }
-      .header-actions .btn-sm { padding: 5px 8px; font-size: 11px; }
+    @media (max-width: 480px) {
+      .top-header { padding: 9px 10px; gap: 6px; }
+      .salon-title-wrap h1 { font-size: 12.5px; }
+      .header-actions { gap: 4px; }
+      .header-actions .btn-sm { padding: 5px 7px; font-size: 10.5px; }
     }
 
     .btn {
@@ -269,6 +209,55 @@
     .btn-danger { background: rgba(198, 40, 40, 0.16); border: 1px solid rgba(198, 40, 40, 0.45); color: var(--danger); }
     .btn-success { background: rgba(30, 126, 78, 0.16); border: 1px solid rgba(30, 126, 78, 0.45); color: var(--success); }
     .btn-sm { padding: 5px 10px; font-size: 11px; }
+
+    .platform-choice-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .platform-choice-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--bg-row);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .platform-choice-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-bright);
+    }
+
+    .install-guide-box {
+      background: var(--bg-row);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .install-guide-box ol {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .install-guide-box li {
+      margin-bottom: 4px;
+    }
 
     .page-wrap { max-width: 680px; width: 100%; margin: 0 auto; padding: 16px 12px 48px; }
 
@@ -974,24 +963,12 @@
       <h1 id="topTitleText">Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaförü</h1>
     </div>
     <div class="header-actions">
-      <button id="btnToggleTheme" class="btn btn-outline-gold btn-sm" onclick="toggleTheme()">Koyu Tema</button>
-      <div class="download-menu-wrap" id="downloadMenuWrap">
-        <button id="btnOpenDownloadMenu" type="button" class="btn btn-outline-gold btn-sm" onclick="toggleDownloadMenu(event)">İndir &#9662;</button>
-        <div class="download-dropdown" id="downloadDropdown">
-          <button type="button" class="download-option-btn" onclick="startPlatformInstall('android')">
-            <span>Android</span>
-            <span style="font-size:10px; color:var(--muted);">Yükle</span>
-          </button>
-          <button type="button" class="download-option-btn" onclick="startPlatformInstall('ios')">
-            <span>iOS (iPhone)</span>
-            <span style="font-size:10px; color:var(--muted);">Ana Ekran</span>
-          </button>
-        </div>
-      </div>
-      <button id="btnGoPublic" class="btn btn-outline-gold btn-sm hidden" onclick="switchView('public')">Ana Sayfa</button>
-      <button id="btnGoAdmin" class="btn btn-outline-gold btn-sm hidden" onclick="switchView('admin')">Randevu</button>
-      <button id="btnOpenLogin" class="btn btn-outline-gold btn-sm" onclick="openLogin()">Giriş</button>
-      <button id="btnDoLogout" class="btn btn-danger btn-sm hidden" onclick="logout()">Çıkış</button>
+      <button id="btnOpenDownload" type="button" class="btn btn-outline-gold btn-sm" onclick="openDownloadModal()">İndir</button>
+      <button id="btnToggleTheme" type="button" class="btn btn-outline-gold btn-sm" onclick="toggleTheme()">Koyu Tema</button>
+      <button id="btnGoPublic" type="button" class="btn btn-outline-gold btn-sm hidden" onclick="switchView('public')">Ana Sayfa</button>
+      <button id="btnGoAdmin" type="button" class="btn btn-outline-gold btn-sm hidden" onclick="switchView('admin')">Randevu</button>
+      <button id="btnOpenLogin" type="button" class="btn btn-outline-gold btn-sm" onclick="openLogin()">Giriş</button>
+      <button id="btnDoLogout" type="button" class="btn btn-danger btn-sm hidden" onclick="logout()">Çıkış</button>
     </div>
   </header>
 
@@ -1058,7 +1035,7 @@
         <h2>Randevularım</h2>
         <div style="display:flex; gap:8px; margin-top:8px;">
           <input type="tel" id="custQueryPhone" placeholder="Telefon numaranız (05XX...)" />
-          <button class="btn btn-gold" onclick="queryMyAppointments()">Sorgula</button>
+          <button type="button" class="btn btn-gold" onclick="queryMyAppointments()">Sorgula</button>
         </div>
         <div id="custQueryResult" style="margin-top:10px;"></div>
       </div>
@@ -1110,7 +1087,7 @@
         <div class="field"><label>Telefon</label><input type="tel" id="inPhone" /></div>
         <div class="field"><label>Not (Kapora / Özel Durum)</label><input type="text" id="inNote" placeholder="Örnek: 500 TL kapora alındı, özel boya..." /></div>
       </div>
-      <button class="btn btn-gold" onclick="saveAdminBooking()">Randevuyu Ekle</button>
+      <button type="button" class="btn btn-gold" onclick="saveAdminBooking()">Randevuyu Ekle</button>
     </div>
 
     <div id="admCrm" class="info-card hidden">
@@ -1180,7 +1157,7 @@
         <div class="field"><label>Süre (Dakika)</label><input type="number" id="newSrvDur" value="60" min="15" step="15" /></div>
         <div class="field"><label>Gizli Ücret (TL - Sadece Kasa)</label><input type="number" id="newSrvPrice" value="600" min="0" step="50" /></div>
       </div>
-      <button class="btn btn-gold" onclick="addNewService()">Hizmeti Kaydet</button>
+      <button type="button" class="btn btn-gold" onclick="addNewService()">Hizmeti Kaydet</button>
 
       <div style="margin-top:20px;">
         <h2>Başlık, Hizmet Süreleri ve Gizli Ücretler</h2>
@@ -1199,7 +1176,7 @@
         <div class="field"><label>Görev / Unvan</label><input type="text" id="newStaffRole" value="Uzman Personel" /></div>
         <div class="field"><label>Giriş Şifresi</label><input type="text" id="newStaffPass" value="1234" /></div>
       </div>
-      <button class="btn btn-gold" onclick="addNewStaffMember()">Personel Ekle</button>
+      <button type="button" class="btn btn-gold" onclick="addNewStaffMember()">Personel Ekle</button>
 
       <div style="margin-top:22px;">
         <h2>Personel Hizmet Yetkileri</h2>
@@ -1219,13 +1196,13 @@
       </div>
       <div class="field"><label>Gider / Masraf Ekle (TL)</label><input type="number" id="expAmt" placeholder="0" /></div>
       <div class="field"><label>Gider Açıklaması</label><input type="text" id="expDesc" placeholder="Boya / sarf malzeme" /></div>
-      <button class="btn btn-danger" onclick="addExpense()">Gider İşle</button>
+      <button type="button" class="btn btn-danger" onclick="addExpense()">Gider İşle</button>
     </div>
 
     <div id="admHours" class="info-card hidden">
       <h2>Çalışma Saatleri Ayarları</h2>
       <div class="work-hours-list" id="adminWorkHoursEditor"></div>
-      <button class="btn btn-gold" style="margin-top:14px;" onclick="saveWorkHours()">Çalışma Saatlerini Kaydet</button>
+      <button type="button" class="btn btn-gold" style="margin-top:14px;" onclick="saveWorkHours()">Çalışma Saatlerini Kaydet</button>
     </div>
 
     <div id="admSocial" class="info-card hidden">
@@ -1251,12 +1228,38 @@
     </div>
   </section>
 
+  <!-- ANA EKRANA EKLE (ANDROID / IOS) MODALI -->
+  <div class="modal-backdrop" id="downloadModal">
+    <div class="modal-panel" style="max-width:410px; text-align:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="color:var(--accent); font-size:17px;">Ana Ekrana Ekle</h2>
+        <button type="button" class="btn btn-dark btn-sm" onclick="closeDownloadModal()">Kapat</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">
+        Sayfayı telefon ana ekranınıza uygulama kısayolu olarak eklemek için cihazınızı seçin:
+      </p>
+
+      <div class="platform-choice-stack">
+        <button type="button" class="platform-choice-btn" onclick="selectHomeScreenPlatform('android')">
+          <span>Android (Ana Ekrana Ekle)</span>
+          <span style="font-size:11px; color:var(--accent);">Seç &rsaquo;</span>
+        </button>
+        <button type="button" class="platform-choice-btn" onclick="selectHomeScreenPlatform('ios')">
+          <span>iOS / iPhone (Ana Ekrana Ekle)</span>
+          <span style="font-size:11px; color:var(--accent);">Seç &rsaquo;</span>
+        </button>
+      </div>
+
+      <div id="homeScreenGuideBox" class="install-guide-box hidden"></div>
+    </div>
+  </div>
+
   <!-- CUSTOMER BOOKING MODAL -->
   <div class="modal-backdrop" id="bookModal">
     <div class="modal-panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 style="color:var(--accent); font-size:17px;">Randevu Al</h2>
-        <button class="btn btn-dark btn-sm" onclick="closeBookModal()">Kapat</button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="closeBookModal()">Kapat</button>
       </div>
 
       <div class="field">
@@ -1289,7 +1292,7 @@
         <input type="tel" id="bkPhone" placeholder="05XX XXX XX XX" />
       </div>
 
-      <button class="btn btn-gold" style="width:100%; padding:12px;" onclick="submitCustomerBooking()">
+      <button type="button" class="btn btn-gold" style="width:100%; padding:12px;" onclick="submitCustomerBooking()">
         ONAYA GÖNDER
       </button>
     </div>
@@ -1300,7 +1303,7 @@
     <div class="modal-panel" style="max-width:420px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 style="color:var(--accent); font-size:16px;">Randevu / Saat Detayı</h2>
-        <button class="btn btn-dark btn-sm" onclick="closeSlotDetail()">Kapat</button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="closeSlotDetail()">Kapat</button>
       </div>
       <div id="slotDetailBody" style="font-size:13px; margin-bottom:14px;"></div>
       <div id="slotDetailActions" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
@@ -1312,7 +1315,7 @@
     <div class="modal-panel" style="max-width:390px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 id="authModalTitle" style="color:var(--accent); font-size:17px;">Giriş</h2>
-        <button class="btn btn-dark btn-sm" onclick="closeLogin()">X</button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="closeLogin()">X</button>
       </div>
 
       <div id="loginFormBox">
@@ -1324,7 +1327,7 @@
           <label>Şifre</label>
           <input type="password" id="loginPass" placeholder="Şifreniz" onkeydown="if(event.key==='Enter') doLogin()" />
         </div>
-        <button class="btn btn-gold" style="width:100%; padding:10px;" onclick="doLogin()">GİRİŞ YAP</button>
+        <button type="button" class="btn btn-gold" style="width:100%; padding:10px;" onclick="doLogin()">GİRİŞ YAP</button>
 
         <div class="auth-footer-actions">
           <button type="button" class="auth-link-btn" onclick="switchAuthMode('register')">
@@ -1349,7 +1352,7 @@
           <label>Şifre *</label>
           <input type="password" id="regPass" placeholder="Şifre belirleyin" onkeydown="if(event.key==='Enter') doCustomerRegister()" />
         </div>
-        <button class="btn btn-gold" style="width:100%; padding:10px;" onclick="doCustomerRegister()">KAYIT OL</button>
+        <button type="button" class="btn btn-gold" style="width:100%; padding:10px;" onclick="doCustomerRegister()">KAYIT OL</button>
 
         <div class="auth-footer-actions">
           <button type="button" class="auth-link-btn" onclick="switchAuthMode('login')">
@@ -1363,22 +1366,6 @@
     </div>
   </div>
 
-  <!-- UYGULAMA İNDİRME / ANA EKRANA EKLEME MODALI -->
-  <div class="modal-backdrop" id="installGuideModal">
-    <div class="modal-panel" style="max-width:410px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 id="installModalTitle" style="color:var(--accent); font-size:17px;">Telefon Ekranına Ekle</h2>
-        <button type="button" class="btn btn-dark btn-sm" onclick="closeInstallModal()">Kapat</button>
-      </div>
-      <p id="installModalDesc" style="font-size:13px; color:var(--muted);"></p>
-      <div class="install-steps-list" id="installStepsList"></div>
-      <button type="button" id="btnTriggerNativeInstall" class="btn btn-gold hidden" style="width:100%; padding:11px; margin-bottom:8px;" onclick="triggerNativeAndroidInstall()">
-        Şimdi Telefon Ekranına Yükle
-      </button>
-      <button type="button" class="btn btn-dark" style="width:100%; padding:10px;" onclick="closeInstallModal()">Anladım</button>
-    </div>
-  </div>
-
   <footer class="site-footer">
     <span>Tüm hakları Saloon A<span class="reg-mark-inline">®</span> Bayan Kuaför'ü adına Murat Akbaş'a aittir.</span>
   </footer>
@@ -1388,6 +1375,125 @@
   <script>
     const SYNC_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzJOVG1ZXtfBJJb4H820ptUJvWqtEtvE3uZwrGiM-ZYJX8gytS_EByHmt1tWorczmke/exec";
     let isRemoteSyncing = false;
+    let deferredInstallPrompt = null;
+
+    function createAppIconDataUrl(size) {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#C23B6B";
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, Math.round(size * 0.22));
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = `800 ${Math.round(size * 0.42)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("A", size / 2, size * 0.53);
+        return canvas.toDataURL("image/png");
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function setupDynamicManifestAndIcons() {
+      const icon192 = createAppIconDataUrl(192);
+      const icon512 = createAppIconDataUrl(512);
+      const appleLink = document.getElementById("dynamicAppleIconLink");
+      if (appleLink && icon192) appleLink.href = icon192;
+
+      const manifestLink = document.getElementById("dynamicManifestLink");
+      if (!manifestLink) return;
+      const manifestObj = {
+        name: "Saloon A® Bayan Kuaförü",
+        short_name: "Saloon A®",
+        start_url: window.location.href,
+        scope: "./",
+        display: "standalone",
+        background_color: "#F6F1E7",
+        theme_color: "#C23B6B",
+        icons: [
+          ...(icon192 ? [{ src: icon192, sizes: "192x192", type: "image/png" }] : []),
+          ...(icon512 ? [{ src: icon512, sizes: "512x512", type: "image/png" }] : [])
+        ]
+      };
+      try {
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        manifestLink.href = URL.createObjectURL(blob);
+      } catch (e) {}
+    }
+
+    setupDynamicManifestAndIcons();
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function openDownloadModal() {
+      const guide = document.getElementById("homeScreenGuideBox");
+      if (guide) guide.classList.add("hidden");
+      document.getElementById("downloadModal")?.classList.add("open");
+    }
+
+    function closeDownloadModal() {
+      document.getElementById("downloadModal")?.classList.remove("open");
+    }
+
+    async function selectHomeScreenPlatform(platform) {
+      setupDynamicManifestAndIcons();
+
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          closeDownloadModal();
+          if (choice && choice.outcome === "accepted") {
+            toast("Ana ekrana eklendi.");
+          } else {
+            toast("Ana ekrana ekleme işlemi kapatıldı.");
+          }
+          return;
+        } catch (err) {}
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Saloon A® Bayan Kuaförü",
+            text: "Saloon A® Bayan Kuaförü | Online Randevu",
+            url: window.location.href
+          });
+          closeDownloadModal();
+          toast("Ana ekrana ekleme / paylaşım menüsü açıldı.");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            closeDownloadModal();
+            return;
+          }
+        }
+      }
+
+      try {
+        const shortcutUrl = window.location.href;
+        const shortcutTitle = "Saloon A® Bayan Kuaförü";
+        const htmlContent = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${shortcutTitle}</title><meta http-equiv="refresh" content="0;url=${shortcutUrl}"></head><body><a href="${shortcutUrl}">${shortcutTitle}</a></body></html>`;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = platform === "ios" ? "SaloonA-iOS.html" : "SaloonA-Android.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (e) {}
+
+      closeDownloadModal();
+      toast(platform === "ios" ? "iOS kısayolu eklendi / indirildi." : "Android kısayolu eklendi / indirildi.");
+    }
 
     const DEFAULT_SOCIAL_LINKS = {
       instagram1: "saloonakuafor",
@@ -1763,7 +1869,7 @@
       }
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute("content", mode === "dark" ? "#0E0E12" : "#6E1B1B");
+        metaTheme.setAttribute("content", mode === "dark" ? "#0E0E12" : "#C23B6B");
       }
       try {
         localStorage.setItem(THEME_KEY, mode);
@@ -3313,126 +3419,7 @@
       toast("Gider işlendi.");
     }
 
-    let deferredInstallPrompt = null;
-
-    function setupPwaManifestAndIcons() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0E0E12"/><rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="#D4AF37" stroke-width="14"/><text x="256" y="250" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="88" fill="#F4D56D">SALOON A</text><text x="256" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-weight="600" font-size="40" fill="#F5F2EA">RANDEVU</text></svg>`;
-      const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
-
-      const appleTouch = document.createElement("link");
-      appleTouch.rel = "apple-touch-icon";
-      appleTouch.href = iconDataUrl;
-      document.head.appendChild(appleTouch);
-
-      const appleCapable = document.createElement("meta");
-      appleCapable.name = "apple-mobile-web-app-capable";
-      appleCapable.content = "yes";
-      document.head.appendChild(appleCapable);
-
-      const appleTitle = document.createElement("meta");
-      appleTitle.name = "apple-mobile-web-app-title";
-      appleTitle.content = "Saloon A";
-      document.head.appendChild(appleTitle);
-
-      const baseAppUrl = window.location.href.split("#")[0].split("?")[0] + "?app=1";
-      const manifestObj = {
-        name: "Saloon A® Bayan Kuaförü Randevu",
-        short_name: "Saloon A®",
-        start_url: baseAppUrl,
-        display: "standalone",
-        background_color: "#0B0B0E",
-        theme_color: "#6E1B1B",
-        icons: [
-          { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml" },
-          { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml" }
-        ]
-      };
-
-      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-      const manifestLink = document.createElement("link");
-      manifestLink.rel = "manifest";
-      manifestLink.href = URL.createObjectURL(manifestBlob);
-      document.head.appendChild(manifestLink);
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
-
-    function toggleDownloadMenu(ev) {
-      if (ev) ev.stopPropagation();
-      const dd = document.getElementById("downloadDropdown");
-      if (dd) dd.classList.toggle("open");
-    }
-
-    function closeDownloadMenu() {
-      const dd = document.getElementById("downloadDropdown");
-      if (dd) dd.classList.remove("open");
-    }
-
-    document.addEventListener("click", (e) => {
-      const wrap = document.getElementById("downloadMenuWrap");
-      if (wrap && !wrap.contains(e.target)) {
-        closeDownloadMenu();
-      }
-    });
-
-    function closeInstallModal() {
-      const modal = document.getElementById("installGuideModal");
-      if (modal) modal.classList.remove("open");
-    }
-
-    async function triggerNativeAndroidInstall() {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      closeInstallModal();
-      if (choice && choice.outcome === "accepted") {
-        toast("Saloon A® telefon ekranınıza ekleniyor.");
-      }
-    }
-
-    function startPlatformInstall(platform) {
-      closeDownloadMenu();
-      const titleEl = document.getElementById("installModalTitle");
-      const descEl = document.getElementById("installModalDesc");
-      const stepsEl = document.getElementById("installStepsList");
-      const nativeBtn = document.getElementById("btnTriggerNativeInstall");
-
-      if (platform === "android") {
-        if (deferredInstallPrompt) {
-          triggerNativeAndroidInstall();
-          return;
-        }
-        titleEl.textContent = "Android Telefon Ekranına İndir";
-        descEl.textContent = "Saloon A® randevu sistemini uygulama olarak ana ekranınıza ekleyip tek dokunuşla giriş yapabilirsiniz:";
-        stepsEl.innerHTML = `
-          <div class="install-step-item"><strong>1. Adım:</strong> Chrome tarayıcısının sağ üst köşesindeki <strong>&#8942; (Üç Nokta)</strong> menüsüne dokunun.</div>
-          <div class="install-step-item"><strong>2. Adım:</strong> Açılan menüden <strong>"Ana ekrana ekle"</strong> veya <strong>"Uygulamayı yükle"</strong> seçeneğine basın.</div>
-          <div class="install-step-item"><strong>3. Adım:</strong> Onayladığınızda <strong>Saloon A®</strong> simgesi telefon ekranınıza iner; tıkladığınızda doğrudan randevu sistemi açılır.</div>
-        `;
-        if (nativeBtn) nativeBtn.classList.add("hidden");
-      } else {
-        titleEl.textContent = "iOS (iPhone / iPad) Ana Ekrana Ekle";
-        descEl.textContent = "Apple cihazlarda uygulamayı Safari üzerinden ana ekranınıza ekleyerek tek dokunuşla randevu sistemine girebilirsiniz:";
-        stepsEl.innerHTML = `
-          <div class="install-step-item"><strong>1. Adım:</strong> Sayfayı <strong>Safari</strong> tarayıcısında açın ve ekranın alt ortasındaki <strong>Paylaş (yukarı oklu kare)</strong> simgesine dokunun.</div>
-          <div class="install-step-item"><strong>2. Adım:</strong> Açılan menüyü aşağı kaydırıp <strong>"Ana Ekrana Ekle"</strong> seçeneğine basın.</div>
-          <div class="install-step-item"><strong>3. Adım:</strong> Sağ üstteki <strong>"Ekle"</strong> butonuna dokunun; <strong>Saloon A®</strong> simgesi telefon ekranınıza yerleşir ve tıkladığınızda doğrudan randevu ekranını açar.</div>
-        `;
-        if (nativeBtn) nativeBtn.classList.add("hidden");
-      }
-
-      document.getElementById("installGuideModal").classList.add("open");
-    }
-
-    setupPwaManifestAndIcons();
     init();
-    if (new URLSearchParams(window.location.search).get("app") === "1") {
-      enterSalonSite();
-    }
   </script>
 </body>
 </html>
