@@ -623,6 +623,12 @@
     body[data-theme="dark"] .badge-booked { color: #FF9A9A; }
     .badge-past { background: var(--past-badge-bg); color: var(--past-badge-text); }
 
+    .conflict-line-sep {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -663,6 +669,32 @@
     }
 
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    .detail-box-section {
+      background: var(--bg-row);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-top: 10px;
+    }
+
+    .detail-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    body[data-theme="dark"] .detail-box-title { color: var(--accent-bright); }
+
+    .conflict-card-item {
+      background: var(--bg-row);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
 
     .crm-note-cell {
       display: flex;
@@ -930,7 +962,6 @@
     </div>
   </header>
 
-  <!-- ==================== ÖN KARŞILAMA SAYFASI ==================== -->
   <section id="welcomeView" class="welcome-wrap">
     <div class="welcome-card">
       <div class="welcome-brand">SALOON A<span class="reg-mark">®</span></div>
@@ -943,7 +974,6 @@
     </div>
   </section>
 
-  <!-- ==================== ANA SAYFA VİTRİN ==================== -->
   <main id="publicView" class="hidden">
     <div class="page-wrap">
       <div id="activeCustomerBanner" class="customer-banner hidden">
@@ -1000,7 +1030,6 @@
     </div>
   </main>
 
-  <!-- ==================== RANDEVU PANELİ ==================== -->
   <section id="adminView" class="admin-wrap hidden">
     <nav class="admin-nav">
       <button class="admin-tab active" data-tab="admBlockSystem" onclick="showAdminTab('admBlockSystem', this)">Saloon A<span class="reg-mark-inline">®</span> Randevu Sistemi</button>
@@ -1188,7 +1217,6 @@
     </div>
   </section>
 
-  <!-- CUSTOMER BOOKING MODAL -->
   <div class="modal-backdrop" id="bookModal">
     <div class="modal-panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -1232,9 +1260,8 @@
     </div>
   </div>
 
-  <!-- SLOT DETAIL / APPROVAL MODAL -->
   <div class="modal-backdrop" id="slotDetailModal">
-    <div class="modal-panel" style="max-width:420px;">
+    <div class="modal-panel" style="max-width:450px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 style="color:var(--accent); font-size:16px;">Randevu / Saat Detayı</h2>
         <button class="btn btn-dark btn-sm" onclick="closeSlotDetail()">Kapat</button>
@@ -1244,7 +1271,6 @@
     </div>
   </div>
 
-  <!-- GİRİŞ & KAYIT MODALI -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal-panel" style="max-width:390px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -1318,6 +1344,8 @@
 
     function isAutoRefreshPausedNow() {
       if (isAddApptAutoRefreshPaused) return true;
+      const detailModalOpen = Boolean(document.getElementById("slotDetailModal")?.classList.contains("open"));
+      if (detailModalOpen) return true;
       const adminVisible = !document.getElementById("adminView")?.classList.contains("hidden");
       const addApptVisible = !document.getElementById("admAddAppt")?.classList.contains("hidden");
       return Boolean(adminVisible && addApptVisible);
@@ -1539,7 +1567,6 @@
       return clean;
     }
 
-    // Güvenlik notu: Personel şifreleri ön yüz kodunda tutulmaz; sunucu tarafındaki Google Apps Script üzerinden doğrulanır.
     const INITIAL_STAFF = [
       { name: "Ayşe Akbaş", phone: "05412723688", role: "Kurucu", owner: true, services: ["ALL"] },
       { name: "Aslı Ege", phone: "05422986526", role: "Bakım & Güzellik Uzmanı", owner: false, services: ["Manikür", "Pedikür", "Kalıcı Oje", "Protez Tırnak", "Profesyonel Makyaj", "Gelin Makyajı", "Kirpik Lifting", "Kaş Laminasyon", "Gelin Başı", "Kaş Alma", "Dudak Üstü", "Özel Gün Hazırlığı", "Yüz Ağda", "Kol Ağda", "Bacak Ağda", "Tüm Vücut Ağda", "Klasik Cilt Bakımı", "Derin Nemlendirme", "Canlandırıcı Bakım", "Bölgesel Lazer", "Tüm Vücut Lazer"] },
@@ -1726,7 +1753,7 @@
         items.push(`
           <a class="welcome-social-btn" href="https://instagram.com/${encodeURIComponent(soc.instagram1)}" target="_blank" rel="noopener">
             ${igSvg}
-            <span>@${soc.instagram1}</span>
+            <span>@${escapeHtmlAttr(soc.instagram1)}</span>
           </a>
         `);
       }
@@ -1735,7 +1762,7 @@
         items.push(`
           <a class="welcome-social-btn" href="https://instagram.com/${encodeURIComponent(soc.instagram2)}" target="_blank" rel="noopener">
             ${igSvg}
-            <span>@${soc.instagram2}</span>
+            <span>@${escapeHtmlAttr(soc.instagram2)}</span>
           </a>
         `);
       }
@@ -1746,7 +1773,7 @@
         items.push(`
           <a class="welcome-social-btn" href="https://wa.me/${waDigits}" target="_blank" rel="noopener">
             ${waSvg}
-            <span>${displayPhone}</span>
+            <span>${escapeHtmlAttr(displayPhone)}</span>
           </a>
         `);
       }
@@ -1787,6 +1814,21 @@
 
     function normalizeTr(str) {
       return String(str || "").trim().toLocaleLowerCase("tr");
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function escapeJsSingleQuote(str) {
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'");
     }
 
     function applyTheme(theme) {
@@ -1884,12 +1926,31 @@
       return slotToMinutes(slotStr) <= nowMins;
     }
 
+    function getAllServiceCatalog() {
+      const map = new Map();
+      const registerItem = (it) => {
+        const cleanName = normalizeServiceNameTr(it?.name);
+        if (!cleanName) return;
+        const key = normalizeTr(cleanName);
+        if (!map.has(key)) {
+          map.set(key, {
+            name: cleanName,
+            duration: Number(it?.duration) || 30,
+            price: it?.price !== undefined && it?.price !== null && it?.price !== ""
+              ? Math.max(0, Number(it.price) || 0)
+              : 600
+          });
+        }
+      };
+      (Array.isArray(db.popular) ? db.popular : []).forEach(registerItem);
+      (Array.isArray(db.categories) ? db.categories : []).forEach(c => {
+        (Array.isArray(c.items) ? c.items : []).forEach(registerItem);
+      });
+      return Array.from(map.values());
+    }
+
     function getAllServiceNames() {
-      const names = [
-        ...db.popular.map(x => x.name),
-        ...db.categories.flatMap(c => c.items.map(x => x.name))
-      ];
-      return [...new Set(names)];
+      return getAllServiceCatalog().map(x => x.name);
     }
 
     function getEligibleStaffForService(serviceName) {
@@ -1938,13 +1999,18 @@
       return res;
     }
 
-    function findCoveringAppt(staff, date, slot) {
+    function findCoveringAppts(staff, date, slot) {
       const staffCanon = canonicalStaffName(staff);
-      return db.appointments.find(a => {
+      return db.appointments.filter(a => {
         if (canonicalStaffName(a.staff) !== staffCanon || a.date !== date) return false;
         if (a.status === "REJECTED" || a.status === "CANCELLED") return false;
         return getOccupiedSlotsForAppt(a).includes(slot);
-      }) || null;
+      });
+    }
+
+    function findCoveringAppt(staff, date, slot) {
+      const list = findCoveringAppts(staff, date, slot);
+      return list[0] || null;
     }
 
     function canFitDuration(staff, date, startSlot, durationMins) {
@@ -1955,7 +2021,7 @@
       for (let i = 0; i < spanCount; i++) {
         const s = SLOTS[startIdx + i];
         if (isPastTimeForDate(date, s)) return false;
-        if (findCoveringAppt(staff, date, s)) return false;
+        if (findCoveringAppts(staff, date, s).length > 0) return false;
       }
       return true;
     }
@@ -2035,7 +2101,8 @@
           ...a,
           staff: canonicalStaffName(a.staff),
           customer: String(a.customer || a.customerName || a.name || "").trim(),
-          service: a.kind === "BLOCK" ? "Saat Kapandı" : normalizeServiceNameTr(a.service)
+          service: a.kind === "BLOCK" ? "Saat Kapandı" : normalizeServiceNameTr(a.service),
+          note: String(a.note || "").trim()
         }));
       }
     }
@@ -2118,7 +2185,9 @@
       db.staff = sanitizeAndDedupeStaff(db.staff);
       db.socialLinks = sanitizeSocialLinks(db.socialLinks);
       markLocalMutation();
-      localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      } catch (e) {}
       if (!skipRemotePush) {
         pushStateToSheets();
       }
@@ -2190,7 +2259,9 @@
           if (normalized) {
             normalized.hiddenCustomers = [...new Set([...(normalized.hiddenCustomers || []), ...localHidden])];
             db = normalized;
-            localStorage.setItem(STORE_KEY, JSON.stringify(db));
+            try {
+              localStorage.setItem(STORE_KEY, JSON.stringify(db));
+            } catch (e) {}
             refreshAllViewsAfterSync();
             if (showFeedback) toast("Ortak veriler Google E-Tablolar'dan güncellendi.");
           }
@@ -2228,6 +2299,7 @@
 
     function toast(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(window._t);
@@ -2335,7 +2407,7 @@
       if (!sel) return;
       const list = getAlphabeticalCustomers();
       sel.innerHTML = `<option value="">-- Kayıtlı Müşteriden Seç --</option>` + list.map(c =>
-        `<option value="${encodeURIComponent(c.name)}|${encodeURIComponent(c.phone)}">${c.name}${c.phone ? " (" + c.phone + ")" : ""}</option>`
+        `<option value="${encodeURIComponent(c.name)}|${encodeURIComponent(c.phone)}">${escapeHtmlAttr(c.name)}${c.phone ? " (" + escapeHtmlAttr(c.phone) + ")" : ""}</option>`
       ).join("");
     }
 
@@ -2408,12 +2480,18 @@
 
       const countsMap = new Map();
       matchingAppts.forEach(a => {
-        const srvName = normalizeServiceNameTr(a.service || "Belirtilmemiş İşlem");
-        const key = normalizeTr(srvName);
-        if (!countsMap.has(key)) {
-          countsMap.set(key, { name: srvName, count: 0 });
-        }
-        countsMap.get(key).count += 1;
+        const parts = String(a.service || "Belirtilmemiş İşlem")
+          .split("+")
+          .map(x => normalizeServiceNameTr(x))
+          .filter(Boolean);
+        const listToCount = parts.length ? parts : ["Belirtilmemiş İşlem"];
+        listToCount.forEach(srvName => {
+          const key = normalizeTr(srvName);
+          if (!countsMap.has(key)) {
+            countsMap.set(key, { name: srvName, count: 0 });
+          }
+          countsMap.get(key).count += 1;
+        });
       });
 
       const sortedStats = Array.from(countsMap.values()).sort((a, b) => {
@@ -2421,8 +2499,8 @@
         return a.name.localeCompare(b.name, "tr", { sensitivity: "base" });
       });
 
-      const totalCount = matchingAppts.length;
-      const topService = sortedStats[0] ? `${sortedStats[0].name} (${sortedStats[0].count})` : "-";
+      const totalCount = sortedStats.reduce((acc, item) => acc + item.count, 0);
+      const topService = sortedStats[0] ? `${escapeHtmlAttr(sortedStats[0].name)} (${sortedStats[0].count})` : "-";
 
       summaryBox.innerHTML = `
         <div class="kpi-box">
@@ -2447,7 +2525,7 @@
         return `
           <tr>
             <td><strong>${idx + 1}</strong></td>
-            <td><strong>${item.name}</strong></td>
+            <td><strong>${escapeHtmlAttr(item.name)}</strong></td>
             <td><strong>${item.count}</strong></td>
             <td>%${pct}</td>
             <td>
@@ -2530,9 +2608,9 @@
       const hoursList = Array.isArray(db.workHours) ? db.workHours : DEFAULT_WORK_HOURS;
       table.innerHTML = hoursList.map(h => {
         if (h.closed) {
-          return `<tr><td>${h.day}</td><td class="closed-hour-text">Kapalı</td></tr>`;
+          return `<tr><td>${escapeHtmlAttr(h.day)}</td><td class="closed-hour-text">Kapalı</td></tr>`;
         }
-        return `<tr><td>${h.day}</td><td>${h.open}-${h.close}</td></tr>`;
+        return `<tr><td>${escapeHtmlAttr(h.day)}</td><td>${escapeHtmlAttr(h.open)}-${escapeHtmlAttr(h.close)}</td></tr>`;
       }).join("");
     }
 
@@ -2544,15 +2622,15 @@
 
       wrap.innerHTML = hoursList.map((h, idx) => `
         <div class="work-day-row">
-          <div class="work-day-name">${h.day}</div>
+          <div class="work-day-name">${escapeHtmlAttr(h.day)}</div>
           <div class="work-day-controls">
             <select id="wh_status_${idx}" onchange="toggleWorkDayInputs(${idx})">
               <option value="OPEN" ${!h.closed ? "selected" : ""}>Açık</option>
               <option value="CLOSED" ${h.closed ? "selected" : ""}>Kapalı</option>
             </select>
-            <input type="time" id="wh_open_${idx}" value="${h.open || '09:00'}" ${h.closed ? "disabled" : ""} />
+            <input type="time" id="wh_open_${idx}" value="${escapeHtmlAttr(h.open || '09:00')}" ${h.closed ? "disabled" : ""} />
             <span style="font-size:12px; color:var(--muted);">-</span>
-            <input type="time" id="wh_close_${idx}" value="${h.close || '19:30'}" ${h.closed ? "disabled" : ""} />
+            <input type="time" id="wh_close_${idx}" value="${escapeHtmlAttr(h.close || '19:30')}" ${h.closed ? "disabled" : ""} />
           </div>
         </div>
       `).join("");
@@ -2590,10 +2668,10 @@
       box.innerHTML = db.popular.map(srv => `
         <div class="service-row">
           <div>
-            <div class="service-row-title">${srv.name}</div>
-            <div class="service-row-sub">Süre: ${srv.duration} dk</div>
+            <div class="service-row-title">${escapeHtmlAttr(srv.name)}</div>
+            <div class="service-row-sub">Süre: ${Number(srv.duration) || 30} dk</div>
           </div>
-          <button class="randevu-btn" onclick="openBookingFor('${srv.name.replace(/'/g, "\\'")}', ${srv.duration})">Randevu al</button>
+          <button class="randevu-btn" onclick="openBookingFor('${escapeJsSingleQuote(srv.name)}', ${Number(srv.duration) || 30})">Randevu al</button>
         </div>
       `).join("");
     }
@@ -2610,17 +2688,17 @@
       box.innerHTML = db.categories.map((cat, idx) => `
         <div>
           <div class="section-bar" onclick="toggleCat(${idx})">
-            <span>${cat.name}</span>
+            <span>${escapeHtmlAttr(cat.name)}</span>
             <span style="font-size:12px;">+</span>
           </div>
           <div class="service-list-box ${idx === 0 ? '' : 'hidden'}" id="catBody_${idx}">
             ${cat.items.map(item => `
               <div class="service-row">
                 <div>
-                  <div class="service-row-title">${item.name}</div>
-                  <div class="service-row-sub">Süre: ${item.duration} dk</div>
+                  <div class="service-row-title">${escapeHtmlAttr(item.name)}</div>
+                  <div class="service-row-sub">Süre: ${Number(item.duration) || 30} dk</div>
                 </div>
-                <button class="randevu-btn" onclick="openBookingFor('${item.name.replace(/'/g, "\\'")}', ${item.duration})">Randevu al</button>
+                <button class="randevu-btn" onclick="openBookingFor('${escapeJsSingleQuote(item.name)}', ${Number(item.duration) || 30})">Randevu al</button>
               </div>
             `).join("")}
           </div>
@@ -2642,8 +2720,8 @@
       const eligible = getEligibleStaffForService(cleanName);
       const staffSel = document.getElementById("bkStaff");
       staffSel.innerHTML = eligible.length
-        ? eligible.map(s => `<option value="${s.name}">${s.name}</option>`).join("")
-        : db.staff.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
+        ? eligible.map(s => `<option value="${escapeHtmlAttr(s.name)}">${escapeHtmlAttr(s.name)}</option>`).join("")
+        : db.staff.map(s => `<option value="${escapeHtmlAttr(s.name)}">${escapeHtmlAttr(s.name)}</option>`).join("");
 
       if (activeCustomer) {
         document.getElementById("bkName").value = activeCustomer.name || "";
@@ -2753,10 +2831,10 @@
         return `
           <div class="service-row" style="border:1px solid var(--border); border-radius:6px; margin-bottom:6px;">
             <div>
-              <div class="service-row-title">${a.date} - ${a.time} (${a.staff}) [${stLabel}]</div>
-              <div class="service-row-sub">${a.service} (${a.duration || 30} dk)</div>
+              <div class="service-row-title">${escapeHtmlAttr(a.date)} - ${escapeHtmlAttr(a.time)} (${escapeHtmlAttr(a.staff)}) [${stLabel}]</div>
+              <div class="service-row-sub">${escapeHtmlAttr(a.service)} (${Number(a.duration) || 30} dk)</div>
             </div>
-            <button class="btn btn-danger btn-sm" onclick="cancelAppt('${a.id}')">İptal</button>
+            <button class="btn btn-danger btn-sm" onclick="cancelAppt('${escapeJsSingleQuote(a.id)}')">İptal</button>
           </div>
         `;
       }).join("");
@@ -3041,14 +3119,14 @@
     }
 
     function populateAdminStaffAndServiceSelects() {
-      document.getElementById("inStaff").innerHTML = db.staff.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
+      document.getElementById("inStaff").innerHTML = db.staff.map(s => `<option value="${escapeHtmlAttr(s.name)}">${escapeHtmlAttr(s.name)}</option>`).join("");
       const sel = document.getElementById("inServiceSelect");
       const allSrv = [
         ...db.popular.map(x => `${x.name} (${x.duration} dk)`),
         ...db.categories.flatMap(c => c.items.map(x => `${x.name} (${x.duration} dk)`))
       ];
       const unique = [...new Set(allSrv)];
-      sel.innerHTML = unique.map(label => `<option value="${label}">${label}</option>`).join("");
+      sel.innerHTML = unique.map(label => `<option value="${escapeHtmlAttr(label)}">${escapeHtmlAttr(label)}</option>`).join("");
     }
 
     function renderAdminTimeSelect() {
@@ -3093,6 +3171,15 @@
       }
     }
 
+    function formatApptSummaryLine(appt) {
+      const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
+      const noteSuffix = appt.note ? ` • Not: ${escapeHtmlAttr(appt.note)}` : "";
+      if (appt.kind === "BLOCK") {
+        return `Bloke (${Number(appt.duration) || 30} dk)`;
+      }
+      return `${escapeHtmlAttr(safeCustomer)} - ${escapeHtmlAttr(appt.service)} (${Number(appt.duration) || 30} dk)${noteSuffix}`;
+    }
+
     function renderStaffMatrix() {
       const date = document.getElementById("admDatePick").value || todayStr();
       const grid = document.getElementById("staffMatrixGrid");
@@ -3101,9 +3188,9 @@
         const staff = st.name;
         const rowsHtml = SLOTS.map(slot => {
           const past = isPastTimeForDate(date, slot);
-          const appt = findCoveringAppt(staff, date, slot);
+          const apptsHere = findCoveringAppts(staff, date, slot);
 
-          if (past && !appt) {
+          if (past && apptsHere.length === 0) {
             return `
               <div class="staff-slot-row past-slot">
                 <strong>${slot}</strong>
@@ -3112,22 +3199,29 @@
             `;
           }
 
-          if (appt) {
-            const isPending = appt.status === "PENDING";
-            const rowClass = isPending ? "pending-slot" : "closed-slot";
-            const badgeClass = isPending ? "badge-pending" : "badge-booked";
-            const badgeText = isPending ? "Onay Bekliyor" : "Kapalı";
-            const noteSuffix = appt.note ? ` • Not: ${appt.note}` : "";
-            const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
-            const label = appt.kind === "BLOCK"
-              ? `Bloke (${appt.duration || 30} dk)`
-              : `${safeCustomer} - ${appt.service} (${appt.duration || 30} dk)${noteSuffix}`;
+          if (apptsHere.length > 0) {
+            const hasPending = apptsHere.some(a => a.status === "PENDING");
+            const rowClass = hasPending ? "pending-slot" : "closed-slot";
+            const badgeClass = hasPending ? "badge-pending" : "badge-booked";
+            const badgeText = apptsHere.length > 1
+              ? "Çakışma"
+              : (hasPending ? "Onay Bekliyor" : "Kapalı");
+
+            const linesHtml = apptsHere.map((appt, idx) => `
+              <div class="${idx > 0 ? "conflict-line-sep" : ""}" style="font-size:11px;">
+                ${formatApptSummaryLine(appt)}
+              </div>
+            `).join("");
+
+            const clickHandler = apptsHere.length > 1
+              ? `openConflictSlotModal('${escapeJsSingleQuote(staff)}', '${escapeJsSingleQuote(date)}', '${slot}')`
+              : `inspectSlot('${escapeJsSingleQuote(apptsHere[0].id)}')`;
 
             return `
-              <div class="staff-slot-row ${rowClass}" onclick="inspectSlot('${appt.id}')">
+              <div class="staff-slot-row ${rowClass}" onclick="${clickHandler}">
                 <div>
                   <strong>${slot}</strong>
-                  <div style="font-size:11px;">${label}</div>
+                  ${linesHtml}
                 </div>
                 <span class="slot-badge ${badgeClass}">${badgeText}</span>
               </div>
@@ -3135,7 +3229,7 @@
           }
 
           return `
-            <div class="staff-slot-row free" onclick="quickBlockSlot('${staff.replace(/'/g, "\\'")}', '${date}', '${slot}')">
+            <div class="staff-slot-row free" onclick="quickBlockSlot('${escapeJsSingleQuote(staff)}', '${escapeJsSingleQuote(date)}', '${slot}')">
               <strong>${slot}</strong>
               <span class="slot-badge badge-free">Açık (Kapat)</span>
             </div>
@@ -3144,11 +3238,43 @@
 
         return `
           <div class="staff-col-card">
-            <div class="staff-col-header">${staff}</div>
+            <div class="staff-col-header">${escapeHtmlAttr(staff)}</div>
             <div class="staff-col-body">${rowsHtml}</div>
           </div>
         `;
       }).join("");
+    }
+
+    function openConflictSlotModal(staff, date, slot) {
+      if (!activeStaff) return;
+      const apptsHere = findCoveringAppts(staff, date, slot);
+      if (!apptsHere.length) return;
+      if (apptsHere.length === 1) {
+        inspectSlot(apptsHere[0].id);
+        return;
+      }
+
+      document.getElementById("slotDetailBody").innerHTML = `
+        <p style="margin-bottom:10px;">
+          <strong>${escapeHtmlAttr(staff)}</strong> &bull; <strong>${escapeHtmlAttr(date)}</strong> &bull; <strong>${escapeHtmlAttr(slot)}</strong> diliminde <strong>${apptsHere.length} kayıt</strong> çakışıyor. Yönetmek istediğiniz kaydı seçin:
+        </p>
+        ${apptsHere.map(a => {
+          const safeCust = String(a.customer || a.customerName || a.name || "Müşteri").trim() || "Müşteri";
+          const stLabel = a.status === "PENDING" ? "Onay Bekliyor" : (a.kind === "BLOCK" ? "Bloke" : "Onaylandı");
+          return `
+            <div class="conflict-card-item">
+              <div><strong>${a.kind === "BLOCK" ? "Bloke Saat" : escapeHtmlAttr(safeCust)}</strong> (${stLabel})</div>
+              <div style="font-size:12px; color:var(--muted); margin:2px 0 6px;">
+                Başlangıç: <strong>${escapeHtmlAttr(a.time)}</strong> &bull; ${escapeHtmlAttr(a.service)} (${Number(a.duration) || 30} dk)
+                ${a.note ? `<br/>Not: ${escapeHtmlAttr(a.note)}` : ""}
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" onclick="inspectSlot('${escapeJsSingleQuote(a.id)}')">Bu Kaydı Aç / Düzenle</button>
+            </div>
+          `;
+        }).join("")}
+      `;
+      document.getElementById("slotDetailActions").innerHTML = "";
+      document.getElementById("slotDetailModal").classList.add("open");
     }
 
     function quickBlockSlot(staff, date, time) {
@@ -3171,37 +3297,119 @@
       toast(`${staff} - ${time} kapatıldı.`);
     }
 
+    function getCustomerNoteForAppt(appt) {
+      if (appt && appt.note) return String(appt.note);
+      const noteKey = normalizePhone(appt?.phone) || String(appt?.customer || "").trim();
+      return noteKey && db.notes && db.notes[noteKey] ? String(db.notes[noteKey]) : "";
+    }
+
     function inspectSlot(id) {
+      if (!activeStaff) return;
       const appt = db.appointments.find(a => a.id === id);
       if (!appt) return;
       const effectivePrice = appt.price !== undefined ? Number(appt.price) : getServiceSecretPrice(appt.service);
       const priceLine = isOwnerUser() && appt.kind === "BOOKING" ? `<p><strong>Tutar:</strong> ${effectivePrice} TL</p>` : "";
-      const noteLine = appt.note ? `<p><strong>Not:</strong> ${appt.note}</p>` : "";
       const occSlots = getOccupiedSlotsForAppt(appt).join(", ");
       const statusText = appt.status === "PENDING" ? "Onay Bekliyor" : (appt.kind === "BLOCK" ? "Bloke" : "Onaylandı");
       const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
+      const currentNote = getCustomerNoteForAppt(appt);
+      const noteLine = currentNote ? `<p><strong>Not:</strong> ${escapeHtmlAttr(currentNote)}</p>` : "";
+
+      let extraControlsHtml = "";
+      if (appt.kind === "BOOKING" && appt.status === "CONFIRMED") {
+        const catalog = getAllServiceCatalog();
+        const optionsHtml = catalog.map(srv =>
+          `<option value="${escapeHtmlAttr(srv.name)}">${escapeHtmlAttr(srv.name)} (+${Number(srv.duration) || 30} dk)</option>`
+        ).join("");
+
+        extraControlsHtml = `
+          <div class="detail-box-section">
+            <div class="detail-box-title">Hizmet Ekle (Süre Uzatır)</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <select id="extraSrvSelect" style="flex:1 1 180px;">${optionsHtml}</select>
+              <button type="button" class="btn btn-gold btn-sm" onclick="addExtraServiceToConfirmedAppt('${escapeJsSingleQuote(appt.id)}')">Hizmet Ekle</button>
+            </div>
+          </div>
+
+          <div class="detail-box-section">
+            <div class="detail-box-title">Not Ekle / Güncelle</div>
+            <div class="field" style="margin-bottom:8px;">
+              <textarea id="apptDetailNoteInput" rows="2" placeholder="Randevu / boya / saç notu yazın...">${escapeHtmlAttr(currentNote)}</textarea>
+            </div>
+            <button type="button" class="btn btn-dark btn-sm" onclick="saveNoteToConfirmedAppt('${escapeJsSingleQuote(appt.id)}')">Notu Kaydet</button>
+          </div>
+        `;
+      }
 
       document.getElementById("slotDetailBody").innerHTML = `
-        <p><strong>Personel:</strong> ${appt.staff}</p>
-        <p><strong>Tarih:</strong> ${appt.date}</p>
-        <p><strong>Saatler:</strong> ${occSlots} (${appt.duration || 30} dk)</p>
+        <p><strong>Personel:</strong> ${escapeHtmlAttr(appt.staff)}</p>
+        <p><strong>Tarih:</strong> ${escapeHtmlAttr(appt.date)}</p>
+        <p><strong>Saatler:</strong> ${escapeHtmlAttr(occSlots)} (${Number(appt.duration) || 30} dk)</p>
         <p><strong>Durum:</strong> ${statusText}</p>
-        <p><strong>Müşteri:</strong> ${appt.kind === "BLOCK" ? "Kapalı Saat" : safeCustomer}</p>
-        ${appt.phone ? `<p><strong>Telefon:</strong> ${appt.phone}</p>` : ""}
-        <p><strong>Hizmet:</strong> ${appt.service}</p>
+        <p><strong>Müşteri:</strong> ${appt.kind === "BLOCK" ? "Kapalı Saat" : escapeHtmlAttr(safeCustomer)}</p>
+        ${appt.phone ? `<p><strong>Telefon:</strong> ${escapeHtmlAttr(appt.phone)}</p>` : ""}
+        <p><strong>Hizmet:</strong> ${escapeHtmlAttr(appt.service)}</p>
         ${noteLine}
         ${priceLine}
+        ${extraControlsHtml}
       `;
 
       let actionsHtml = "";
       if (appt.kind === "BOOKING" && appt.status === "PENDING") {
-        actionsHtml += `<button class="btn btn-success btn-sm" onclick="approveAppt('${appt.id}'); closeSlotDetail();">Randevuyu Onayla</button>`;
-        actionsHtml += `<button class="btn btn-danger btn-sm" onclick="rejectAppt('${appt.id}'); closeSlotDetail();">Reddet (Saatleri Aç)</button>`;
+        actionsHtml += `<button class="btn btn-success btn-sm" onclick="approveAppt('${escapeJsSingleQuote(appt.id)}'); closeSlotDetail();">Randevuyu Onayla</button>`;
+        actionsHtml += `<button class="btn btn-danger btn-sm" onclick="rejectAppt('${escapeJsSingleQuote(appt.id)}'); closeSlotDetail();">Reddet (Saatleri Aç)</button>`;
       } else {
-        actionsHtml += `<button class="btn btn-danger btn-sm" onclick="removeAppt('${appt.id}'); closeSlotDetail();">Saatleri Aç / Sil</button>`;
+        actionsHtml += `<button class="btn btn-danger btn-sm" onclick="removeAppt('${escapeJsSingleQuote(appt.id)}'); closeSlotDetail();">Saatleri Aç / Sil</button>`;
       }
       document.getElementById("slotDetailActions").innerHTML = actionsHtml;
       document.getElementById("slotDetailModal").classList.add("open");
+    }
+
+    function addExtraServiceToConfirmedAppt(apptId) {
+      if (!activeStaff) return;
+      const appt = db.appointments.find(a => a.id === apptId);
+      if (!appt || appt.kind !== "BOOKING" || appt.status !== "CONFIRMED") return;
+
+      const sel = document.getElementById("extraSrvSelect");
+      const extraName = normalizeServiceNameTr(sel?.value || "");
+      if (!extraName) return;
+
+      const extraDur = getServiceDuration(extraName);
+      const extraPrice = getServiceSecretPrice(extraName);
+
+      appt.service = appt.service ? `${appt.service} + ${extraName}` : extraName;
+      appt.duration = (Number(appt.duration) || 30) + extraDur;
+      appt.price = (Number(appt.price) || 0) + extraPrice;
+
+      if (isOwnerUser() && extraPrice > 0) {
+        const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
+        db.finance.push({ amount: extraPrice, desc: `${safeCustomer} - Ek: ${extraName}` });
+      }
+
+      saveDB();
+      renderAdminAll();
+      inspectSlot(appt.id);
+      toast(`${extraName} (+${extraDur} dk) randevuya eklendi.`);
+    }
+
+    function saveNoteToConfirmedAppt(apptId) {
+      if (!activeStaff) return;
+      const appt = db.appointments.find(a => a.id === apptId);
+      if (!appt) return;
+
+      const noteVal = String(document.getElementById("apptDetailNoteInput")?.value || "").trim();
+      appt.note = noteVal;
+
+      const noteKey = normalizePhone(appt.phone) || String(appt.customer || "").trim();
+      if (noteKey) {
+        if (!db.notes || typeof db.notes !== "object") db.notes = {};
+        db.notes[noteKey] = noteVal;
+      }
+
+      saveDB();
+      renderAdminAll();
+      inspectSlot(appt.id);
+      toast("Randevu notu kaydedildi.");
     }
 
     function closeSlotDetail() { document.getElementById("slotDetailModal").classList.remove("open"); }
@@ -3287,22 +3495,26 @@
       toast(`Randevu eklendi (${duration} dk saatler kapandı).`);
     }
 
+    function updateCrmNote(noteKey, value) {
+      if (!db.notes || typeof db.notes !== "object") db.notes = {};
+      db.notes[noteKey] = value;
+      saveDB();
+    }
+
     function renderAdminCrm() {
       const arr = getAlphabeticalCustomers();
       document.getElementById("admCrmRows").innerHTML = arr.length ? arr.map(c => {
         const noteKey = c.phone || c.name;
-        const safeNoteKey = String(noteKey).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-        const safeDelKey = String(c.key).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-        const safeName = String(c.name || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const noteVal = db.notes && db.notes[noteKey] ? String(db.notes[noteKey]) : "";
         return `
           <tr>
-            <td><strong>${c.name}</strong></td>
-            <td>${c.phone || "-"}</td>
+            <td><strong>${escapeHtmlAttr(c.name)}</strong></td>
+            <td>${escapeHtmlAttr(c.phone || "-")}</td>
             <td>${c.cnt}</td>
             <td>
               <div class="crm-note-cell">
-                <input type="text" value="${(db.notes[noteKey] || '').replace(/"/g, "&quot;")}" onchange="db.notes['${safeNoteKey}']=this.value; saveDB();" placeholder="Boya / saç notu" />
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteCustomerFromList('${safeDelKey}', '${safeName}')">Kaydı Sil</button>
+                <input type="text" value="${escapeHtmlAttr(noteVal)}" onchange="updateCrmNote('${escapeJsSingleQuote(noteKey)}', this.value)" placeholder="Boya / saç notu" />
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteCustomerFromList('${escapeJsSingleQuote(c.key)}', '${escapeJsSingleQuote(c.name)}')">Kaydı Sil</button>
               </div>
             </td>
           </tr>
@@ -3351,11 +3563,11 @@
           const currentPrice = item.price !== undefined ? item.price : getServiceSecretPrice(item.name);
           return `
             <div class="srv-edit-row">
-              <div><strong>${item.name}</strong></div>
+              <div><strong>${escapeHtmlAttr(item.name)}</strong></div>
               <div class="srv-edit-controls">
-                <input type="number" id="${durId}" class="dur-input" value="${item.duration || 30}" min="15" max="360" step="15" title="Süre (dk)" />
+                <input type="number" id="${durId}" class="dur-input" value="${Number(item.duration) || 30}" min="15" max="360" step="15" title="Süre (dk)" />
                 <span style="font-size:12px; color:var(--muted);">dk</span>
-                <input type="number" id="${priceId}" class="price-input" value="${currentPrice}" min="0" step="50" title="Gizli Ücret (TL)" />
+                <input type="number" id="${priceId}" class="price-input" value="${Number(currentPrice) || 0}" min="0" step="50" title="Gizli Ücret (TL)" />
                 <span style="font-size:12px; color:var(--muted);">TL</span>
                 <button class="btn btn-gold btn-sm" onclick="updateServiceDuration(${grp.isPop}, ${grp.catIdx}, ${itemIdx}, '${durId}', '${priceId}')">Kaydet</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="deleteServiceItem(${grp.isPop}, ${grp.catIdx}, ${itemIdx})">Sil</button>
@@ -3367,7 +3579,7 @@
         return `
           <div style="margin-bottom:8px;">
             <div class="section-bar" onclick="toggleAdmGrp(${gIdx})">
-              <span>${grp.title} (${grp.items.length})</span>
+              <span>${escapeHtmlAttr(grp.title)} (${grp.items.length})</span>
               <span style="font-size:12px;">Aç / Süre &amp; Ücret Ayarla</span>
             </div>
             <div class="service-list-box ${gIdx === 0 ? '' : 'hidden'}" id="admGrpBody_${gIdx}">
@@ -3497,8 +3709,8 @@
           const checked = hasAll || (Array.isArray(st.services) && st.services.some(s => normalizeServiceNameTr(s) === srvName));
           return `
             <label class="srv-check-lbl">
-              <input type="checkbox" class="st_chk_${stIdx}" value="${srvName.replace(/"/g, "&quot;")}" ${checked ? "checked" : ""} />
-              <span>${srvName}</span>
+              <input type="checkbox" class="st_chk_${stIdx}" value="${escapeHtmlAttr(srvName)}" ${checked ? "checked" : ""} />
+              <span>${escapeHtmlAttr(srvName)}</span>
             </label>
           `;
         }).join("");
@@ -3511,8 +3723,8 @@
           <div class="staff-assign-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
-                <strong style="color:var(--accent);">${st.name}</strong>
-                <span style="font-size:12px; color:var(--muted);"> - Tel: ${st.phone || "-"} &bull; ${st.role}</span>
+                <strong style="color:var(--accent);">${escapeHtmlAttr(st.name)}</strong>
+                <span style="font-size:12px; color:var(--muted);"> - Tel: ${escapeHtmlAttr(st.phone || "-")} &bull; ${escapeHtmlAttr(st.role)}</span>
               </div>
               <div style="display:flex; gap:6px; align-items:center;">
                 <button class="btn btn-gold btn-sm" onclick="saveStaffServices(${stIdx})">Yetkileri Kaydet</button>
