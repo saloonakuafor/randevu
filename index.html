@@ -1128,12 +1128,14 @@
 
     <div id="admStaffTab" class="info-card hidden">
       <h2>Yeni Personel Ekle</h2>
-      <div class="grid-4" style="margin-top:10px;">
+      <div class="grid-3" style="margin-top:10px;">
         <div class="field"><label>Personel Adı Soyadı</label><input type="text" id="newStaffName" placeholder="Örnek: Zeynep Kaya" /></div>
         <div class="field"><label>Telefon Numarası</label><input type="tel" id="newStaffPhone" placeholder="05XX XXX XX XX" /></div>
         <div class="field"><label>Görev / Unvan</label><input type="text" id="newStaffRole" value="Uzman Personel" /></div>
-        <div class="field"><label>Giriş Şifresi</label><input type="text" id="newStaffPass" value="1234" /></div>
       </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Personel giriş şifreleri güvenlik için sunucu tarafındaki Google Apps Script (<code>STAFF_CREDENTIALS</code>) içinde yönetilir.
+      </p>
       <button class="btn btn-gold" onclick="addNewStaffMember()">Personel Ekle</button>
 
       <div style="margin-top:22px;">
@@ -1259,7 +1261,7 @@
           <label>Şifre</label>
           <input type="password" id="loginPass" placeholder="Şifreniz" onkeydown="if(event.key==='Enter') doLogin()" />
         </div>
-        <button class="btn btn-gold" style="width:100%; padding:10px;" onclick="doLogin()">GİRİŞ YAP</button>
+        <button id="btnDoLoginSubmit" class="btn btn-gold" style="width:100%; padding:10px;" onclick="doLogin()">GİRİŞ YAP</button>
 
         <div class="auth-footer-actions">
           <button type="button" class="auth-link-btn" onclick="switchAuthMode('register')">
@@ -1305,9 +1307,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const SYNC_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzJOVG1ZXtfBJJb4H820ptUJvWqtEtvE3uZwrGiM-ZYJX8gytS_EByHmt1tWorczmke/exec";
+    const SYNC_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbys6pILz1-QKGuvnO6dRhV8uZ_2yPQ7qjHkh1h52XBpyibHU7yiOXRB5xZZ-aNvQQZJ/exec";
     const STAFF_SESSION_KEY = "SALOON_A_STAFF_SESSION";
     let isRemoteSyncing = false;
+    let isStaffLoggingIn = false;
 
     function getStaffDisplayName(staffObj) {
       if (!staffObj) return "";
@@ -1525,10 +1528,11 @@
       return clean;
     }
 
+    // Güvenlik notu: Personel şifreleri ön yüz kodunda tutulmaz; sunucu tarafındaki Google Apps Script üzerinden doğrulanır.
     const INITIAL_STAFF = [
-      { name: "Ayşe Akbaş", phone: "05412723688", role: "Kurucu", pass: "2973", owner: true, services: ["ALL"] },
-      { name: "Aslı Ege", phone: "05422986526", role: "Bakım & Güzellik Uzmanı", pass: "1234", owner: false, services: ["Manikür", "Pedikür", "Kalıcı Oje", "Protez Tırnak", "Profesyonel Makyaj", "Gelin Makyajı", "Kirpik Lifting", "Kaş Laminasyon", "Gelin Başı", "Kaş Alma", "Dudak Üstü", "Özel Gün Hazırlığı", "Yüz Ağda", "Kol Ağda", "Bacak Ağda", "Tüm Vücut Ağda", "Klasik Cilt Bakımı", "Derin Nemlendirme", "Canlandırıcı Bakım", "Bölgesel Lazer", "Tüm Vücut Lazer"] },
-      { name: "Ayşenur Karabaş", phone: "05541756337", role: "Saç & Renk Uzmanı", pass: "1234", owner: false, services: ["Saç Kesimi", "Fön", "Saç Boyama", "Ombre / Balayaj", "Keratin Bakım", "Topuz", "Saç Bakımı"] }
+      { name: "Ayşe Akbaş", phone: "05412723688", role: "Kurucu", owner: true, services: ["ALL"] },
+      { name: "Aslı Ege", phone: "05422986526", role: "Bakım & Güzellik Uzmanı", owner: false, services: ["Manikür", "Pedikür", "Kalıcı Oje", "Protez Tırnak", "Profesyonel Makyaj", "Gelin Makyajı", "Kirpik Lifting", "Kaş Laminasyon", "Gelin Başı", "Kaş Alma", "Dudak Üstü", "Özel Gün Hazırlığı", "Yüz Ağda", "Kol Ağda", "Bacak Ağda", "Tüm Vücut Ağda", "Klasik Cilt Bakımı", "Derin Nemlendirme", "Canlandırıcı Bakım", "Bölgesel Lazer", "Tüm Vücut Lazer"] },
+      { name: "Ayşenur Karabaş", phone: "05541756337", role: "Saç & Renk Uzmanı", owner: false, services: ["Saç Kesimi", "Fön", "Saç Boyama", "Ombre / Balayaj", "Keratin Bakım", "Topuz", "Saç Bakımı"] }
     ];
 
     const SLOTS = [
@@ -1635,6 +1639,16 @@
     let activeCustomer = null;
     let chosenServiceObj = { name: "Saç Kesimi", duration: 60 };
     let chosenSlot = "";
+
+    function stripStaffSecretFields(staffList) {
+      return (Array.isArray(staffList) ? staffList : []).map(s => {
+        const clean = Object.assign({}, s);
+        delete clean.pass;
+        delete clean.pin;
+        delete clean.password;
+        return clean;
+      });
+    }
 
     function normalizePhone(rawPhone) {
       let digits = String(rawPhone || "").replace(/\D+/g, "");
@@ -1960,7 +1974,6 @@
             name: finalName,
             phone: finalPhone,
             role: item.role || (defMatch ? defMatch.role : "Uzman Personel"),
-            pass: String(item.pass || (defMatch ? defMatch.pass : "1234")),
             owner: Boolean(item.owner || (defMatch && defMatch.owner)),
             services: normServices
           });
@@ -1981,7 +1994,7 @@
       INITIAL_STAFF.forEach(def => addOrMerge(def));
       rawArr.forEach(item => addOrMerge(item));
 
-      return Array.from(mergedMap.values());
+      return stripStaffSecretFields(Array.from(mergedMap.values()));
     }
 
     function sanitizeCatalogLists(parsed) {
@@ -2051,7 +2064,7 @@
         }
       } catch (e) {}
       return {
-        staff: JSON.parse(JSON.stringify(INITIAL_STAFF)),
+        staff: sanitizeAndDedupeStaff(INITIAL_STAFF),
         popular: JSON.parse(JSON.stringify(DEFAULT_POPULAR)),
         categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
         workHours: JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS)),
@@ -2076,13 +2089,16 @@
     async function pushStateToSheets() {
       if (!SYNC_WEB_APP_URL) return;
       try {
+        const cleanPayload = Object.assign({}, db, {
+          staff: stripStaffSecretFields(db.staff)
+        });
         await fetch(SYNC_WEB_APP_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "syncAll",
-            data: db
+            data: cleanPayload
           })
         });
       } catch (err) {
@@ -2383,7 +2399,7 @@
         const match = db.staff.find(s => normalizePhone(s.phone) === savedPhone);
         if (!match) return false;
 
-        activeStaff = match;
+        activeStaff = stripStaffSecretFields([match])[0];
         activeCustomer = null;
         updateHeaderTitleForUser();
         document.getElementById("btnOpenLogin").classList.add("hidden");
@@ -2753,7 +2769,47 @@
       toast("Kaydınız oluşturuldu ve giriş yapıldı.");
     }
 
-    function doLogin() {
+    function completeStaffSessionLogin(staffFromServer, fallbackPhone) {
+      const canonName = canonicalStaffName(staffFromServer.name || "");
+      const cleanPhone = normalizePhone(staffFromServer.phone || fallbackPhone);
+      const localMatch = db.staff.find(x =>
+        (cleanPhone && normalizePhone(x.phone) === cleanPhone) ||
+        (canonName && toAsciiKey(x.name) === toAsciiKey(canonName))
+      );
+
+      activeStaff = stripStaffSecretFields([{
+        name: canonName || (localMatch ? localMatch.name : "Personel"),
+        phone: cleanPhone || (localMatch ? localMatch.phone : ""),
+        role: staffFromServer.role || (localMatch ? localMatch.role : "Personel"),
+        owner: Boolean(staffFromServer.owner || (localMatch && localMatch.owner)),
+        services: Array.isArray(staffFromServer.services) && staffFromServer.services.length
+          ? staffFromServer.services
+          : (localMatch ? localMatch.services : ["ALL"])
+      }])[0];
+
+      activeCustomer = null;
+      try {
+        if (activeStaff.phone) {
+          localStorage.setItem(STAFF_SESSION_KEY, normalizePhone(activeStaff.phone));
+        }
+      } catch (e) {}
+
+      renderCustomerBanner();
+      closeLogin();
+      updateHeaderTitleForUser();
+      document.getElementById("btnOpenLogin").classList.add("hidden");
+      document.getElementById("btnDoLogout").classList.remove("hidden");
+      document.getElementById("btnGoPublic").classList.remove("hidden");
+      document.getElementById("btnGoAdmin").classList.remove("hidden");
+
+      applyRoleVisibility();
+      switchView("admin");
+      renderAdminAll();
+      toast("Personel girişi başarılı.");
+    }
+
+    async function doLogin() {
+      if (isStaffLoggingIn) return;
       const phone = normalizePhone(document.getElementById("loginPhone").value);
       const pass = document.getElementById("loginPass").value.trim();
 
@@ -2762,29 +2818,37 @@
         return;
       }
 
-      const staffMatch = db.staff.find(x =>
-        normalizePhone(x.phone) === phone && String(x.pass) === pass
-      );
+      const submitBtn = document.getElementById("btnDoLoginSubmit");
+      isStaffLoggingIn = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "DOĞRULANIYOR...";
+      }
 
-      if (staffMatch) {
-        activeStaff = staffMatch;
-        activeCustomer = null;
-        try {
-          localStorage.setItem(STAFF_SESSION_KEY, normalizePhone(staffMatch.phone));
-        } catch (e) {}
-        renderCustomerBanner();
-        closeLogin();
-        updateHeaderTitleForUser();
-        document.getElementById("btnOpenLogin").classList.add("hidden");
-        document.getElementById("btnDoLogout").classList.remove("hidden");
-        document.getElementById("btnGoPublic").classList.remove("hidden");
-        document.getElementById("btnGoAdmin").classList.remove("hidden");
+      try {
+        const res = await fetch(SYNC_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "staffLogin",
+            phone: phone,
+            pin: pass
+          })
+        });
+        const authResult = await res.json();
 
-        applyRoleVisibility();
-        switchView("admin");
-        renderAdminAll();
-        toast("Personel girişi başarılı.");
-        return;
+        if (authResult && authResult.ok && authResult.staff) {
+          completeStaffSessionLogin(authResult.staff, phone);
+          return;
+        }
+      } catch (err) {
+        console.warn("Sunucu personel doğrulaması başarısız:", err);
+      } finally {
+        isStaffLoggingIn = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "GİRİŞ YAP";
+        }
       }
 
       const custMatch = (Array.isArray(db.customers) ? db.customers : []).find(c =>
@@ -3291,7 +3355,6 @@
       const name = canonicalStaffName(document.getElementById("newStaffName").value);
       const phone = normalizePhone(document.getElementById("newStaffPhone").value);
       const role = document.getElementById("newStaffRole").value.trim() || "Uzman Personel";
-      const pass = document.getElementById("newStaffPass").value.trim() || "1234";
       if (!name) { toast("Personel adını girin."); return; }
       if (phone.length < 10) { toast("Geçerli bir telefon numarası girin."); return; }
       if (db.staff.some(s => normalizePhone(s.phone) === phone || toAsciiKey(s.name) === toAsciiKey(name))) {
@@ -3302,7 +3365,6 @@
         name,
         phone,
         role,
-        pass,
         owner: false,
         services: ["Saç Kesimi", "Fön"]
       });
@@ -3313,7 +3375,7 @@
       renderStaffMatrix();
       renderStaffServicesEditor();
       renderAdminAll();
-      toast(`${name} personele eklendi.`);
+      toast(`${name} personele eklendi. Apps Script (STAFF_CREDENTIALS) üzerinden şifresini tanımlamayı unutmayın.`);
     }
 
     function deleteStaffMember(stIdx) {
@@ -3373,7 +3435,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <strong style="color:var(--accent);">${st.name}</strong>
-                <span style="font-size:12px; color:var(--muted);"> - Tel: ${st.phone || "-"} &bull; ${st.role} (Şifre: ${st.pass})</span>
+                <span style="font-size:12px; color:var(--muted);"> - Tel: ${st.phone || "-"} &bull; ${st.role}</span>
               </div>
               <div style="display:flex; gap:6px; align-items:center;">
                 <button class="btn btn-gold btn-sm" onclick="saveStaffServices(${stIdx})">Yetkileri Kaydet</button>
