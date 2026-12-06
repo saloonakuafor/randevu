@@ -623,12 +623,6 @@
     body[data-theme="dark"] .badge-booked { color: #FF9A9A; }
     .badge-past { background: var(--past-badge-bg); color: var(--past-badge-text); }
 
-    .conflict-line-sep {
-      margin-top: 4px;
-      padding-top: 4px;
-      border-top: 1px dashed var(--border);
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -669,32 +663,6 @@
     }
 
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-
-    .detail-box-section {
-      background: var(--bg-row);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 11px 12px;
-      margin-top: 10px;
-    }
-
-    .detail-box-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    body[data-theme="dark"] .detail-box-title { color: var(--accent-bright); }
-
-    .conflict-card-item {
-      background: var(--bg-row);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
 
     .crm-note-cell {
       display: flex;
@@ -962,6 +930,7 @@
     </div>
   </header>
 
+  <!-- ==================== ÖN KARŞILAMA SAYFASI ==================== -->
   <section id="welcomeView" class="welcome-wrap">
     <div class="welcome-card">
       <div class="welcome-brand">SALOON A<span class="reg-mark">®</span></div>
@@ -974,6 +943,7 @@
     </div>
   </section>
 
+  <!-- ==================== ANA SAYFA VİTRİN ==================== -->
   <main id="publicView" class="hidden">
     <div class="page-wrap">
       <div id="activeCustomerBanner" class="customer-banner hidden">
@@ -1030,6 +1000,7 @@
     </div>
   </main>
 
+  <!-- ==================== RANDEVU PANELİ ==================== -->
   <section id="adminView" class="admin-wrap hidden">
     <nav class="admin-nav">
       <button class="admin-tab active" data-tab="admBlockSystem" onclick="showAdminTab('admBlockSystem', this)">Saloon A<span class="reg-mark-inline">®</span> Randevu Sistemi</button>
@@ -1217,6 +1188,7 @@
     </div>
   </section>
 
+  <!-- CUSTOMER BOOKING MODAL -->
   <div class="modal-backdrop" id="bookModal">
     <div class="modal-panel">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -1260,8 +1232,9 @@
     </div>
   </div>
 
+  <!-- SLOT DETAIL / APPROVAL MODAL -->
   <div class="modal-backdrop" id="slotDetailModal">
-    <div class="modal-panel" style="max-width:450px;">
+    <div class="modal-panel" style="max-width:420px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h2 style="color:var(--accent); font-size:16px;">Randevu / Saat Detayı</h2>
         <button class="btn btn-dark btn-sm" onclick="closeSlotDetail()">Kapat</button>
@@ -1271,6 +1244,7 @@
     </div>
   </div>
 
+  <!-- GİRİŞ & KAYIT MODALI -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal-panel" style="max-width:390px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -1344,8 +1318,6 @@
 
     function isAutoRefreshPausedNow() {
       if (isAddApptAutoRefreshPaused) return true;
-      const detailModalOpen = Boolean(document.getElementById("slotDetailModal")?.classList.contains("open"));
-      if (detailModalOpen) return true;
       const adminVisible = !document.getElementById("adminView")?.classList.contains("hidden");
       const addApptVisible = !document.getElementById("admAddAppt")?.classList.contains("hidden");
       return Boolean(adminVisible && addApptVisible);
@@ -1567,6 +1539,7 @@
       return clean;
     }
 
+    // Güvenlik notu: Personel şifreleri ön yüz kodunda tutulmaz; sunucu tarafındaki Google Apps Script üzerinden doğrulanır.
     const INITIAL_STAFF = [
       { name: "Ayşe Akbaş", phone: "05412723688", role: "Kurucu", owner: true, services: ["ALL"] },
       { name: "Aslı Ege", phone: "05422986526", role: "Bakım & Güzellik Uzmanı", owner: false, services: ["Manikür", "Pedikür", "Kalıcı Oje", "Protez Tırnak", "Profesyonel Makyaj", "Gelin Makyajı", "Kirpik Lifting", "Kaş Laminasyon", "Gelin Başı", "Kaş Alma", "Dudak Üstü", "Özel Gün Hazırlığı", "Yüz Ağda", "Kol Ağda", "Bacak Ağda", "Tüm Vücut Ağda", "Klasik Cilt Bakımı", "Derin Nemlendirme", "Canlandırıcı Bakım", "Bölgesel Lazer", "Tüm Vücut Lazer"] },
@@ -1816,15 +1789,6 @@
       return String(str || "").trim().toLocaleLowerCase("tr");
     }
 
-    function escapeHtmlAttr(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
     function applyTheme(theme) {
       const mode = theme === "dark" ? "dark" : "light";
       if (mode === "dark") {
@@ -1920,31 +1884,12 @@
       return slotToMinutes(slotStr) <= nowMins;
     }
 
-    function getAllServiceCatalog() {
-      const map = new Map();
-      const registerItem = (it) => {
-        const cleanName = normalizeServiceNameTr(it?.name);
-        if (!cleanName) return;
-        const key = normalizeTr(cleanName);
-        if (!map.has(key)) {
-          map.set(key, {
-            name: cleanName,
-            duration: Number(it?.duration) || 30,
-            price: it?.price !== undefined && it?.price !== null && it?.price !== ""
-              ? Math.max(0, Number(it.price) || 0)
-              : 600
-          });
-        }
-      };
-      (Array.isArray(db.popular) ? db.popular : []).forEach(registerItem);
-      (Array.isArray(db.categories) ? db.categories : []).forEach(c => {
-        (Array.isArray(c.items) ? c.items : []).forEach(registerItem);
-      });
-      return Array.from(map.values());
-    }
-
     function getAllServiceNames() {
-      return getAllServiceCatalog().map(x => x.name);
+      const names = [
+        ...db.popular.map(x => x.name),
+        ...db.categories.flatMap(c => c.items.map(x => x.name))
+      ];
+      return [...new Set(names)];
     }
 
     function getEligibleStaffForService(serviceName) {
@@ -1993,18 +1938,13 @@
       return res;
     }
 
-    function findCoveringAppts(staff, date, slot) {
+    function findCoveringAppt(staff, date, slot) {
       const staffCanon = canonicalStaffName(staff);
-      return db.appointments.filter(a => {
+      return db.appointments.find(a => {
         if (canonicalStaffName(a.staff) !== staffCanon || a.date !== date) return false;
         if (a.status === "REJECTED" || a.status === "CANCELLED") return false;
         return getOccupiedSlotsForAppt(a).includes(slot);
-      });
-    }
-
-    function findCoveringAppt(staff, date, slot) {
-      const list = findCoveringAppts(staff, date, slot);
-      return list[0] || null;
+      }) || null;
     }
 
     function canFitDuration(staff, date, startSlot, durationMins) {
@@ -2015,7 +1955,7 @@
       for (let i = 0; i < spanCount; i++) {
         const s = SLOTS[startIdx + i];
         if (isPastTimeForDate(date, s)) return false;
-        if (findCoveringAppts(staff, date, s).length > 0) return false;
+        if (findCoveringAppt(staff, date, s)) return false;
       }
       return true;
     }
@@ -2095,8 +2035,7 @@
           ...a,
           staff: canonicalStaffName(a.staff),
           customer: String(a.customer || a.customerName || a.name || "").trim(),
-          service: a.kind === "BLOCK" ? "Saat Kapandı" : normalizeServiceNameTr(a.service),
-          note: String(a.note || "").trim()
+          service: a.kind === "BLOCK" ? "Saat Kapandı" : normalizeServiceNameTr(a.service)
         }));
       }
     }
@@ -2469,18 +2408,12 @@
 
       const countsMap = new Map();
       matchingAppts.forEach(a => {
-        const parts = String(a.service || "Belirtilmemiş İşlem")
-          .split("+")
-          .map(x => normalizeServiceNameTr(x))
-          .filter(Boolean);
-        const listToCount = parts.length ? parts : ["Belirtilmemiş İşlem"];
-        listToCount.forEach(srvName => {
-          const key = normalizeTr(srvName);
-          if (!countsMap.has(key)) {
-            countsMap.set(key, { name: srvName, count: 0 });
-          }
-          countsMap.get(key).count += 1;
-        });
+        const srvName = normalizeServiceNameTr(a.service || "Belirtilmemiş İşlem");
+        const key = normalizeTr(srvName);
+        if (!countsMap.has(key)) {
+          countsMap.set(key, { name: srvName, count: 0 });
+        }
+        countsMap.get(key).count += 1;
       });
 
       const sortedStats = Array.from(countsMap.values()).sort((a, b) => {
@@ -2488,7 +2421,7 @@
         return a.name.localeCompare(b.name, "tr", { sensitivity: "base" });
       });
 
-      const totalCount = sortedStats.reduce((acc, item) => acc + item.count, 0);
+      const totalCount = matchingAppts.length;
       const topService = sortedStats[0] ? `${sortedStats[0].name} (${sortedStats[0].count})` : "-";
 
       summaryBox.innerHTML = `
@@ -2660,7 +2593,7 @@
             <div class="service-row-title">${srv.name}</div>
             <div class="service-row-sub">Süre: ${srv.duration} dk</div>
           </div>
-          <button class="randevu-btn" onclick="openBookingFor('${srv.name.replace(/'/g, "\'")}', ${srv.duration})">Randevu al</button>
+          <button class="randevu-btn" onclick="openBookingFor('${srv.name.replace(/'/g, "\\'")}', ${srv.duration})">Randevu al</button>
         </div>
       `).join("");
     }
@@ -2687,7 +2620,7 @@
                   <div class="service-row-title">${item.name}</div>
                   <div class="service-row-sub">Süre: ${item.duration} dk</div>
                 </div>
-                <button class="randevu-btn" onclick="openBookingFor('${item.name.replace(/'/g, "\'")}', ${item.duration})">Randevu al</button>
+                <button class="randevu-btn" onclick="openBookingFor('${item.name.replace(/'/g, "\\'")}', ${item.duration})">Randevu al</button>
               </div>
             `).join("")}
           </div>
@@ -3160,15 +3093,6 @@
       }
     }
 
-    function formatApptSummaryLine(appt) {
-      const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
-      const noteSuffix = appt.note ? ` • Not: ${appt.note}` : "";
-      if (appt.kind === "BLOCK") {
-        return `Bloke (${appt.duration || 30} dk)`;
-      }
-      return `${safeCustomer} - ${appt.service} (${appt.duration || 30} dk)${noteSuffix}`;
-    }
-
     function renderStaffMatrix() {
       const date = document.getElementById("admDatePick").value || todayStr();
       const grid = document.getElementById("staffMatrixGrid");
@@ -3177,9 +3101,9 @@
         const staff = st.name;
         const rowsHtml = SLOTS.map(slot => {
           const past = isPastTimeForDate(date, slot);
-          const apptsHere = findCoveringAppts(staff, date, slot);
+          const appt = findCoveringAppt(staff, date, slot);
 
-          if (past && apptsHere.length === 0) {
+          if (past && !appt) {
             return `
               <div class="staff-slot-row past-slot">
                 <strong>${slot}</strong>
@@ -3188,29 +3112,22 @@
             `;
           }
 
-          if (apptsHere.length > 0) {
-            const hasPending = apptsHere.some(a => a.status === "PENDING");
-            const rowClass = hasPending ? "pending-slot" : "closed-slot";
-            const badgeClass = hasPending ? "badge-pending" : "badge-booked";
-            const badgeText = apptsHere.length > 1
-              ? "Çakışma"
-              : (hasPending ? "Onay Bekliyor" : "Kapalı");
-
-            const linesHtml = apptsHere.map((appt, idx) => `
-              <div class="${idx > 0 ? "conflict-line-sep" : ""}" style="font-size:11px;">
-                ${formatApptSummaryLine(appt)}
-              </div>
-            `).join("");
-
-            const clickHandler = apptsHere.length > 1
-              ? `openConflictSlotModal('${staff.replace(/'/g, "\'")}', '${date}', '${slot}')`
-              : `inspectSlot('${apptsHere[0].id}')`;
+          if (appt) {
+            const isPending = appt.status === "PENDING";
+            const rowClass = isPending ? "pending-slot" : "closed-slot";
+            const badgeClass = isPending ? "badge-pending" : "badge-booked";
+            const badgeText = isPending ? "Onay Bekliyor" : "Kapalı";
+            const noteSuffix = appt.note ? ` • Not: ${appt.note}` : "";
+            const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
+            const label = appt.kind === "BLOCK"
+              ? `Bloke (${appt.duration || 30} dk)`
+              : `${safeCustomer} - ${appt.service} (${appt.duration || 30} dk)${noteSuffix}`;
 
             return `
-              <div class="staff-slot-row ${rowClass}" onclick="${clickHandler}">
+              <div class="staff-slot-row ${rowClass}" onclick="inspectSlot('${appt.id}')">
                 <div>
                   <strong>${slot}</strong>
-                  ${linesHtml}
+                  <div style="font-size:11px;">${label}</div>
                 </div>
                 <span class="slot-badge ${badgeClass}">${badgeText}</span>
               </div>
@@ -3218,7 +3135,7 @@
           }
 
           return `
-            <div class="staff-slot-row free" onclick="quickBlockSlot('${staff.replace(/'/g, "\'")}', '${date}', '${slot}')">
+            <div class="staff-slot-row free" onclick="quickBlockSlot('${staff.replace(/'/g, "\\'")}', '${date}', '${slot}')">
               <strong>${slot}</strong>
               <span class="slot-badge badge-free">Açık (Kapat)</span>
             </div>
@@ -3232,38 +3149,6 @@
           </div>
         `;
       }).join("");
-    }
-
-    function openConflictSlotModal(staff, date, slot) {
-      if (!activeStaff) return;
-      const apptsHere = findCoveringAppts(staff, date, slot);
-      if (!apptsHere.length) return;
-      if (apptsHere.length === 1) {
-        inspectSlot(apptsHere[0].id);
-        return;
-      }
-
-      document.getElementById("slotDetailBody").innerHTML = `
-        <p style="margin-bottom:10px;">
-          <strong>${staff}</strong> &bull; <strong>${date}</strong> &bull; <strong>${slot}</strong> diliminde <strong>${apptsHere.length} kayıt</strong> çakışıyor. Yönetmek istediğiniz kaydı seçin:
-        </p>
-        ${apptsHere.map(a => {
-          const safeCust = String(a.customer || a.customerName || a.name || "Müşteri").trim() || "Müşteri";
-          const stLabel = a.status === "PENDING" ? "Onay Bekliyor" : (a.kind === "BLOCK" ? "Bloke" : "Onaylandı");
-          return `
-            <div class="conflict-card-item">
-              <div><strong>${a.kind === "BLOCK" ? "Bloke Saat" : safeCust}</strong> (${stLabel})</div>
-              <div style="font-size:12px; color:var(--muted); margin:2px 0 6px;">
-                Başlangıç: <strong>${a.time}</strong> &bull; ${a.service} (${a.duration || 30} dk)
-                ${a.note ? `<br/>Not: ${a.note}` : ""}
-              </div>
-              <button type="button" class="btn btn-gold btn-sm" onclick="inspectSlot('${a.id}')">Bu Kaydı Aç / Düzenle</button>
-            </div>
-          `;
-        }).join("")}
-      `;
-      document.getElementById("slotDetailActions").innerHTML = "";
-      document.getElementById("slotDetailModal").classList.add("open");
     }
 
     function quickBlockSlot(staff, date, time) {
@@ -3286,49 +3171,15 @@
       toast(`${staff} - ${time} kapatıldı.`);
     }
 
-    function getCustomerNoteForAppt(appt) {
-      if (appt && appt.note) return String(appt.note);
-      const noteKey = normalizePhone(appt?.phone) || String(appt?.customer || "").trim();
-      return noteKey && db.notes && db.notes[noteKey] ? String(db.notes[noteKey]) : "";
-    }
-
     function inspectSlot(id) {
-      if (!activeStaff) return;
       const appt = db.appointments.find(a => a.id === id);
       if (!appt) return;
       const effectivePrice = appt.price !== undefined ? Number(appt.price) : getServiceSecretPrice(appt.service);
       const priceLine = isOwnerUser() && appt.kind === "BOOKING" ? `<p><strong>Tutar:</strong> ${effectivePrice} TL</p>` : "";
+      const noteLine = appt.note ? `<p><strong>Not:</strong> ${appt.note}</p>` : "";
       const occSlots = getOccupiedSlotsForAppt(appt).join(", ");
       const statusText = appt.status === "PENDING" ? "Onay Bekliyor" : (appt.kind === "BLOCK" ? "Bloke" : "Onaylandı");
       const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
-      const currentNote = getCustomerNoteForAppt(appt);
-      const noteLine = currentNote ? `<p><strong>Not:</strong> ${currentNote}</p>` : "";
-
-      let extraControlsHtml = "";
-      if (appt.kind === "BOOKING" && appt.status === "CONFIRMED") {
-        const catalog = getAllServiceCatalog();
-        const optionsHtml = catalog.map(srv =>
-          `<option value="${escapeHtmlAttr(srv.name)}">${escapeHtmlAttr(srv.name)} (+${srv.duration} dk)</option>`
-        ).join("");
-
-        extraControlsHtml = `
-          <div class="detail-box-section">
-            <div class="detail-box-title">Hizmet Ekle (Süre Uzatır)</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <select id="extraSrvSelect" style="flex:1 1 180px;">${optionsHtml}</select>
-              <button type="button" class="btn btn-gold btn-sm" onclick="addExtraServiceToConfirmedAppt('${appt.id}')">Hizmet Ekle</button>
-            </div>
-          </div>
-
-          <div class="detail-box-section">
-            <div class="detail-box-title">Not Ekle / Güncelle</div>
-            <div class="field" style="margin-bottom:8px;">
-              <textarea id="apptDetailNoteInput" rows="2" placeholder="Randevu / boya / saç notu yazın...">${escapeHtmlAttr(currentNote)}</textarea>
-            </div>
-            <button type="button" class="btn btn-dark btn-sm" onclick="saveNoteToConfirmedAppt('${appt.id}')">Notu Kaydet</button>
-          </div>
-        `;
-      }
 
       document.getElementById("slotDetailBody").innerHTML = `
         <p><strong>Personel:</strong> ${appt.staff}</p>
@@ -3340,7 +3191,6 @@
         <p><strong>Hizmet:</strong> ${appt.service}</p>
         ${noteLine}
         ${priceLine}
-        ${extraControlsHtml}
       `;
 
       let actionsHtml = "";
@@ -3352,53 +3202,6 @@
       }
       document.getElementById("slotDetailActions").innerHTML = actionsHtml;
       document.getElementById("slotDetailModal").classList.add("open");
-    }
-
-    function addExtraServiceToConfirmedAppt(apptId) {
-      if (!activeStaff) return;
-      const appt = db.appointments.find(a => a.id === apptId);
-      if (!appt || appt.kind !== "BOOKING" || appt.status !== "CONFIRMED") return;
-
-      const sel = document.getElementById("extraSrvSelect");
-      const extraName = normalizeServiceNameTr(sel?.value || "");
-      if (!extraName) return;
-
-      const extraDur = getServiceDuration(extraName);
-      const extraPrice = getServiceSecretPrice(extraName);
-
-      appt.service = appt.service ? `${appt.service} + ${extraName}` : extraName;
-      appt.duration = (Number(appt.duration) || 30) + extraDur;
-      appt.price = (Number(appt.price) || 0) + extraPrice;
-
-      if (isOwnerUser() && extraPrice > 0) {
-        const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
-        db.finance.push({ amount: extraPrice, desc: `${safeCustomer} - Ek: ${extraName}` });
-      }
-
-      saveDB();
-      renderAdminAll();
-      inspectSlot(appt.id);
-      toast(`${extraName} (+${extraDur} dk) randevuya eklendi.`);
-    }
-
-    function saveNoteToConfirmedAppt(apptId) {
-      if (!activeStaff) return;
-      const appt = db.appointments.find(a => a.id === apptId);
-      if (!appt) return;
-
-      const noteVal = String(document.getElementById("apptDetailNoteInput")?.value || "").trim();
-      appt.note = noteVal;
-
-      const noteKey = normalizePhone(appt.phone) || String(appt.customer || "").trim();
-      if (noteKey) {
-        if (!db.notes || typeof db.notes !== "object") db.notes = {};
-        db.notes[noteKey] = noteVal;
-      }
-
-      saveDB();
-      renderAdminAll();
-      inspectSlot(appt.id);
-      toast("Randevu notu kaydedildi.");
     }
 
     function closeSlotDetail() { document.getElementById("slotDetailModal").classList.remove("open"); }
@@ -3488,9 +3291,9 @@
       const arr = getAlphabeticalCustomers();
       document.getElementById("admCrmRows").innerHTML = arr.length ? arr.map(c => {
         const noteKey = c.phone || c.name;
-        const safeNoteKey = String(noteKey).replace(/\/g, "\\").replace(/'/g, "\'");
-        const safeDelKey = String(c.key).replace(/\/g, "\\").replace(/'/g, "\'");
-        const safeName = String(c.name || "").replace(/\/g, "\\").replace(/'/g, "\'");
+        const safeNoteKey = String(noteKey).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const safeDelKey = String(c.key).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const safeName = String(c.name || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         return `
           <tr>
             <td><strong>${c.name}</strong></td>
