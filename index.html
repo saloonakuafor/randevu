@@ -1311,6 +1311,17 @@
     const STAFF_SESSION_KEY = "SALOON_A_STAFF_SESSION";
     let isRemoteSyncing = false;
     let isStaffLoggingIn = false;
+    let isPushingToSheets = false;
+    let pendingPushQueued = false;
+    let lastLocalMutationAt = 0;
+    let isAddApptAutoRefreshPaused = false;
+
+    function isAutoRefreshPausedNow() {
+      if (isAddApptAutoRefreshPaused) return true;
+      const adminVisible = !document.getElementById("adminView")?.classList.contains("hidden");
+      const addApptVisible = !document.getElementById("admAddAppt")?.classList.contains("hidden");
+      return Boolean(adminVisible && addApptVisible);
+    }
 
     function getStaffDisplayName(staffObj) {
       if (!staffObj) return "";
@@ -2077,9 +2088,36 @@
       };
     }
 
+    function markLocalMutation() {
+      lastLocalMutationAt = Date.now();
+      if (!db.meta || typeof db.meta !== "object") db.meta = {};
+      db.meta.updatedAt = lastLocalMutationAt;
+    }
+
+    function buildLightweightSyncPayload() {
+      const safeCustomers = (Array.isArray(db.customers) ? db.customers : []).map(c => ({
+        name: c.name || "",
+        phone: c.phone || ""
+      }));
+      return {
+        updatedAt: db.meta?.updatedAt || lastLocalMutationAt || Date.now(),
+        staff: stripStaffSecretFields(db.staff),
+        popular: db.popular,
+        categories: db.categories,
+        workHours: db.workHours,
+        socialLinks: db.socialLinks,
+        customers: safeCustomers,
+        hiddenCustomers: db.hiddenCustomers,
+        appointments: db.appointments,
+        notes: db.notes,
+        finance: db.finance
+      };
+    }
+
     function saveDB(skipRemotePush) {
       db.staff = sanitizeAndDedupeStaff(db.staff);
       db.socialLinks = sanitizeSocialLinks(db.socialLinks);
+      markLocalMutation();
       localStorage.setItem(STORE_KEY, JSON.stringify(db));
       if (!skipRemotePush) {
         pushStateToSheets();
@@ -2088,26 +2126,47 @@
 
     async function pushStateToSheets() {
       if (!SYNC_WEB_APP_URL) return;
+      markLocalMutation();
+
+      if (isPushingToSheets) {
+        pendingPushQueued = true;
+        return;
+      }
+
+      isPushingToSheets = true;
       try {
-        const cleanPayload = Object.assign({}, db, {
-          staff: stripStaffSecretFields(db.staff)
-        });
-        await fetch(SYNC_WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "syncAll",
-            data: cleanPayload
-          })
-        });
+        do {
+          pendingPushQueued = false;
+          const payload = buildLightweightSyncPayload();
+          await fetch(SYNC_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "syncAll",
+              updatedAt: payload.updatedAt,
+              data: payload
+            })
+          });
+        } while (pendingPushQueued);
       } catch (err) {
         console.warn("Sheets senkronizasyon yazma hatası:", err);
+      } finally {
+        isPushingToSheets = false;
       }
     }
 
     async function pullStateFromSheets(showFeedback) {
       if (!SYNC_WEB_APP_URL || isRemoteSyncing) return;
+      if (!showFeedback && isAutoRefreshPausedNow()) return;
+      if (isPushingToSheets || pendingPushQueued) {
+        if (showFeedback) toast("Kayıt işlemi sürüyor, lütfen bir an bekleyin.");
+        return;
+      }
+      if (!showFeedback && Date.now() - lastLocalMutationAt < 3000) {
+        return;
+      }
+
       isRemoteSyncing = true;
       try {
         const res = await fetch(`${SYNC_WEB_APP_URL}?t=${Date.now()}`, {
@@ -2115,8 +2174,17 @@
           cache: "no-store"
         });
         const json = await res.json();
+        if (!showFeedback && isAutoRefreshPausedNow()) {
+          return;
+        }
         if (json && json.ok && json.data) {
           const remoteData = typeof json.data === "string" ? JSON.parse(json.data) : json.data;
+          const remoteUpdatedAt = Number(remoteData?.meta?.updatedAt || remoteData?.updatedAt || json.updatedAt || 0);
+
+          if (!showFeedback && remoteUpdatedAt && remoteUpdatedAt < lastLocalMutationAt) {
+            return;
+          }
+
           const localHidden = Array.isArray(db.hiddenCustomers) ? [...db.hiddenCustomers] : [];
           const normalized = normalizeLoadedPayload(remoteData);
           if (normalized) {
@@ -2449,7 +2517,11 @@
       restoreStaffSession(false);
 
       pullStateFromSheets(false);
-      setInterval(() => pullStateFromSheets(false), 30000);
+      setInterval(() => {
+        if (document.visibilityState === "visible" && !isAutoRefreshPausedNow()) {
+          pullStateFromSheets(false);
+        }
+      }, 15000);
     }
 
     function renderPublicWorkHours() {
@@ -2906,6 +2978,7 @@
 
     function logout() {
       activeStaff = null;
+      isAddApptAutoRefreshPaused = false;
       try {
         localStorage.removeItem(STAFF_SESSION_KEY);
       } catch (e) {}
@@ -2928,6 +3001,7 @@
         applyRoleVisibility();
         renderAdminAll();
       } else {
+        isAddApptAutoRefreshPaused = false;
         document.getElementById("welcomeView").classList.add("hidden");
         document.getElementById("adminView").classList.add("hidden");
         document.getElementById("publicView").classList.remove("hidden");
@@ -2942,6 +3016,8 @@
         id = "admBlockSystem";
         btn = document.querySelector('.admin-tab[data-tab="admBlockSystem"]');
       }
+
+      isAddApptAutoRefreshPaused = (id === "admAddAppt");
 
       ["admBlockSystem", "admAddAppt", "admCrm", "admStats", ...OWNER_ONLY_TAB_IDS].forEach(x => {
         const el = document.getElementById(x);
@@ -3205,6 +3281,7 @@
       document.getElementById("inPhone").value = "";
       if (document.getElementById("inNote")) document.getElementById("inNote").value = "";
       document.getElementById("inRegisteredCustomer").value = "";
+      isAddApptAutoRefreshPaused = false;
       renderAdminAll();
       renderAdminTimeSelect();
       toast(`Randevu eklendi (${duration} dk saatler kapandı).`);
