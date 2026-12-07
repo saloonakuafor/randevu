@@ -8,9 +8,9 @@
   <meta property="og:description" content="Esentepe, Eğitimciler Cd. No:44 Tepebaşı Eskişehir • 7/24 Online Randevu" />
   <meta property="og:url" content="https://saloonakuafor.github.io/randevu/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="theme-color" content="#C23B6B" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Saloon A®" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link id="dynamicAppleIconLink" rel="apple-touch-icon" />
@@ -18,44 +18,52 @@
 
   <style>
     :root {
-      --bg-page: #F6F1E7;
-      --bg-surface: #FFFDF9;
-      --bg-row: #FDF9F0;
-      --bg-alt-row: #F7F1E3;
-      --border: #E2D7C3;
-      --accent: #C23B6B;
+      --bg-page: #F7F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-row: #FAF8F3;
+      --bg-alt-row: #F4F1EA;
+      --border: #E5DFD3;
+      --accent: #B8294B;
       --accent-bright: #D94A7C;
       --accent-soft: #FCE8F0;
-      --text: #26211D;
-      --muted: #6E655D;
+      --text: #1B1B1E;
+      --muted: #6E6A63;
       --danger: #C62828;
       --success: #1E7E4E;
       --warn: #B26A00;
-      --header-bg: #C23B6B;
-      --header-border: #8E1F47;
-      --header-text: #FFFFFF;
+      --header-bg: #FFFFFF;
+      --header-border: #E5DFD3;
+      --header-text: #1B1B1E;
       --input-bg: #FFFFFF;
-      --primary-btn-bg: #C23B6B;
-      --primary-btn-hover: #B32D5E;
+      --primary-btn-bg: #B8294B;
+      --primary-btn-hover: #9E1F3E;
       --primary-btn-text: #FFFFFF;
-      --outline-btn-bg: rgba(255, 255, 255, 0.14);
-      --outline-btn-border: rgba(255, 255, 255, 0.65);
-      --outline-btn-text: #FFFFFF;
-      --big-btn-bg: #FDF9F0;
-      --big-btn-hover-bg: #C23B6B;
+      --outline-btn-bg: #FFFFFF;
+      --outline-btn-border: #B8294B;
+      --outline-btn-text: #B8294B;
+      --big-btn-bg: #FAF8F3;
+      --big-btn-hover-bg: #B8294B;
       --big-btn-hover-text: #FFFFFF;
       --pending-bg: #FFF4DC;
       --pending-border: #D99B26;
       --pending-text: #6E4700;
       --pending-badge-bg: #FDE4B0;
       --pending-badge-text: #7A4E00;
-      --closed-card-bg: #FFFDF9;
-      --closed-card-border: #26211D;
-      --past-bg: #EFE9DC;
-      --past-border: #DFD5C2;
-      --past-text: #9A9084;
-      --past-badge-bg: #E4DDD0;
-      --past-badge-text: #8A8176;
+      --closed-card-bg: #18181B;
+      --closed-card-border: #18181B;
+      --past-bg: #EFECE4;
+      --past-border: #DFD9CC;
+      --past-text: #9A948A;
+      --past-badge-bg: #E4DFD3;
+      --past-badge-text: #8A847A;
+      --cal-cell-bg: #FAF3D8;
+      --cal-cell-line: #EAE0BE;
+      --cal-cell-half-line: #F1E9CC;
+      --cal-gutter-bg: #F4F3EF;
+      --cal-staff-hdr-bg: #18181B;
+      --cal-staff-hdr-text: #FFFFFF;
+      --cal-event-bg: #18181B;
+      --cal-event-text: #FFFFFF;
     }
 
     body[data-theme="dark"] {
@@ -85,18 +93,26 @@
       --big-btn-bg: #14120C;
       --big-btn-hover-bg: #1F1A0E;
       --big-btn-hover-text: #F4D56D;
-      --pending-bg: rgba(229, 169, 59, 0.16);
-      --pending-border: rgba(229, 169, 59, 0.55);
+      --pending-bg: rgba(229, 169, 59, 0.22);
+      --pending-border: rgba(229, 169, 59, 0.65);
       --pending-text: #FFD580;
       --pending-badge-bg: rgba(229, 169, 59, 0.25);
       --pending-badge-text: #FFD580;
-      --closed-card-bg: rgba(224, 82, 82, 0.14);
-      --closed-card-border: rgba(224, 82, 82, 0.45);
+      --closed-card-bg: rgba(224, 82, 82, 0.18);
+      --closed-card-border: rgba(224, 82, 82, 0.55);
       --past-bg: #111114;
       --past-border: #222229;
       --past-text: #67635B;
       --past-badge-bg: #1D1D22;
       --past-badge-text: #7A756B;
+      --cal-cell-bg: #141419;
+      --cal-cell-line: #26231B;
+      --cal-cell-half-line: #1D1B16;
+      --cal-gutter-bg: #101014;
+      --cal-staff-hdr-bg: #1C1A13;
+      --cal-staff-hdr-text: #F4D56D;
+      --cal-event-bg: #242014;
+      --cal-event-text: #F5F2EA;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -140,7 +156,7 @@
     .top-header {
       background: var(--header-bg);
       border-bottom: 1px solid var(--header-border);
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -176,8 +192,8 @@
     }
 
     body:not([data-theme="dark"]) .salon-title-wrap h1.staff-active-title {
-      color: #FFFFFF;
-      font-weight: 600;
+      color: #1B1B1E;
+      font-weight: 700;
     }
 
     .header-actions {
@@ -210,12 +226,12 @@
     }
 
     .btn:active { transform: scale(0.985); }
-    .btn-gold { background: var(--primary-btn-bg); color: var(--primary-btn-text); border-color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+    .btn-gold { background: var(--primary-btn-bg); color: var(--primary-btn-text); border-color: var(--accent); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12); }
     .btn-gold:hover { background: var(--primary-btn-hover); }
     .btn-outline-gold { background: var(--outline-btn-bg); border: 1px solid var(--outline-btn-border); color: var(--outline-btn-text); }
     .btn-dark { background: var(--bg-alt-row); border: 1px solid var(--border); color: var(--text); }
-    .btn-danger { background: rgba(198, 40, 40, 0.16); border: 1px solid rgba(198, 40, 40, 0.45); color: var(--danger); }
-    .btn-success { background: rgba(30, 126, 78, 0.16); border: 1px solid rgba(30, 126, 78, 0.45); color: var(--success); }
+    .btn-danger { background: rgba(198, 40, 40, 0.12); border: 1px solid rgba(198, 40, 40, 0.42); color: var(--danger); }
+    .btn-success { background: rgba(30, 126, 78, 0.14); border: 1px solid rgba(30, 126, 78, 0.45); color: var(--success); }
     .btn-sm { padding: 5px 10px; font-size: 11px; }
 
     .page-wrap { max-width: 680px; width: 100%; margin: 0 auto; padding: 16px 12px 48px; }
@@ -237,7 +253,7 @@
       border-radius: 16px;
       padding: 36px 26px 32px;
       text-align: center;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.08);
     }
 
     body[data-theme="dark"] .welcome-card {
@@ -333,7 +349,7 @@
       padding: 24px 20px;
       margin-bottom: 14px;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
     }
 
     body[data-theme="dark"] .banner-text-box {
@@ -437,7 +453,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .info-card h2 { font-size: 17px; color: var(--accent); margin-bottom: 8px; }
@@ -509,124 +525,563 @@
       font-size: 12px;
     }
 
-    .date-stepper-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+    /* VIDEO-STYLE CALENDAR HEADER & TIMELINE GRID */
+    .cal-shell-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
     }
 
-    .step-btn {
-      min-width: 34px;
-      height: 36px;
-      padding: 0 10px;
-      border-radius: 6px;
-      border: 1px solid var(--accent);
+    .cal-top-staff-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
       background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-staff-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-row);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 68%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cal-date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-arrow-btn {
+      width: 34px;
+      height: 32px;
+      border: none;
+      background: transparent;
       color: var(--accent);
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 20px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    body[data-theme="dark"] .step-btn { color: var(--accent-bright); }
-    .step-btn:hover { background: var(--accent); color: #FFFFFF; }
-    body[data-theme="dark"] .step-btn:hover {
-      background: linear-gradient(135deg, #F4D56D, #D4AF37);
-      color: #09090B;
-    }
-
-    .staff-matrix-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .staff-col-card {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
       border-radius: 6px;
-      overflow: hidden;
     }
 
-    .staff-col-header {
-      background: var(--accent);
-      text-align: center;
-      font-size: 14px;
-      font-weight: 800;
-      color: #FFFFFF;
-      padding: 9px 10px;
-    }
+    .cal-arrow-btn:hover { background: var(--accent-soft); }
 
-    body[data-theme="dark"] .staff-col-header {
-      background: #17171D;
-      color: var(--accent-bright);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .staff-col-body { padding: 8px; }
-
-    .staff-slot-row {
-      display: flex;
+    .cal-date-label-wrap {
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 7px 9px;
-      margin-bottom: 5px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      font-size: 12px;
+      justify-content: center;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .cal-date-label-wrap:hover { background: var(--bg-row); }
+
+    .cal-date-human {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+
+    .cal-date-hidden-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
       cursor: pointer;
     }
 
-    .staff-slot-row:nth-child(even) { background: var(--bg-alt-row); }
-    .staff-slot-row:last-child { margin-bottom: 0; }
-    .staff-slot-row.free:hover { border-color: var(--accent); background: var(--accent-soft); }
-
-    .staff-slot-row.pending-slot {
-      background: var(--pending-bg);
-      border-color: var(--pending-border);
-      color: var(--pending-text);
+    .timeline-scroll-area {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 70vh;
+      position: relative;
+      background: var(--cal-cell-bg);
+      -webkit-overflow-scrolling: touch;
     }
 
-    .staff-slot-row.closed-slot {
-      background: var(--closed-card-bg);
-      border: 1.5px solid var(--closed-card-border);
+    .timeline-board {
+      min-width: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .timeline-header-row {
+      display: flex;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: var(--cal-staff-hdr-bg);
+      border-bottom: 1px solid #2C2C32;
+    }
+
+    .timeline-corner-cell {
+      width: 56px;
+      min-width: 56px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-staff-cols-hdr {
+      display: flex;
+      flex: 1;
+    }
+
+    .timeline-staff-hdr-cell {
+      flex: 1;
+      min-width: 108px;
+      background: var(--cal-staff-hdr-bg);
+      color: var(--cal-staff-hdr-text);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 9px 6px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .timeline-staff-hdr-cell:last-child { border-right: none; }
+
+    .timeline-body-row {
+      display: flex;
+      position: relative;
+    }
+
+    .timeline-gutter {
+      width: 56px;
+      min-width: 56px;
+      background: var(--cal-gutter-bg);
+      border-right: 1px solid var(--border);
+      position: relative;
+      z-index: 15;
+      user-select: none;
+    }
+
+    .timeline-gutter-tick {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      padding-top: 2px;
+      border-top: 1px solid var(--border);
     }
 
-    .staff-slot-row.past-slot {
-      background: var(--past-bg);
-      border-color: var(--past-border);
-      color: var(--past-text);
+    .timeline-cols-container {
+      display: flex;
+      flex: 1;
+      position: relative;
+    }
+
+    .timeline-staff-col {
+      flex: 1;
+      min-width: 108px;
+      position: relative;
+      background: var(--cal-cell-bg);
+      border-right: 1px solid var(--cal-cell-line);
+    }
+
+    .timeline-staff-col:last-child { border-right: none; }
+
+    .timeline-grid-slot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px solid var(--cal-cell-line);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .timeline-grid-slot::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 1px dashed var(--cal-cell-half-line);
+      pointer-events: none;
+    }
+
+    .timeline-grid-slot:hover {
+      background: rgba(184, 41, 75, 0.08);
+    }
+
+    .timeline-grid-slot.closed-hour-slot {
+      background: rgba(0, 0, 0, 0.06);
       cursor: not-allowed;
     }
 
-    .slot-badge {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      white-space: nowrap;
+    .now-indicator-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #D9383A;
+      z-index: 18;
+      pointer-events: none;
     }
 
-    .badge-free { background: var(--accent-soft); color: var(--accent); }
-    body[data-theme="dark"] .badge-free { color: var(--accent-bright); }
-    .badge-pending { background: var(--pending-badge-bg); color: var(--pending-badge-text); }
-    .badge-booked { background: var(--accent-soft); color: var(--accent); }
-    body[data-theme="dark"] .badge-booked { color: #FF9A9A; }
-    .badge-past { background: var(--past-badge-bg); color: var(--past-badge-text); }
+    .now-indicator-line::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #D9383A;
+    }
 
-    .conflict-line-sep {
-      margin-top: 4px;
-      padding-top: 4px;
-      border-top: 1px dashed var(--border);
+    /* APPOINTMENT BLOCKS (VIDEO STYLE + DRAG & DROP) */
+    .cal-appt-block {
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      border-radius: 4px;
+      background: var(--cal-event-bg);
+      color: var(--cal-event-text);
+      padding: 3px 6px;
+      font-size: 11px;
+      line-height: 1.25;
+      z-index: 12;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .cal-appt-block:active { cursor: grabbing; }
+
+    .cal-appt-block.pending-appt {
+      background: #7A4E00;
+      border-left: 4px solid #F5B841;
+      color: #FFFDF9;
+    }
+
+    body[data-theme="dark"] .cal-appt-block.pending-appt {
+      background: #3A2A08;
+      border-left: 4px solid #F4D56D;
+      color: #FFE4A3;
+    }
+
+    .cal-appt-block.blocked-appt {
+      background: #4A4843;
+      color: #F2EFE9;
+      opacity: 0.9;
+    }
+
+    .cal-appt-block.dragging-active {
+      z-index: 60 !important;
+      opacity: 0.94;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+      outline: 2px solid var(--accent-bright);
+    }
+
+    .cal-appt-time {
+      font-weight: 800;
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cal-appt-desc {
+      font-weight: 500;
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.95;
+    }
+
+    .cal-appt-badge-mini {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 0 4px;
+      border-radius: 3px;
+      margin-left: 4px;
+    }
+
+    /* BOTTOM ADMIN BAR (VIDEO STYLE) */
+    .admin-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      z-index: 85;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .bottom-nav-item {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 3px 0;
+    }
+
+    .bottom-nav-item.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    body[data-theme="dark"] .bottom-nav-item.active {
+      color: var(--accent-bright);
+    }
+
+    .bottom-nav-icon {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bottom-nav-plus-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--text);
+      color: var(--bg-surface);
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .bottom-nav-item.active .bottom-nav-plus-circle {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* IOS-STYLE ONAY CONFIRM MODAL (VIDEO FRAME 00:20.5) */
+    .ios-confirm-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(2px);
+    }
+
+    .ios-confirm-backdrop.open { display: flex; }
+
+    .ios-confirm-box {
+      width: 100%;
+      max-width: 290px;
+      background: rgba(255, 255, 255, 0.97);
+      color: #111113;
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      animation: popInAlert 0.16s ease-out;
+    }
+
+    body[data-theme="dark"] .ios-confirm-box {
+      background: rgba(28, 28, 33, 0.97);
+      color: #F5F2EA;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @keyframes popInAlert {
+      from { transform: scale(1.06); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .ios-confirm-content {
+      padding: 20px 18px 18px;
+    }
+
+    .ios-confirm-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .ios-confirm-msg {
+      font-size: 13px;
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+
+    .ios-confirm-detail {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .ios-confirm-actions {
+      display: flex;
+      border-top: 1px solid rgba(128, 128, 128, 0.25);
+    }
+
+    .ios-confirm-btn {
+      flex: 1;
+      padding: 12px 8px;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .ios-confirm-btn:first-child {
+      border-right: 1px solid rgba(128, 128, 128, 0.25);
+      color: #007AFF;
+      font-weight: 400;
+    }
+
+    .ios-confirm-btn:last-child {
+      color: #007AFF;
+      font-weight: 700;
+    }
+
+    body[data-theme="dark"] .ios-confirm-btn:first-child,
+    body[data-theme="dark"] .ios-confirm-btn:last-child {
+      color: #F4D56D;
+    }
+
+    .ios-confirm-btn:active { background: rgba(128, 128, 128, 0.14); }
+
+    /* PINK "SA" LOADING BADGE (VIDEO FRAME 00:21.5) */
+    .sa-pink-loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .sa-pink-loader-overlay.open { display: flex; }
+
+    .sa-pink-outer-glow {
+      width: 82px;
+      height: 82px;
+      border-radius: 18px;
+      background: rgba(232, 74, 127, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 26px rgba(217, 74, 124, 0.32);
+      animation: saPulseGlow 0.9s infinite ease-in-out;
+    }
+
+    .sa-pink-shape {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #F06292 0%, #D81B60 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(184, 41, 75, 0.4);
+      position: relative;
+    }
+
+    .sa-pink-shape::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+    }
+
+    @keyframes saPulseGlow {
+      0%, 100% { transform: scale(0.96); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* VIDEO-STYLE FLOATING BANNER TOAST (FRAME 00:22.0) */
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 520px;
+      background: #F4F3F1;
+      border: 1px solid #DFDDD8;
+      color: #1D1D20;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      z-index: 270;
+      display: none;
+      text-align: left;
+    }
+
+    body[data-theme="dark"] .toast {
+      background: #19150B;
+      border-color: rgba(212, 175, 55, 0.5);
+      color: var(--accent-bright);
     }
 
     .modal-backdrop {
@@ -763,14 +1218,14 @@
     body[data-theme="dark"] .slot-chip.active { color: #09090B; }
     .slot-chip.busy { background: var(--past-bg); color: var(--past-text); text-decoration: line-through; cursor: not-allowed; }
 
-    .admin-wrap { max-width: 1140px; width: 100%; margin: 0 auto; padding: 18px 14px 48px; }
+    .admin-wrap { max-width: 1140px; width: 100%; margin: 0 auto; padding: 10px 10px 84px; }
 
     .admin-nav {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -778,7 +1233,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 9px 13px;
+      padding: 7px 11px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 700;
@@ -924,26 +1379,6 @@
 
     body[data-theme="dark"] .site-footer span { color: var(--accent-bright); }
 
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      color: #FFFFFF;
-      padding: 11px 15px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 200;
-      display: none;
-    }
-
-    body[data-theme="dark"] .toast {
-      background: #19150B;
-      color: var(--accent-bright);
-    }
-
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1031,8 +1466,8 @@
   </main>
 
   <section id="adminView" class="admin-wrap hidden">
-    <nav class="admin-nav">
-      <button class="admin-tab active" data-tab="admBlockSystem" onclick="showAdminTab('admBlockSystem', this)">Saloon A<span class="reg-mark-inline">®</span> Randevu Sistemi</button>
+    <nav class="admin-nav" id="adminTopTabsNav">
+      <button class="admin-tab active" data-tab="admBlockSystem" onclick="showAdminTab('admBlockSystem', this)">Randevular</button>
       <button class="admin-tab" data-tab="admAddAppt" onclick="showAdminTab('admAddAppt', this)">Randevu Ekle</button>
       <button class="admin-tab" data-tab="admCrm" onclick="showAdminTab('admCrm', this)">Müşteriler</button>
       <button class="admin-tab" data-tab="admStats" onclick="showAdminTab('admStats', this)">İstatistikler</button>
@@ -1043,18 +1478,29 @@
       <button class="admin-tab owner-only-tab hidden" data-tab="admSocial" onclick="showAdminTab('admSocial', this)">Sosyal &amp; WhatsApp</button>
     </nav>
 
-    <div id="admBlockSystem" class="info-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <h2>Saloon A<span class="reg-mark-inline">®</span> Randevu Sistemi</h2>
-        <div class="date-stepper-bar">
-          <button type="button" class="step-btn" title="Önceki Gün" onclick="stepAdminDate(-1)">&lt;</button>
-          <input type="date" id="admDatePick" style="width:auto;" onchange="renderStaffMatrix()" />
-          <button type="button" class="step-btn" title="Sonraki Gün" onclick="stepAdminDate(1)">&gt;</button>
-          <button type="button" class="btn btn-outline-gold btn-sm" style="color:var(--accent); border-color:var(--accent);" onclick="syncNowWithToast()">Yenile</button>
+    <div id="admBlockSystem" class="cal-shell-card">
+      <div class="cal-top-staff-bar">
+        <div class="cal-staff-pill" id="calStaffSummaryPill" title="Aktif Personeller">
+          <span>Ayşe Akbaş, Ayşenur Karabaş, Aslı Ege</span>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" class="btn btn-outline-gold btn-sm" onclick="jumpToTodayAdmin()">Bugün</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="syncNowWithToast()">Yenile</button>
         </div>
       </div>
 
-      <div class="staff-matrix-grid" id="staffMatrixGrid"></div>
+      <div class="cal-date-nav">
+        <button type="button" class="cal-arrow-btn" title="Önceki Gün" onclick="stepAdminDate(-1)">&lt;</button>
+        <div class="cal-date-label-wrap" title="Tarih Seç">
+          <span class="cal-date-human" id="calDateHumanLabel">7 Ara Pazartesi</span>
+          <input type="date" id="admDatePick" class="cal-date-hidden-input" onchange="renderStaffMatrix()" />
+        </div>
+        <button type="button" class="cal-arrow-btn" title="Sonraki Gün" onclick="stepAdminDate(1)">&gt;</button>
+      </div>
+
+      <div class="timeline-scroll-area" id="timelineScrollArea">
+        <div class="timeline-board" id="staffMatrixGrid"></div>
+      </div>
     </div>
 
     <div id="admAddAppt" class="info-card hidden">
@@ -1215,7 +1661,73 @@
       </div>
       <button type="button" class="btn btn-gold" onclick="saveSocialLinks()">Bağlantıları Kaydet</button>
     </div>
+
+    <div class="admin-bottom-bar">
+      <button type="button" class="bottom-nav-item active" data-bottom-tab="admBlockSystem" onclick="handleBottomNavClick('admBlockSystem')">
+        <span class="bottom-nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </span>
+        <span>Randevular</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-bottom-tab="admAddAppt" onclick="handleBottomNavClick('admAddAppt')">
+        <span class="bottom-nav-icon">
+          <span class="bottom-nav-plus-circle">+</span>
+        </span>
+        <span>Yeni</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-bottom-tab="admCrm" onclick="handleBottomNavClick('admCrm')">
+        <span class="bottom-nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </span>
+        <span>Müşteriler</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-bottom-tab="admStats" onclick="handleBottomNavClick('admStats')">
+        <span class="bottom-nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="5" cy="12" r="1.5"></circle>
+            <circle cx="12" cy="12" r="1.5"></circle>
+            <circle cx="19" cy="12" r="1.5"></circle>
+          </svg>
+        </span>
+        <span>Diğer</span>
+      </button>
+    </div>
   </section>
+
+  <!-- IOS-STYLE ONAY MODAL -->
+  <div class="ios-confirm-backdrop" id="dragConfirmModal">
+    <div class="ios-confirm-box">
+      <div class="ios-confirm-content">
+        <div class="ios-confirm-title">Onay</div>
+        <div class="ios-confirm-msg">Bu işlemi gerçekleştirmek istediğinize emin misiniz?</div>
+        <div class="ios-confirm-detail" id="dragConfirmDetailText"></div>
+      </div>
+      <div class="ios-confirm-actions">
+        <button type="button" class="ios-confirm-btn" onclick="cancelPendingDragMove()">Vazgeç</button>
+        <button type="button" class="ios-confirm-btn" onclick="confirmPendingDragMove()">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PINK "SA" LOADING SHAPE OVERLAY -->
+  <div class="sa-pink-loader-overlay" id="saPinkLoaderOverlay">
+    <div class="sa-pink-outer-glow">
+      <div class="sa-pink-shape">SA</div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="bookModal">
     <div class="modal-panel">
@@ -1341,8 +1853,15 @@
     let pendingPushQueued = false;
     let lastLocalMutationAt = 0;
     let isAddApptAutoRefreshPaused = false;
+    let pendingDragMove = null;
+    let isDraggingBlockNow = false;
+
+    const TIMELINE_START_MIN = 8 * 60 + 30; // 08:30
+    const TIMELINE_END_MIN = 19 * 60 + 30;  // 19:30
+    const PX_PER_MIN = 1.9;                 // 30 dk = 57px
 
     function isAutoRefreshPausedNow() {
+      if (isDraggingBlockNow || pendingDragMove) return true;
       if (isAddApptAutoRefreshPaused) return true;
       const detailModalOpen = Boolean(document.getElementById("slotDetailModal")?.classList.contains("open"));
       if (detailModalOpen) return true;
@@ -1376,13 +1895,13 @@
         canvas.height = size;
         const ctx = canvas.getContext("2d");
 
-        ctx.fillStyle = "#0B0B0E";
+        ctx.fillStyle = "#B8294B";
         ctx.fillRect(0, 0, size, size);
 
         const inset = Math.round(size * 0.08);
-        const radius = Math.round(size * 0.14);
-        ctx.strokeStyle = "#D4AF37";
-        ctx.lineWidth = Math.max(2, Math.round(size * 0.022));
+        const radius = Math.round(size * 0.16);
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = Math.max(2, Math.round(size * 0.024));
         ctx.beginPath();
         if (typeof ctx.roundRect === "function") {
           ctx.roundRect(inset, inset, size - inset * 2, size - inset * 2, radius);
@@ -1391,15 +1910,11 @@
         }
         ctx.stroke();
 
-        ctx.fillStyle = "#F4D56D";
-        ctx.font = `800 ${Math.round(size * 0.13)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = `900 ${Math.round(size * 0.34)}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("SALOON A", size / 2, size * 0.44);
-
-        ctx.fillStyle = "#D4AF37";
-        ctx.font = `600 ${Math.round(size * 0.052)}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.fillText("RANDEVU", size / 2, size * 0.59);
+        ctx.fillText("SA", size / 2, size * 0.52);
 
         return canvas.toDataURL("image/png");
       } catch (e) {
@@ -1409,8 +1924,8 @@
 
     function setupIosAndPwaMeta() {
       const isDark = document.body.getAttribute("data-theme") === "dark";
-      const bg = "#0B0B0E";
-      const themeColor = isDark ? "#0E0E12" : "#C23B6B";
+      const bg = isDark ? "#0B0B0E" : "#FFFFFF";
+      const themeColor = isDark ? "#0E0E12" : "#FFFFFF";
       const icon180 = createSalonIconDataUrl(180);
       const icon512 = createSalonIconDataUrl(512);
 
@@ -1569,25 +2084,25 @@
 
     const INITIAL_STAFF = [
       { name: "Ayşe Akbaş", phone: "05412723688", role: "Kurucu", owner: true, services: ["ALL"] },
-      { name: "Aslı Ege", phone: "05422986526", role: "Bakım & Güzellik Uzmanı", owner: false, services: ["Manikür", "Pedikür", "Kalıcı Oje", "Protez Tırnak", "Profesyonel Makyaj", "Gelin Makyajı", "Kirpik Lifting", "Kaş Laminasyon", "Gelin Başı", "Kaş Alma", "Dudak Üstü", "Özel Gün Hazırlığı", "Yüz Ağda", "Kol Ağda", "Bacak Ağda", "Tüm Vücut Ağda", "Klasik Cilt Bakımı", "Derin Nemlendirme", "Canlandırıcı Bakım", "Bölgesel Lazer", "Tüm Vücut Lazer"] },
-      { name: "Ayşenur Karabaş", phone: "05541756337", role: "Saç & Renk Uzmanı", owner: false, services: ["Saç Kesimi", "Fön", "Saç Boyama", "Ombre / Balayaj", "Keratin Bakım", "Topuz", "Saç Bakımı"] }
+      { name: "Ayşenur Karabaş", phone: "05541756337", role: "Saç & Renk Uzmanı", owner: false, services: ["Saç Kesimi", "Fön", "Saç Boyama", "Ombre / Balayaj", "Keratin Bakım", "Topuz", "Saç Bakımı"] },
+      { name: "Aslı Ege", phone: "05422986526", role: "Bakım & Güzellik Uzmanı", owner: false, services: ["Manikür", "Pedikür", "Kalıcı Oje", "Protez Tırnak", "Profesyonel Makyaj", "Gelin Makyajı", "Kirpik Lifting", "Kaş Laminasyon", "Gelin Başı", "Kaş Alma", "Dudak Üstü", "Özel Gün Hazırlığı", "Yüz Ağda", "Kol Ağda", "Bacak Ağda", "Tüm Vücut Ağda", "Klasik Cilt Bakımı", "Derin Nemlendirme", "Canlandırıcı Bakım", "Bölgesel Lazer", "Tüm Vücut Lazer"] }
     ];
 
     const SLOTS = [
-      "09:00","09:30","10:00","10:30","11:00","11:30",
+      "08:30","09:00","09:30","10:00","10:30","11:00","11:30",
       "12:00","12:30","13:00","13:30","14:00","14:30",
       "15:00","15:30","16:00","16:30","17:00","17:30",
       "18:00","18:30","19:00"
     ];
 
     const DEFAULT_WORK_HOURS = [
-      { day: "Pazartesi", open: "09:00", close: "19:30", closed: false },
-      { day: "Salı", open: "09:00", close: "19:30", closed: false },
-      { day: "Çarşamba", open: "09:00", close: "19:30", closed: false },
-      { day: "Perşembe", open: "09:00", close: "19:30", closed: false },
-      { day: "Cuma", open: "09:00", close: "19:30", closed: false },
-      { day: "Cumartesi", open: "09:00", close: "19:30", closed: false },
-      { day: "Pazar", open: "09:00", close: "19:30", closed: false }
+      { day: "Pazartesi", open: "08:30", close: "19:30", closed: false },
+      { day: "Salı", open: "08:30", close: "19:30", closed: false },
+      { day: "Çarşamba", open: "08:30", close: "19:30", closed: false },
+      { day: "Perşembe", open: "08:30", close: "19:30", closed: false },
+      { day: "Cuma", open: "08:30", close: "19:30", closed: false },
+      { day: "Cumartesi", open: "08:30", close: "19:30", closed: false },
+      { day: "Pazar", open: "08:30", close: "19:30", closed: false }
     ];
 
     const DEFAULT_POPULAR = [
@@ -1844,7 +2359,7 @@
       }
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute("content", mode === "dark" ? "#0E0E12" : "#C23B6B");
+        metaTheme.setAttribute("content", mode === "dark" ? "#0E0E12" : "#FFFFFF");
       }
       updateHeaderTitleForUser();
       try {
@@ -1879,6 +2394,14 @@
       return formatDateYMD(new Date());
     }
 
+    function formatTurkishHumanDate(dateStr) {
+      const parts = (dateStr || todayStr()).split("-").map(Number);
+      const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+      const months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+      const days = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+      return `${dt.getDate()} ${months[dt.getMonth()]} ${days[dt.getDay()]}`;
+    }
+
     function stepAdminDate(deltaDays) {
       const inp = document.getElementById("admDatePick");
       const currentVal = inp.value || todayStr();
@@ -1888,9 +2411,24 @@
       renderStaffMatrix();
     }
 
+    function jumpToTodayAdmin() {
+      const inp = document.getElementById("admDatePick");
+      if (inp) {
+        inp.value = todayStr();
+        renderStaffMatrix();
+      }
+    }
+
     function slotToMinutes(slotStr) {
-      const [h, m] = slotStr.split(":").map(Number);
-      return h * 60 + m;
+      const [h, m] = String(slotStr || "00:00").split(":").map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
+    function minutesToSlot(totalMins) {
+      const clamped = Math.max(0, Math.min(23 * 60 + 59, Math.round(totalMins)));
+      const h = String(Math.floor(clamped / 60)).padStart(2, "0");
+      const m = String(clamped % 60).padStart(2, "0");
+      return `${h}:${m}`;
     }
 
     function getTurkishDayName(dateStr) {
@@ -1904,16 +2442,20 @@
     function getDaySchedule(dateStr) {
       const dayName = getTurkishDayName(dateStr);
       const hoursList = Array.isArray(db.workHours) ? db.workHours : DEFAULT_WORK_HOURS;
-      return hoursList.find(h => h.day === dayName) || { day: dayName, open: "09:00", close: "19:30", closed: false };
+      return hoursList.find(h => h.day === dayName) || { day: dayName, open: "08:30", close: "19:30", closed: false };
+    }
+
+    function isRangeClosedByWorkHours(dateStr, startMin, durationMins) {
+      const sched = getDaySchedule(dateStr);
+      if (sched.closed) return true;
+      const openMins = slotToMinutes(sched.open || "08:30");
+      const closeMins = slotToMinutes(sched.close || "19:30");
+      const endMin = startMin + (Number(durationMins) || 30);
+      return startMin < openMins || endMin > closeMins;
     }
 
     function isSlotClosedByWorkHours(dateStr, slotStr) {
-      const sched = getDaySchedule(dateStr);
-      if (sched.closed) return true;
-      const slotMins = slotToMinutes(slotStr);
-      const openMins = slotToMinutes(sched.open || "09:00");
-      const closeMins = slotToMinutes(sched.close || "19:30");
-      return slotMins < openMins || slotMins >= closeMins;
+      return isRangeClosedByWorkHours(dateStr, slotToMinutes(slotStr), 30);
     }
 
     function isPastTimeForDate(dateStr, slotStr) {
@@ -1988,42 +2530,51 @@
     }
 
     function getOccupiedSlotsForAppt(appt) {
-      const startIdx = SLOTS.indexOf(appt.time);
-      if (startIdx === -1) return [appt.time];
+      const startMin = slotToMinutes(appt.time);
       const dur = Number(appt.duration) || getServiceDuration(appt.service) || 30;
-      const spanCount = Math.max(1, Math.ceil(dur / 30));
-      const res = [];
-      for (let i = 0; i < spanCount && (startIdx + i) < SLOTS.length; i++) {
-        res.push(SLOTS[startIdx + i]);
-      }
-      return res;
+      const endMin = startMin + dur;
+      const res = SLOTS.filter(s => {
+        const sm = slotToMinutes(s);
+        return sm >= startMin && sm < endMin;
+      });
+      return res.length ? res : [appt.time];
     }
 
-    function findCoveringAppts(staff, date, slot) {
+    function findOverlappingAppts(staff, date, startMin, durationMins, excludeApptId) {
       const staffCanon = canonicalStaffName(staff);
+      const endMin = startMin + (Number(durationMins) || 30);
       return db.appointments.filter(a => {
+        if (excludeApptId && a.id === excludeApptId) return false;
         if (canonicalStaffName(a.staff) !== staffCanon || a.date !== date) return false;
         if (a.status === "REJECTED" || a.status === "CANCELLED") return false;
-        return getOccupiedSlotsForAppt(a).includes(slot);
+        const aStart = slotToMinutes(a.time);
+        const aDur = Number(a.duration) || getServiceDuration(a.service) || 30;
+        const aEnd = aStart + aDur;
+        return startMin < aEnd && endMin > aStart;
       });
     }
 
-    function findCoveringAppt(staff, date, slot) {
-      const list = findCoveringAppts(staff, date, slot);
-      return list[0] || null;
+    function findCoveringAppts(staff, date, slot) {
+      const sm = slotToMinutes(slot);
+      return findOverlappingAppts(staff, date, sm, 30, null);
     }
 
-    function canFitDuration(staff, date, startSlot, durationMins) {
-      const startIdx = SLOTS.indexOf(startSlot);
-      if (startIdx === -1) return false;
-      const spanCount = Math.max(1, Math.ceil((Number(durationMins) || 30) / 30));
-      if (startIdx + spanCount > SLOTS.length) return false;
-      for (let i = 0; i < spanCount; i++) {
-        const s = SLOTS[startIdx + i];
-        if (isPastTimeForDate(date, s)) return false;
-        if (findCoveringAppts(staff, date, s).length > 0) return false;
+    function canFitDuration(staff, date, startSlot, durationMins, excludeApptId) {
+      const startMin = slotToMinutes(startSlot);
+      const dur = Number(durationMins) || 30;
+      if (isRangeClosedByWorkHours(date, startMin, dur)) return false;
+
+      if (!excludeApptId) {
+        const tStr = todayStr();
+        if (date < tStr) return false;
+        if (date === tStr) {
+          const now = new Date();
+          const nowMins = now.getHours() * 60 + now.getMinutes();
+          if (startMin <= nowMins) return false;
+        }
       }
-      return true;
+
+      return findOverlappingAppts(staff, date, startMin, dur, excludeApptId).length === 0;
     }
 
     function sanitizeAndDedupeStaff(staffList) {
@@ -2306,6 +2857,19 @@
       window._t = setTimeout(() => el.style.display = "none", 3000);
     }
 
+    function showPinkSaLoader(durationMs, callback) {
+      const overlay = document.getElementById("saPinkLoaderOverlay");
+      if (!overlay) {
+        if (callback) callback();
+        return;
+      }
+      overlay.classList.add("open");
+      setTimeout(() => {
+        overlay.classList.remove("open");
+        if (callback) callback();
+      }, durationMs || 650);
+    }
+
     function getCustomerKey(name, phone) {
       const cleanPhone = normalizePhone(phone);
       return cleanPhone || normalizeTr(name);
@@ -2565,9 +3129,9 @@
     }
 
     function init() {
-      let savedTheme = "dark";
+      let savedTheme = "light";
       try {
-        savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+        savedTheme = localStorage.getItem(THEME_KEY) || "light";
       } catch (e) {}
       applyTheme(savedTheme);
 
@@ -2628,7 +3192,7 @@
               <option value="OPEN" ${!h.closed ? "selected" : ""}>Açık</option>
               <option value="CLOSED" ${h.closed ? "selected" : ""}>Kapalı</option>
             </select>
-            <input type="time" id="wh_open_${idx}" value="${escapeHtmlAttr(h.open || '09:00')}" ${h.closed ? "disabled" : ""} />
+            <input type="time" id="wh_open_${idx}" value="${escapeHtmlAttr(h.open || '08:30')}" ${h.closed ? "disabled" : ""} />
             <span style="font-size:12px; color:var(--muted);">-</span>
             <input type="time" id="wh_close_${idx}" value="${escapeHtmlAttr(h.close || '19:30')}" ${h.closed ? "disabled" : ""} />
           </div>
@@ -2648,7 +3212,7 @@
       const hoursList = Array.isArray(db.workHours) ? db.workHours : JSON.parse(JSON.stringify(DEFAULT_WORK_HOURS));
       for (let i = 0; i < hoursList.length; i++) {
         const closed = document.getElementById(`wh_status_${i}`).value === "CLOSED";
-        const open = document.getElementById(`wh_open_${i}`).value || "09:00";
+        const open = document.getElementById(`wh_open_${i}`).value || "08:30";
         const close = document.getElementById(`wh_close_${i}`).value || "19:30";
         hoursList[i].closed = closed;
         hoursList[i].open = open;
@@ -3088,6 +3652,23 @@
       }
     }
 
+    function handleBottomNavClick(tabId) {
+      const topBtn = document.querySelector(`.admin-tab[data-tab="${tabId}"]`);
+      showAdminTab(tabId, topBtn);
+    }
+
+    function syncBottomNavHighlight(activeTabId) {
+      document.querySelectorAll(".bottom-nav-item").forEach(btn => {
+        const target = btn.getAttribute("data-bottom-tab");
+        const isOther = target === "admStats" && !["admBlockSystem", "admAddAppt", "admCrm"].includes(activeTabId);
+        if (target === activeTabId || isOther) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+    }
+
     function showAdminTab(id, btn) {
       if (OWNER_ONLY_TAB_IDS.includes(id) && !isOwnerUser()) {
         toast("Bu bölüme yalnızca Ayşe Akbaş erişebilir.");
@@ -3104,6 +3685,7 @@
       document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
       document.getElementById(id).classList.remove("hidden");
       if (btn) btn.classList.add("active");
+      syncBottomNavHighlight(id);
       applyRoleVisibility();
       if (id === "admStats") renderServiceStats();
       if (id === "admSrv" && isOwnerUser()) renderAdminServiceDurationAccordion();
@@ -3171,78 +3753,310 @@
       }
     }
 
-    function formatApptSummaryLine(appt) {
-      const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
-      const noteSuffix = appt.note ? ` • Not: ${escapeHtmlAttr(appt.note)}` : "";
-      if (appt.kind === "BLOCK") {
-        return `Bloke (${Number(appt.duration) || 30} dk)`;
-      }
-      return `${escapeHtmlAttr(safeCustomer)} - ${escapeHtmlAttr(appt.service)} (${Number(appt.duration) || 30} dk)${noteSuffix}`;
+    function getShortStaffDisplay(fullName) {
+      const canon = canonicalStaffName(fullName);
+      if (canon === "Ayşenur Karabaş") return "Ayşenur";
+      return canon;
     }
 
     function renderStaffMatrix() {
       const date = document.getElementById("admDatePick").value || todayStr();
       const grid = document.getElementById("staffMatrixGrid");
+      const humanLabel = document.getElementById("calDateHumanLabel");
+      if (humanLabel) {
+        humanLabel.textContent = formatTurkishHumanDate(date);
+      }
 
-      grid.innerHTML = db.staff.map(st => {
-        const staff = st.name;
-        const rowsHtml = SLOTS.map(slot => {
-          const past = isPastTimeForDate(date, slot);
-          const apptsHere = findCoveringAppts(staff, date, slot);
+      const staffPill = document.getElementById("calStaffSummaryPill");
+      if (staffPill) {
+        staffPill.innerHTML = `<span>${escapeHtmlAttr(db.staff.map(s => s.name).join(", "))}</span>`;
+      }
 
-          if (past && apptsHere.length === 0) {
-            return `
-              <div class="staff-slot-row past-slot">
-                <strong>${slot}</strong>
-                <span class="slot-badge badge-past">Geçti / Kapalı</span>
-              </div>
-            `;
-          }
+      const totalMinutes = TIMELINE_END_MIN - TIMELINE_START_MIN;
+      const totalHeightPx = Math.round(totalMinutes * PX_PER_MIN);
 
-          if (apptsHere.length > 0) {
-            const hasPending = apptsHere.some(a => a.status === "PENDING");
-            const rowClass = hasPending ? "pending-slot" : "closed-slot";
-            const badgeClass = hasPending ? "badge-pending" : "badge-booked";
-            const badgeText = apptsHere.length > 1
-              ? "Çakışma"
-              : (hasPending ? "Onay Bekliyor" : "Kapalı");
+      // Build left time gutter ticks every 30 minutes
+      const ticksHtml = [];
+      for (let m = TIMELINE_START_MIN; m < TIMELINE_END_MIN; m += 30) {
+        const topPx = Math.round((m - TIMELINE_START_MIN) * PX_PER_MIN);
+        const hPx = Math.round(30 * PX_PER_MIN);
+        ticksHtml.push(`
+          <div class="timeline-gutter-tick" style="top:${topPx}px; height:${hPx}px;">
+            ${minutesToSlot(m)}
+          </div>
+        `);
+      }
 
-            const linesHtml = apptsHere.map((appt, idx) => `
-              <div class="${idx > 0 ? "conflict-line-sep" : ""}" style="font-size:11px;">
-                ${formatApptSummaryLine(appt)}
-              </div>
-            `).join("");
+      // Current time red line if viewing today
+      let nowLineHtml = "";
+      if (date === todayStr()) {
+        const now = new Date();
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+        if (nowMins >= TIMELINE_START_MIN && nowMins <= TIMELINE_END_MIN) {
+          const nowTop = Math.round((nowMins - TIMELINE_START_MIN) * PX_PER_MIN);
+          nowLineHtml = `<div class="now-indicator-line" style="top:${nowTop}px;"></div>`;
+        }
+      }
 
-            const clickHandler = apptsHere.length > 1
-              ? `openConflictSlotModal('${escapeJsSingleQuote(staff)}', '${escapeJsSingleQuote(date)}', '${slot}')`
-              : `inspectSlot('${escapeJsSingleQuote(apptsHere[0].id)}')`;
+      const staffHeadersHtml = db.staff.map(st => `
+        <div class="timeline-staff-hdr-cell" title="${escapeHtmlAttr(st.name)}">
+          ${escapeHtmlAttr(getShortStaffDisplay(st.name))}
+        </div>
+      `).join("");
 
-            return `
-              <div class="staff-slot-row ${rowClass}" onclick="${clickHandler}">
-                <div>
-                  <strong>${slot}</strong>
-                  ${linesHtml}
-                </div>
-                <span class="slot-badge ${badgeClass}">${badgeText}</span>
-              </div>
-            `;
-          }
+      const staffColsHtml = db.staff.map((st, colIdx) => {
+        const staffName = st.name;
+
+        // Background 30-min grid slots
+        const bgSlotsHtml = [];
+        for (let m = TIMELINE_START_MIN; m < TIMELINE_END_MIN; m += 30) {
+          const slotStr = minutesToSlot(m);
+          const topPx = Math.round((m - TIMELINE_START_MIN) * PX_PER_MIN);
+          const hPx = Math.round(30 * PX_PER_MIN);
+          const closedSlot = isSlotClosedByWorkHours(date, slotStr);
+          bgSlotsHtml.push(`
+            <div class="timeline-grid-slot ${closedSlot ? "closed-hour-slot" : ""}"
+                 style="top:${topPx}px; height:${hPx}px;"
+                 onclick="handleEmptyTimelineSlotClick('${escapeJsSingleQuote(staffName)}', '${escapeJsSingleQuote(date)}', '${slotStr}')">
+            </div>
+          `);
+        }
+
+        // Active appointments for this staff & date
+        const dayAppts = db.appointments.filter(a =>
+          canonicalStaffName(a.staff) === canonicalStaffName(staffName) &&
+          a.date === date &&
+          a.status !== "REJECTED" &&
+          a.status !== "CANCELLED"
+        );
+
+        const blocksHtml = dayAppts.map(appt => {
+          const startMin = slotToMinutes(appt.time);
+          const dur = Number(appt.duration) || getServiceDuration(appt.service) || 30;
+          const endMin = startMin + dur;
+          const clampedStart = Math.max(TIMELINE_START_MIN, startMin);
+          const topPx = Math.round((clampedStart - TIMELINE_START_MIN) * PX_PER_MIN);
+          const heightPx = Math.max(24, Math.round(dur * PX_PER_MIN) - 2);
+
+          const isPending = appt.status === "PENDING";
+          const isBlock = appt.kind === "BLOCK";
+          const blockClass = isPending ? "pending-appt" : (isBlock ? "blocked-appt" : "");
+          const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
+          const timeRangeText = `${minutesToSlot(startMin)} - ${minutesToSlot(endMin)}`;
+          const descText = isBlock
+            ? `Kapalı Saat (${dur} dk)`
+            : `${safeCustomer} ${appt.service}`;
+          const badgeHtml = isPending ? `<span class="cal-appt-badge-mini">Onay</span>` : "";
 
           return `
-            <div class="staff-slot-row free" onclick="quickBlockSlot('${escapeJsSingleQuote(staff)}', '${escapeJsSingleQuote(date)}', '${slot}')">
-              <strong>${slot}</strong>
-              <span class="slot-badge badge-free">Açık (Kapat)</span>
+            <div class="cal-appt-block ${blockClass}"
+                 data-appt-id="${escapeHtmlAttr(appt.id)}"
+                 data-staff-idx="${colIdx}"
+                 data-start-min="${startMin}"
+                 data-duration="${dur}"
+                 style="top:${topPx}px; height:${heightPx}px;"
+                 onpointerdown="startApptBlockPointer(event, '${escapeJsSingleQuote(appt.id)}')">
+              <div class="cal-appt-time">${escapeHtmlAttr(timeRangeText)}${badgeHtml}</div>
+              <div class="cal-appt-desc">${escapeHtmlAttr(descText)}</div>
             </div>
           `;
         }).join("");
 
         return `
-          <div class="staff-col-card">
-            <div class="staff-col-header">${escapeHtmlAttr(staff)}</div>
-            <div class="staff-col-body">${rowsHtml}</div>
+          <div class="timeline-staff-col" data-col-idx="${colIdx}" data-staff-name="${escapeHtmlAttr(staffName)}" style="height:${totalHeightPx}px;">
+            ${bgSlotsHtml.join("")}
+            ${blocksHtml}
           </div>
         `;
       }).join("");
+
+      grid.innerHTML = `
+        <div class="timeline-header-row">
+          <div class="timeline-corner-cell"></div>
+          <div class="timeline-staff-cols-hdr">${staffHeadersHtml}</div>
+        </div>
+        <div class="timeline-body-row" style="height:${totalHeightPx}px;">
+          <div class="timeline-gutter" style="height:${totalHeightPx}px;">
+            ${ticksHtml.join("")}
+          </div>
+          <div class="timeline-cols-container" id="timelineColsContainer" style="height:${totalHeightPx}px;">
+            ${nowLineHtml}
+            ${staffColsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleEmptyTimelineSlotClick(staff, date, slotStr) {
+      if (isDraggingBlockNow) return;
+      if (isSlotClosedByWorkHours(date, slotStr)) {
+        toast("Bu saat salon çalışma saatleri dışında.");
+        return;
+      }
+      quickBlockSlot(staff, date, slotStr);
+    }
+
+    // DRAG AND DROP RESCHEDULING (TOUCH + MOUSE)
+    function startApptBlockPointer(ev, apptId) {
+      if (!activeStaff) return;
+      if (ev.button !== undefined && ev.button !== 0) return;
+
+      const appt = db.appointments.find(a => a.id === apptId);
+      if (!appt) return;
+
+      const blockEl = ev.currentTarget;
+      const colsContainer = document.getElementById("timelineColsContainer");
+      if (!blockEl || !colsContainer) return;
+
+      const startX = ev.clientX;
+      const startY = ev.clientY;
+      const origStartMin = slotToMinutes(appt.time);
+      const dur = Number(appt.duration) || getServiceDuration(appt.service) || 30;
+      const origStaff = canonicalStaffName(appt.staff);
+      const origTopPx = parseFloat(blockEl.style.top) || 0;
+      const timeLabelEl = blockEl.querySelector(".cal-appt-time");
+      const origTimeText = timeLabelEl ? timeLabelEl.innerHTML : "";
+
+      let moved = false;
+      let targetStartMin = origStartMin;
+      let targetStaff = origStaff;
+
+      const onPointerMove = (moveEv) => {
+        const dx = moveEv.clientX - startX;
+        const dy = moveEv.clientY - startY;
+
+        if (!moved && Math.hypot(dx, dy) < 7) {
+          return;
+        }
+
+        if (!moved) {
+          moved = true;
+          isDraggingBlockNow = true;
+          blockEl.classList.add("dragging-active");
+        }
+
+        moveEv.preventDefault();
+
+        // Snap vertically to 15-minute increments for smooth video-like dragging
+        const deltaMinsRaw = dy / PX_PER_MIN;
+        const snappedDeltaMins = Math.round(deltaMinsRaw / 15) * 15;
+        const maxStart = TIMELINE_END_MIN - dur;
+        targetStartMin = Math.max(TIMELINE_START_MIN, Math.min(maxStart, origStartMin + snappedDeltaMins));
+
+        const newTopPx = Math.round((targetStartMin - TIMELINE_START_MIN) * PX_PER_MIN);
+        blockEl.style.top = `${newTopPx}px`;
+
+        // Detect horizontal column change across staff
+        const containerRect = colsContainer.getBoundingClientRect();
+        const relX = moveEv.clientX - containerRect.left;
+        const colCount = db.staff.length;
+        if (colCount > 0 && containerRect.width > 0) {
+          const colWidth = containerRect.width / colCount;
+          const hoveredColIdx = Math.max(0, Math.min(colCount - 1, Math.floor(relX / colWidth)));
+          targetStaff = db.staff[hoveredColIdx]?.name || origStaff;
+          const origColIdx = db.staff.findIndex(s => canonicalStaffName(s.name) === origStaff);
+          const colShiftPx = (hoveredColIdx - Math.max(0, origColIdx)) * colWidth;
+          blockEl.style.transform = `translateX(${Math.round(colShiftPx)}px)`;
+        }
+
+        if (timeLabelEl) {
+          const badgePart = appt.status === "PENDING" ? `<span class="cal-appt-badge-mini">Onay</span>` : "";
+          timeLabelEl.innerHTML = `${minutesToSlot(targetStartMin)} - ${minutesToSlot(targetStartMin + dur)}${badgePart}`;
+        }
+      };
+
+      const onPointerUp = () => {
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener("pointerup", onPointerUp);
+        window.removeEventListener("pointercancel", onPointerUp);
+
+        blockEl.classList.remove("dragging-active");
+        blockEl.style.transform = "";
+
+        if (!moved) {
+          isDraggingBlockNow = false;
+          inspectSlot(appt.id);
+          return;
+        }
+
+        setTimeout(() => {
+          isDraggingBlockNow = false;
+        }, 80);
+
+        const newTimeStr = minutesToSlot(targetStartMin);
+        const unchanged = (newTimeStr === appt.time && canonicalStaffName(targetStaff) === origStaff);
+        if (unchanged) {
+          blockEl.style.top = `${origTopPx}px`;
+          if (timeLabelEl) timeLabelEl.innerHTML = origTimeText;
+          return;
+        }
+
+        // Validate work hours and overlap
+        if (isRangeClosedByWorkHours(appt.date, targetStartMin, dur)) {
+          blockEl.style.top = `${origTopPx}px`;
+          if (timeLabelEl) timeLabelEl.innerHTML = origTimeText;
+          toast("Seçilen saat salon çalışma saatleri dışında.");
+          return;
+        }
+
+        const conflicts = findOverlappingAppts(targetStaff, appt.date, targetStartMin, dur, appt.id);
+        if (conflicts.length > 0) {
+          blockEl.style.top = `${origTopPx}px`;
+          if (timeLabelEl) timeLabelEl.innerHTML = origTimeText;
+          toast("Hedef saatte başka bir randevu/bloke mevcut.");
+          return;
+        }
+
+        // Store pending move and open iOS-style Onay modal
+        pendingDragMove = {
+          apptId: appt.id,
+          oldStaff: origStaff,
+          oldTime: appt.time,
+          newStaff: targetStaff,
+          newTime: newTimeStr,
+          duration: dur
+        };
+
+        const detailEl = document.getElementById("dragConfirmDetailText");
+        if (detailEl) {
+          const staffDiff = canonicalStaffName(targetStaff) !== origStaff
+            ? ` (${getShortStaffDisplay(origStaff)} → ${getShortStaffDisplay(targetStaff)})`
+            : "";
+          detailEl.textContent = `${appt.time} → ${newTimeStr}${staffDiff}`;
+        }
+        document.getElementById("dragConfirmModal").classList.add("open");
+      };
+
+      window.addEventListener("pointermove", onPointerMove, { passive: false });
+      window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerUp);
+    }
+
+    function cancelPendingDragMove() {
+      pendingDragMove = null;
+      document.getElementById("dragConfirmModal").classList.remove("open");
+      renderStaffMatrix();
+    }
+
+    function confirmPendingDragMove() {
+      const move = pendingDragMove;
+      document.getElementById("dragConfirmModal").classList.remove("open");
+      if (!move) return;
+
+      const appt = db.appointments.find(a => a.id === move.apptId);
+      pendingDragMove = null;
+      if (!appt) {
+        renderStaffMatrix();
+        return;
+      }
+
+      showPinkSaLoader(650, () => {
+        appt.time = move.newTime;
+        appt.staff = move.newStaff;
+        saveDB();
+        renderAdminAll();
+        toast("Kayıt başarıyla düzenlendi");
+      });
     }
 
     function openConflictSlotModal(staff, date, slot) {
@@ -3309,7 +4123,9 @@
       if (!appt) return;
       const effectivePrice = appt.price !== undefined ? Number(appt.price) : getServiceSecretPrice(appt.service);
       const priceLine = isOwnerUser() && appt.kind === "BOOKING" ? `<p><strong>Tutar:</strong> ${effectivePrice} TL</p>` : "";
-      const occSlots = getOccupiedSlotsForAppt(appt).join(", ");
+      const startMin = slotToMinutes(appt.time);
+      const dur = Number(appt.duration) || 30;
+      const timeRange = `${minutesToSlot(startMin)} - ${minutesToSlot(startMin + dur)}`;
       const statusText = appt.status === "PENDING" ? "Onay Bekliyor" : (appt.kind === "BLOCK" ? "Bloke" : "Onaylandı");
       const safeCustomer = String(appt.customer || appt.customerName || appt.name || "Müşteri").trim() || "Müşteri";
       const currentNote = getCustomerNoteForAppt(appt);
@@ -3343,8 +4159,8 @@
 
       document.getElementById("slotDetailBody").innerHTML = `
         <p><strong>Personel:</strong> ${escapeHtmlAttr(appt.staff)}</p>
-        <p><strong>Tarih:</strong> ${escapeHtmlAttr(appt.date)}</p>
-        <p><strong>Saatler:</strong> ${escapeHtmlAttr(occSlots)} (${Number(appt.duration) || 30} dk)</p>
+        <p><strong>Tarih:</strong> ${escapeHtmlAttr(appt.date)} (${escapeHtmlAttr(formatTurkishHumanDate(appt.date))})</p>
+        <p><strong>Saat Aralığı:</strong> ${escapeHtmlAttr(timeRange)} (${dur} dk)</p>
         <p><strong>Durum:</strong> ${statusText}</p>
         <p><strong>Müşteri:</strong> ${appt.kind === "BLOCK" ? "Kapalı Saat" : escapeHtmlAttr(safeCustomer)}</p>
         ${appt.phone ? `<p><strong>Telefon:</strong> ${escapeHtmlAttr(appt.phone)}</p>` : ""}
@@ -3417,14 +4233,16 @@
     function approveAppt(id) {
       const a = db.appointments.find(x => x.id === id);
       if (!a) return;
-      a.status = "CONFIRMED";
-      const amt = a.price !== undefined ? Number(a.price) : getServiceSecretPrice(a.service);
-      a.price = amt;
-      const safeCustomer = String(a.customer || a.customerName || a.name || "Müşteri").trim() || "Müşteri";
-      db.finance.push({ amount: amt, desc: safeCustomer + " - " + a.service });
-      saveDB();
-      renderAdminAll();
-      toast("Randevu onaylandı.");
+      showPinkSaLoader(550, () => {
+        a.status = "CONFIRMED";
+        const amt = a.price !== undefined ? Number(a.price) : getServiceSecretPrice(a.service);
+        a.price = amt;
+        const safeCustomer = String(a.customer || a.customerName || a.name || "Müşteri").trim() || "Müşteri";
+        db.finance.push({ amount: amt, desc: safeCustomer + " - " + a.service });
+        saveDB();
+        renderAdminAll();
+        toast("Randevu onaylandı.");
+      });
     }
 
     function rejectAppt(id) {
@@ -3469,30 +4287,34 @@
 
       const secretPrice = getServiceSecretPrice(serviceName);
 
-      db.appointments.push({
-        id: "AP" + Date.now(),
-        kind: "BOOKING",
-        staff,
-        date,
-        time,
-        service: serviceName,
-        duration,
-        customer,
-        phone,
-        note,
-        price: secretPrice,
-        status: "CONFIRMED"
+      showPinkSaLoader(550, () => {
+        db.appointments.push({
+          id: "AP" + Date.now(),
+          kind: "BOOKING",
+          staff,
+          date,
+          time,
+          service: serviceName,
+          duration,
+          customer,
+          phone,
+          note,
+          price: secretPrice,
+          status: "CONFIRMED"
+        });
+        db.finance.push({ amount: secretPrice, desc: customer + " - " + serviceName });
+        saveDB();
+        document.getElementById("inName").value = "";
+        document.getElementById("inPhone").value = "";
+        if (document.getElementById("inNote")) document.getElementById("inNote").value = "";
+        document.getElementById("inRegisteredCustomer").value = "";
+        isAddApptAutoRefreshPaused = false;
+        document.getElementById("admDatePick").value = date;
+        showAdminTab("admBlockSystem", document.querySelector('.admin-tab[data-tab="admBlockSystem"]'));
+        renderAdminAll();
+        renderAdminTimeSelect();
+        toast(`Randevu eklendi (${duration} dk saatler kapandı).`);
       });
-      db.finance.push({ amount: secretPrice, desc: customer + " - " + serviceName });
-      saveDB();
-      document.getElementById("inName").value = "";
-      document.getElementById("inPhone").value = "";
-      if (document.getElementById("inNote")) document.getElementById("inNote").value = "";
-      document.getElementById("inRegisteredCustomer").value = "";
-      isAddApptAutoRefreshPaused = false;
-      renderAdminAll();
-      renderAdminTimeSelect();
-      toast(`Randevu eklendi (${duration} dk saatler kapandı).`);
     }
 
     function updateCrmNote(noteKey, value) {
