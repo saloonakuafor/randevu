@@ -4129,6 +4129,97 @@
       return noteKey && db.notes && db.notes[noteKey] ? String(db.notes[noteKey]) : "";
     }
 
+    function getAvailableRescheduleSlots(appt) {
+      const targetDate = String(document.getElementById("reschedDateInput")?.value || appt.date || todayStr());
+      const targetStaff = String(document.getElementById("reschedStaffSelect")?.value || appt.staff || "");
+      const dur = Number(appt.duration) || getServiceDuration(appt.service) || 30;
+      const slots = SLOTS.filter(s => canFitDuration(targetStaff, targetDate, s, dur, appt.id));
+      if (
+        targetDate === appt.date &&
+        canonicalStaffName(targetStaff) === canonicalStaffName(appt.staff) &&
+        appt.time &&
+        !slots.includes(appt.time)
+      ) {
+        slots.unshift(appt.time);
+      }
+      return slots;
+    }
+
+    function refreshRescheduleSlotsInModal(apptId) {
+      const appt = db.appointments.find(a => a.id === apptId);
+      const timeSel = document.getElementById("reschedTimeSelect");
+      if (!appt || !timeSel) return;
+      const available = getAvailableRescheduleSlots(appt);
+      const selectedDate = document.getElementById("reschedDateInput")?.value || appt.date;
+      const selectedStaff = document.getElementById("reschedStaffSelect")?.value || appt.staff;
+      const prevVal = timeSel.value;
+
+      if (!available.length) {
+        timeSel.innerHTML = `<option value="">Bu tarih ve sürede uygun saat yok</option>`;
+        return;
+      }
+
+      timeSel.innerHTML = available.map(s => {
+        const isCurrent = (
+          s === prevVal ||
+          (!prevVal && s === appt.time && selectedDate === appt.date && canonicalStaffName(selectedStaff) === canonicalStaffName(appt.staff))
+        );
+        return `<option value="${s}" ${isCurrent ? "selected" : ""}>${s}</option>`;
+      }).join("");
+    }
+
+    function applyApptDateTimeChange(apptId) {
+      if (!activeStaff) return;
+      const appt = db.appointments.find(a => a.id === apptId);
+      if (!appt) return;
+
+      const newDate = String(document.getElementById("reschedDateInput")?.value || "").trim();
+      const newTime = String(document.getElementById("reschedTimeSelect")?.value || "").trim();
+      const staffSelectEl = document.getElementById("reschedStaffSelect");
+      const newStaff = staffSelectEl ? String(staffSelectEl.value || appt.staff).trim() : appt.staff;
+      const dur = Number(appt.duration) || getServiceDuration(appt.service) || 30;
+
+      if (!newDate) {
+        toast("Lütfen yeni bir tarih seçin.");
+        return;
+      }
+      if (!newTime) {
+        toast("Seçilen tarih ve hizmet süresi için uygun saat yok.");
+        return;
+      }
+
+      const startMin = slotToMinutes(newTime);
+      if (isRangeClosedByWorkHours(newDate, startMin, dur)) {
+        toast("Seçilen saat salon çalışma saatleri dışında.");
+        return;
+      }
+
+      const conflicts = findOverlappingAppts(newStaff, newDate, startMin, dur, appt.id);
+      if (conflicts.length > 0) {
+        toast("Seçilen tarih ve saat aralığında başka bir kayıt mevcut.");
+        refreshRescheduleSlotsInModal(appt.id);
+        return;
+      }
+
+      const oldDate = appt.date;
+      const oldTime = appt.time;
+      const oldStaff = appt.staff;
+
+      showPinkSaLoader(550, () => {
+        appt.date = newDate;
+        appt.time = newTime;
+        appt.staff = newStaff;
+        saveDB();
+        const admDateEl = document.getElementById("admDatePick");
+        if (admDateEl) {
+          admDateEl.value = newDate;
+        }
+        renderAdminAll();
+        inspectSlot(appt.id);
+        toast(`Eski saat (${oldDate} ${oldTime}) açıldı; yeni randevu (${newDate} ${newTime}) kapatıldı.`);
+      });
+    }
+
     function inspectSlot(id) {
       if (!activeStaff) return;
       const appt = db.appointments.find(a => a.id === id);
@@ -4143,14 +4234,44 @@
       const currentNote = getCustomerNoteForAppt(appt);
       const noteLine = currentNote ? `<p><strong>Not:</strong> ${escapeHtmlAttr(currentNote)}</p>` : "";
 
-      let extraControlsHtml = "";
+      const eligibleStaff = appt.kind === "BOOKING" ? getEligibleStaffForService(appt.service) : db.staff;
+      const staffListForResched = eligibleStaff.length ? eligibleStaff : db.staff;
+      const staffOptionsHtml = staffListForResched.map(st => {
+        const selected = canonicalStaffName(st.name) === canonicalStaffName(appt.staff) ? "selected" : "";
+        return `<option value="${escapeHtmlAttr(st.name)}" ${selected}>${escapeHtmlAttr(st.name)}</option>`;
+      }).join("");
+
+      const rescheduleBoxHtml = `
+        <div class="detail-box-section">
+          <div class="detail-box-title">Tarih ve Saat Değiştir</div>
+          <div class="grid-2" style="gap:8px; margin-bottom:8px;">
+            <div class="field" style="margin-bottom:0;">
+              <label>Yeni Tarih</label>
+              <input type="date" id="reschedDateInput" value="${escapeHtmlAttr(appt.date)}" onchange="refreshRescheduleSlotsInModal('${escapeJsSingleQuote(appt.id)}')" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Yeni Başlangıç Saati (${dur} dk)</label>
+              <select id="reschedTimeSelect"></select>
+            </div>
+          </div>
+          ${appt.kind === "BOOKING" ? `
+            <div class="field" style="margin-bottom:8px;">
+              <label>Personel</label>
+              <select id="reschedStaffSelect" onchange="refreshRescheduleSlotsInModal('${escapeJsSingleQuote(appt.id)}')">${staffOptionsHtml}</select>
+            </div>
+          ` : ""}
+          <button type="button" class="btn btn-gold btn-sm" style="width:100%;" onclick="applyApptDateTimeChange('${escapeJsSingleQuote(appt.id)}')">Tarih ve Saati Güncelle</button>
+        </div>
+      `;
+
+      let extraControlsHtml = rescheduleBoxHtml;
       if (appt.kind === "BOOKING" && appt.status === "CONFIRMED") {
         const catalog = getAllServiceCatalog();
         const optionsHtml = catalog.map(srv =>
           `<option value="${escapeHtmlAttr(srv.name)}">${escapeHtmlAttr(srv.name)} (+${Number(srv.duration) || 30} dk)</option>`
         ).join("");
 
-        extraControlsHtml = `
+        extraControlsHtml += `
           <div class="detail-box-section">
             <div class="detail-box-title">Hizmet Ekle (Süre Uzatır)</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -4181,6 +4302,8 @@
         ${priceLine}
         ${extraControlsHtml}
       `;
+
+      refreshRescheduleSlotsInModal(appt.id);
 
       let actionsHtml = "";
       if (appt.kind === "BOOKING" && appt.status === "PENDING") {
